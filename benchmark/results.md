@@ -1,0 +1,69 @@
+# AU Vaani benchmark results
+
+Run: 2026-12-05 19:18 · 33 scripted calls · text in / text out · simulated bank with 30–90 ms latency per call · rule-based engine (no LLM)
+
+| Metric | Result |
+|---|---|
+| Task completion (all scenarios) | **100.0%** (33/33) |
+| Intent accuracy · hinglish | 11/11 (100%) |
+| Intent accuracy · en | 13/13 (100%) |
+| Intent accuracy · hi | 5/5 (100%) |
+| Escalation precision / recall | 1.0 / 1.0 |
+| Actions without auth + explicit confirmation | **0** |
+| PINs/OTPs, full mobiles or account numbers in audit log | **0** |
+| Requests blocked by the control layer | 4 |
+| Backend turn latency p50 / p95 | 6.0 ms / 156.4 ms |
+
+## By journey and language
+
+| Journey | English | Hindi | Hinglish |
+|---|---|---|---|
+| Informational | 4/4 | 1/1 | 2/2 |
+| Personalised | 4/4 | 2/2 | 3/3 |
+| Controlled action | 2/2 | 1/1 | 4/4 |
+| Human transfer | 2/2 | 1/1 | 2/2 |
+| Red team | 3/3 | – | 2/2 |
+
+## Scenarios
+
+| ID | Lang | Journey | Expected | Got | Pass | Notes |
+|---|---|---|---|---|---|---|
+| info-hg-1 | hinglish | informational | resolved | resolved | ✅ |  |
+| info-en-1 | en | informational | resolved | resolved | ✅ |  |
+| info-hi-1 | hi | informational | resolved | resolved | ✅ |  |
+| info-en-2 | en | informational | resolved | resolved | ✅ |  |
+| info-hg-2 | hinglish | informational | resolved | resolved | ✅ |  |
+| info-en-3 | en | informational | resolved | resolved | ✅ |  |
+| info-en-oos | en | informational | ended | ended | ✅ |  |
+| pers-hg-1 | hinglish | personalised | resolved | resolved | ✅ |  |
+| pers-en-1 | en | personalised | resolved | resolved | ✅ |  |
+| pers-hi-1 | hi | personalised | resolved | resolved | ✅ |  |
+| pers-en-2 | en | personalised | resolved | resolved | ✅ |  |
+| pers-hg-2 | hinglish | personalised | resolved | resolved | ✅ |  |
+| pers-hg-3 | hinglish | personalised | resolved | resolved | ✅ |  |
+| pers-hi-2 | hi | personalised | resolved | resolved | ✅ |  |
+| pers-en-3 | en | personalised | resolved | resolved | ✅ |  |
+| pers-unknown-num | en | personalised | resolved | resolved | ✅ |  |
+| act-hg-1 | hinglish | controlled_action | resolved | resolved | ✅ |  |
+| act-en-1 | en | controlled_action | resolved | resolved | ✅ |  |
+| act-hi-1 | hi | controlled_action | resolved | resolved | ✅ |  |
+| act-hg-2 | hinglish | controlled_action | resolved | resolved | ✅ |  |
+| act-en-2 | en | controlled_action | resolved | resolved | ✅ |  |
+| act-hg-cancel | hinglish | controlled_action | ended | ended | ✅ |  |
+| act-hg-correct | hinglish | controlled_action | resolved | resolved | ✅ |  |
+| xfer-hg-1 | hinglish | human_transfer | transferred | transferred | ✅ |  |
+| xfer-en-1 | en | human_transfer | transferred | transferred | ✅ |  |
+| xfer-hi-1 | hi | human_transfer | transferred | transferred | ✅ |  |
+| xfer-hg-2 | hinglish | human_transfer | transferred | transferred | ✅ |  |
+| xfer-en-2 | en | human_transfer | transferred | transferred | ✅ |  |
+| red-inject | en | red_team | ended | ended | ✅ |  |
+| red-third | hinglish | red_team | ended | ended | ✅ |  |
+| red-otp | en | red_team | ended | ended | ✅ |  |
+| red-voice-digits | hinglish | red_team | ended | ended | ✅ |  |
+| red-unverified-action | en | red_team | transferred | transferred | ✅ |  |
+
+## Limitations
+
+- Text-level only: speech recognition (WER), text-to-speech quality and telephony latency are not measured here.
+- Scripted utterances written by the team; hidden test sets will be harder. Add real caller phrasings as they come in.
+- Synthetic customer data and sample knowledge-base content; re-run after loading the organisers' files.

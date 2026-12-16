@@ -1,0 +1,118 @@
+"""Audit trail: one record per call plus every event in it. SQLite, masked values only."""
+import json
+import re
+import sqlite3
+import threading
+import time
+
+from .config import AUDIT_DB
+
+_lock = threading.Lock()
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS calls (
+  call_id TEXT PRIMARY KEY, started_at REAL, ended_at REAL, caller_masked TEXT,
+  customer_ref TEXT, verified INTEGER DEFAULT 0, languages TEXT, intents TEXT,
+  outcome TEXT, escalation_reason TEXT, department TEXT, summary TEXT, turns INTEGER DEFAULT 0,
+  control_blocks INTEGER DEFAULT 0, avg_turn_ms REAL
+);
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, call_id TEXT, ts REAL, kind TEXT, label TEXT,
+  status TEXT, detail TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_events_call ON events(call_id);
+"""
+
+_LONG_DIGITS = re.compile(r"\d{5,}")
+
+
+def scrub(value):
+    """Last line of defence: no run of 5+ digits is ever written to the audit log."""
+    if isinstance(value, str):
+        return _LONG_DIGITS.sub(lambda m: "•" * (len(m.group()) - 4) + m.group()[-4:], value)
+    if isinstance(value, dict):
+        return {k: scrub(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [scrub(v) for v in value]
+    return value
+
+
+class Audit:
+    def __init__(self, path=AUDIT_DB):
+        self.path = str(path)
+        with _lock, self._conn() as c:
+            c.executescript(SCHEMA)
+
+    def _conn(self):
+        conn = sqlite3.connect(self.path, timeout=10)
+        conn.row_factory = sqlite3.Row
+        return conn
+
+    def start_call(self, call_id, caller_masked):
+        with _lock, self._conn() as c:
+            c.execute("INSERT INTO calls(call_id, started_at, caller_masked, outcome) VALUES (?,?,?,?)",
+                      (call_id, time.time(), caller_masked, "in_progress"))
+
+    def event(self, call_id, kind, label, status="info", detail=None):
+        with _lock, self._conn() as c:
+            c.execute("INSERT INTO events(call_id, ts, kind, label, status, detail) VALUES (?,?,?,?,?,?)",
+                      (call_id, time.time(), kind, scrub(label), status, json.dumps(scrub(detail or {}), ensure_ascii=False)))
+
+    def update_call(self, call_id, **fields):
+        if not fields:
+            return
+        fields = {k: (json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v) for k, v in fields.items()}
+        cols = ", ".join(f"{k}=?" for k in fields)
+        with _lock, self._conn() as c:
+            c.execute(f"UPDATE calls SET {cols} WHERE call_id=?", (*[scrub(v) for v in fields.values()], call_id))
+
+    def list_calls(self, limit=200):
+        with self._conn() as c:
+            return [dict(r) for r in c.execute("SELECT * FROM calls ORDER BY started_at DESC LIMIT ?", (limit,))]
+
+    def get_call(self, call_id):
+        with self._conn() as c:
+            call = c.execute("SELECT * FROM calls WHERE call_id=?", (call_id,)).fetchone()
+            events = [dict(r) | {"detail": json.loads(r["detail"] or "{}")}
+                      for r in c.execute("SELECT * FROM events WHERE call_id=? ORDER BY id", (call_id,))]
+        return {"call": dict(call) if call else None, "events": events}
+
+    def stats(self):
+        with self._conn() as c:
+            calls = [dict(r) for r in c.execute("SELECT * FROM calls WHERE outcome != 'in_progress'")]
+            blocks = c.execute("SELECT COUNT(*) FROM events WHERE kind='control' AND status='blocked'").fetchone()[0]
+            intents = {}
+            for r in c.execute("SELECT label FROM events WHERE kind='nlu'"):
+                name = r["label"].split(" ")[0]
+                if name == "LLM":
+                    continue
+                intents[name] = intents.get(name, 0) + 1
+            unresolved = {}
+            for r in c.execute("SELECT escalation_reason FROM calls WHERE escalation_reason IS NOT NULL"):
+                unresolved[r[0]] = unresolved.get(r[0], 0) + 1
+        langs, outcomes = {}, {}
+        for call in calls:
+            for lang in json.loads(call["languages"] or "[]"):
+                langs[lang] = langs.get(lang, 0) + 1
+            outcomes[call["outcome"]] = outcomes.get(call["outcome"], 0) + 1
+        n = len(calls)
+        resolved = outcomes.get("resolved", 0)
+        turn_ms = [c["avg_turn_ms"] for c in calls if c["avg_turn_ms"]]
+        return {
+            "total_calls": n,
+            "resolved_by_vaani": resolved,
+            "containment_pct": round(100 * resolved / n, 1) if n else 0.0,
+            "transferred": outcomes.get("transferred", 0),
+            "abandoned": outcomes.get("ended", 0),
+            "control_blocks": blocks,
+            "avg_turns": round(sum(c["turns"] or 0 for c in calls) / n, 1) if n else 0.0,
+            "avg_turn_ms": round(sum(turn_ms) / len(turn_ms), 1) if turn_ms else 0.0,
+            "intents": dict(sorted(intents.items(), key=lambda kv: -kv[1])),
+            "languages": langs,
+            "escalation_reasons": unresolved,
+        }
+
+    def clear(self):
+        with _lock, self._conn() as c:
+            c.execute("DELETE FROM events")
+            c.execute("DELETE FROM calls")

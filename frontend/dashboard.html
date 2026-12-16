@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AU Vaani · Audit dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Hind:wght@400;600&display=swap">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><i style="height:10px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:12px"></i></div>
+    <div><h1>AU <span>Vaani</span></h1><small>Multilingual inbound voice agent · prototype</small></div>
+  </div>
+  <nav class="nav"><a href="/">Call simulator</a><a href="/dashboard" class="active">Audit dashboard</a></nav>
+  <div class="spacer"></div>
+  <span class="pill ghost" id="updated">—</span>
+  <span class="pill sim">Simulated bank · synthetic data</span>
+</header>
+
+<main class="dash">
+  <div class="dash-head">
+    <div><div class="eyebrow">Audit &amp; analytics</div><h2>Every call leaves a record</h2><p>Masked values only: last-4 digits, no PINs, OTPs or full numbers.</p></div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi hero"><span>Resolved by Vaani</span><b id="kContain">–</b></div>
+    <div class="kpi"><span>Calls completed</span><b id="kCalls">–</b></div>
+    <div class="kpi"><span>Warm transfers</span><b id="kTransfers">–</b></div>
+    <div class="kpi"><span>Blocked by control layer</span><b id="kBlocks">–</b></div>
+    <div class="kpi"><span>Avg turns per call</span><b id="kTurns">–</b></div>
+    <div class="kpi"><span>Avg backend time per turn</span><b id="kLatency">–</b></div>
+  </div>
+
+  <div class="charts">
+    <section class="panel"><div class="panel-head"><h2>What callers asked for</h2></div><div class="panel-body"><div class="bars" id="cIntents"></div></div></section>
+    <section class="panel"><div class="panel-head"><h2>Why calls were transferred</h2></div><div class="panel-body"><div class="bars" id="cReasons"></div></div></section>
+    <section class="panel"><div class="panel-head"><h2>Languages used</h2></div><div class="panel-body"><div class="bars" id="cLangs"></div></div></section>
+  </div>
+
+  <div class="split">
+    <section class="panel"><div class="panel-head"><h2>Recent calls</h2><div class="spacer"></div><span class="pill ghost" style="color:var(--muted);border-color:var(--line)">Click a row for its audit trail</span></div>
+      <div class="panel-body" style="padding:0 8px"><table class="calls"><thead><tr><th>Time</th><th>Caller</th><th>Customer</th><th>Languages</th><th>Intents</th><th>Outcome</th><th>Turns</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+    <section class="panel"><div class="panel-head"><h2>Audit trail</h2><div class="spacer"></div><span class="pill ghost" style="color:var(--muted);border-color:var(--line)" id="detailId">—</span></div>
+      <div class="panel-body" id="detail"><p class="detail-empty">Select a call to see every turn, tool call, confirmation and decision.</p></div></section>
+  </div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LANG = { en: "English", hi: "Hindi", hinglish: "Hinglish" };
+const REASON = { caller_asked: "Caller asked for a person", sensitive_request: "Dispute / fraud / complaint", frustration: "Frustration detected",
+  low_confidence: "Low confidence twice", auth_failed: "Authentication failed", service_unavailable: "Bank service down",
+  action_failed: "Action not confirmed", accepted_offer: "Accepted specialist offer" };
+const INTENT = { balance: "Balance", kb: "Product / policy question", fd: "Fixed deposit", loan_emi: "Loan EMI", credit_card: "Credit card dues",
+  txn_history: "Recent transactions", summary: "Relationship summary", card_block: "Block a card", card_controls: "Card controls (ATM/POS/online)",
+  dispute: "Dispute / fraud", human_agent: "Asked for a person", unknown: "Not understood" };
+const OUTCOME = { resolved: ["Resolved", "ok"], transferred: ["Transferred", "warn"], ended: ["Ended", "ghost"], in_progress: ["In progress", "lang"] };
+let selected = null;
+
+function bars(el, data, labels = {}, alt = false) {
+  const entries = Object.entries(data).slice(0, 8);
+  const max = Math.max(1, ...entries.map(([, v]) => v));
+  el.innerHTML = entries.length ? entries.map(([k, v]) => `<div class="bar-row"><span>${esc(labels[k] || k)}</span><div class="bar-track"><div class="bar-fill ${alt ? "alt" : ""}" style="width:${(100 * v) / max}%"></div></div><b>${v}</b></div>`).join("")
+    : `<p class="detail-empty">No data yet. Make a few calls.</p>`;
+}
+
+async function refresh() {
+  const [s, calls] = await Promise.all([fetch("/api/stats").then((r) => r.json()), fetch("/api/calls").then((r) => r.json())]);
+  $("kContain").textContent = s.total_calls ? `${s.containment_pct}%` : "–";
+  $("kCalls").textContent = s.total_calls; $("kTransfers").textContent = s.transferred; $("kBlocks").textContent = s.control_blocks;
+  $("kTurns").textContent = s.avg_turns; $("kLatency").textContent = s.avg_turn_ms ? `${s.avg_turn_ms} ms` : "–";
+  const intents = Object.fromEntries(Object.entries(s.intents).filter(([k]) => !["affirm", "deny", "greet", "goodbye"].includes(k)));
+  bars($("cIntents"), intents, INTENT);
+  bars($("cReasons"), s.escalation_reasons, REASON, true);
+  bars($("cLangs"), s.languages, LANG);
+  $("rows").innerHTML = calls.map((c) => {
+    const [o, cls] = OUTCOME[c.outcome] || [c.outcome, "ghost"];
+    const langs = JSON.parse(c.languages || "[]").map((l) => LANG[l] || l).join(", ");
+    const intentsList = [...new Set(JSON.parse(c.intents || "[]").filter((i) => !["affirm", "deny", "greet", "goodbye"].includes(i)))].map((i) => INTENT[i] || i).join(", ");
+    return `<tr class="row" data-id="${c.call_id}" ${c.call_id === selected ? 'style="background:var(--tint)"' : ""}><td>${new Date(c.started_at * 1000).toLocaleTimeString()}</td><td>${esc(c.caller_masked)}</td><td>${esc(c.customer_ref || "not verified")}</td><td>${esc(langs || "–")}</td><td>${esc(intentsList || "–")}</td><td><span class="pill ${cls}">${o}</span>${c.escalation_reason ? `<br><small style="color:var(--muted)">${esc(REASON[c.escalation_reason] || c.escalation_reason)}</small>` : ""}</td><td>${c.turns ?? 0}</td></tr>`;
+  }).join("") || `<tr><td colspan="7" class="detail-empty">No calls yet.</td></tr>`;
+  $("updated").textContent = "Updated " + new Date().toLocaleTimeString();
+}
+
+const KIND = { caller: "Caller", bot: "Vaani", nlu: "NLU", dialog: "Dialogue", auth: "Auth", control: "Control", tool: "Bank API", confirm: "Confirm",
+  action: "Action", kb: "Knowledge", escalation: "Transfer", dtmf: "Keypad", redaction: "Redaction", lang: "Language", system: "System" };
+async function showCall(id) {
+  selected = id; $("detailId").textContent = id;
+  const d = await fetch(`/api/calls/${id}`).then((r) => r.json());
+  const t0 = d.events.length ? d.events[0].ts : 0;
+  $("detail").innerHTML = `<ul class="timeline">${d.events.map((e) => `<li class="ev ${e.status}"><time>${(e.ts - t0).toFixed(1)}s</time><span class="dot" style="width:40px;background:${e.kind === "control" ? "#B3261E" : e.kind === "caller" ? "#8F7DF0" : e.kind === "bot" ? "#1A1430" : "#5B3FD6"}">${esc(KIND[e.kind]?.slice(0, 3).toUpperCase() || "•")}</span><div class="label">${e.status === "blocked" ? '<span class="tag blocked">BLOCKED</span>' : ""}<b>${esc(KIND[e.kind] || e.kind)}:</b> ${esc(e.label)}</div></li>`).join("")}</ul>`;
+  refresh();
+}
+$("rows").onclick = (e) => { const tr = e.target.closest("tr.row"); if (tr) showCall(tr.dataset.id); };
+refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>

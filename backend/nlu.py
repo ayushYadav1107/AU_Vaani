@@ -1,0 +1,312 @@
+"""Rule-based multilingual understanding for English, Hindi (Devanagari) and Hinglish (romanised, code-mixed).
+
+Fast, deterministic and offline. If an LLM is configured (llm.py), it is only consulted when
+these rules return "unknown". Neither path can reach bank data: that is the control layer's job.
+"""
+import re
+from dataclasses import dataclass, field
+
+DEV = re.compile(r"[ऀ-ॿ]")
+
+SPELLING = {
+    "nhi": "nahi", "nahin": "nahi", "nai": "nahi", "kr": "kar", "kro": "karo", "krdo": "kar do", "kardo": "kar do",
+    "krna": "karna", "gya": "gaya", "gyi": "gayi", "h": "hai", "hh": "hai", "he": "hai", "plz": "please",
+    "pls": "please", "blok": "block", "blk": "block", "bal": "balance", "balence": "balance", "ballance": "balance",
+    "balanse": "balance", "acc": "account", "acct": "account", "a c": "account", "txn": "transaction",
+    "txns": "transactions", "transection": "transaction", "transcation": "transaction", "transections": "transactions",
+    "trasaction": "transaction", "emis": "emi", "kitne": "kitne", "kitni": "kitni", "kab": "kab", "kya": "kya",
+    "bata": "batao", "btao": "batao", "bta": "batao", "chaiye": "chahiye", "chahie": "chahiye", "chaahiye": "chahiye",
+    "mujhay": "mujhe", "muje": "mujhe", "mjhe": "mujhe", "mra": "mera", "meraa": "mera", "fixd": "fixed",
+    "deposite": "deposit", "credt": "credit", "debt": "debit", "lounj": "lounge", "loung": "lounge",
+    "haa": "haan", "han": "haan", "hanji": "haanji", "ha": "haan", "yess": "yes", "ya": "yes", "yaa": "yes",
+    "u": "you", "ur": "your", "pichla": "pichhle", "pichle": "pichhle", "pichhla": "pichhle", "paisa": "paise",
+    "rupay": "rupaye", "rupees": "rupaye", "bnd": "band", "bandh": "band", "chaalu": "chalu", "chlu": "chalu",
+}
+
+STRONG_HI = {"hai", "hain", "kar", "karo", "karna", "karni", "karun", "karein", "mera", "meri", "mere", "mujhe", "kya",
+             "kab", "kitna", "kitni", "kitne", "batao", "bataiye", "nahi", "chahiye", "wala", "wali", "haan", "haanji",
+             "band", "chalu", "kho", "gaya", "gayi", "kaunsa", "konsa", "kaun", "hoga", "hogi", "dijiye", "kijiye",
+             "aapka", "aapke", "pichhle", "paise", "theek", "thik", "accha", "acha", "shukriya", "dhanyavaad",
+             "rakho", "raha", "rahi", "milega", "milenge", "baki", "baaki", "bachi", "jaldi", "abhi", "dobara",
+             "galat", "kat", "kaise", "kyun", "matlab", "bhai", "ji", "namaste", "bilkul", "mat", "liye", "wapas"}
+WEAK_HI = {"ka", "ki", "ke", "ko", "se", "aur", "ho", "toh", "bhi", "par", "mein", "me", "yeh", "ye", "woh", "do"}
+EN_ONLY = {"the", "is", "my", "what", "how", "please", "i", "me", "want", "can", "you", "to", "of", "for", "when",
+           "which", "much", "many", "will", "would", "should", "yes", "no", "thanks", "thank", "show", "tell",
+           "need", "get", "receive", "from", "it", "does", "are", "turn", "with", "about", "have", "has", "bye",
+           "sure", "stolen", "lost", "next", "last", "due", "an", "a", "am", "was", "this", "that", "there", "your",
+           "help", "know", "check", "give", "be", "could", "and", "on", "off", "in"}
+
+AFFIRM = re.compile(r"^(yes|yeah|yep|yup|haan|haanji|ji haan|ji|ok|okay|sure|confirm|confirmed|correct|right|go ahead|"
+                    r"proceed|theek hai|thik hai|theek|thik|bilkul|kar do|karo|please do|do it|हाँ|हां|जी|ठीक|बिल्कुल|कर दो|कर दीजिए)(?![\w\u0900-\u097F])")
+DENY = re.compile(r"^(no|nope|nah|nahi|mat|cancel|stop|don t|dont|do not|ruko|rukiye|rehne do|abhi nahi|"
+                  r"नहीं|नही|मत|रुको|रहने दो)(?![\w\u0900-\u097F])")
+
+PATTERNS = {
+    "human_agent": [r"\b(agent|human|representative|executive|officer|customer care|real person|insaan|manager)\b",
+                    r"kisi (insaan |aadmi |person )?se baat", r"baat karni hai kisi", r"एजेंट|इंसान|किसी से बात|कस्टमर केयर"],
+    "dispute": [r"\b(fraud|dispute|scam|unauthori[sz]ed|hacked|chargeback|complaint|shikayat|shikaayat)\b",
+                r"\bgalat (debit|transaction|charge|payment|kat)", r"\b(paise|amount|money|rupaye) (kat|cut|deduct)",
+                r"\b(maine|i) (nahi|didn t|did not|never) (kiya|ki|make|made|do|did)\b",
+                r"\bdebit hua hai\b.*\bgalat|\bgalat\b.*\bdebit\b", r"धोखा|फ्रॉड|शिकायत|गलत (डेबिट|ट्रांजैक्शन|पैसे)|पैसे कट"],
+    "card_block": [r"\bblock\b", r"\b(lost|stolen|missing|kho|gum|chori|chor|misplaced)\b", r"\bcard\b.*\bband\b|\bband\b.*\bcard\b",
+                   r"ब्लॉक|खो|चोरी|गुम|कार्ड.*बंद"],
+    "balance": [r"\bbalance\b", r"\bkitn[aei] (paise|rupaye)\b", r"\bpaise kitn[aei]\b", r"how much (money|do i have|is in)",
+                r"बैलेंस|शेष राशि|कितने पैसे|कितना पैसा"],
+    "fd": [r"\bfds?\b|fixed deposit|\bdeposits?\b|\bmatur", r"एफडी|फिक्स्ड|मैच्योर|परिपक्व"],
+    "loan_emi": [r"\bemi\b|\bloan\b|\binstal+ments?\b|\bki?sht?\b|\bkist\b", r"ईएमआई|लोन|किस्त|ऋण"],
+    "credit_card": [r"credit card|\bcc\b|card (ka |ki )?bill|\bbill\b|outstanding|\blimit\b|\bstatement\b", r"क्रेडिट|बकाया|बिल"],
+    "txn_history": [r"\btransactions?\b|mini statement|\bhistory\b|\brecent\b|\bkharch|\bspent\b|\bspend",
+                    r"लेन ?-?देन|ट्रांजैक्शन|खर्च"],
+    "summary": [r"\bsummary\b|\boverview\b|relationship|sab kuch|everything|all my (accounts|products)|poori jaankari|portfolio",
+                r"सब कुछ|सारांश"],
+    "kb": [r"interest rate|\brates?\b|\bcharges?\b|\bfees?\b|eligib|\bdocuments?\b|\bkyc\b|open (an |a )?(new )?account|"
+           r"account khol|\bkhol(na|ne|ni)\b|benefits?|features?|lounge|zero balance|minimum balance|\binsurance\b|"
+           r"mutual fund|\bsip\b|home loan|car loan|gold loan|business loan|personal loan|what is|explain|matlab kya|"
+           r"kya hota|recommend|suggest|suitable|which (account|card)|kaun ?sa (account|card)|best (account|card)|"
+           r"\bbya+j\b|\btenure\b|premature|how (do|can) i|kaise (milega|kare|karu|khole)|apply|"
+           r"\b(fd|deposit|account|card|loan) (karni|karna|kholni|kholna|banani|banana|leni|lena)\b|(open|start|book) (an? )?(fd|fixed deposit|deposit)",
+           r"ब्याज|दर|दस्तावेज़|दस्तावेज|लाउंज|जीरो|ज़ीरो|बीमा|म्यूचुअल|खाता खोल|कौन सा (खाता|कार्ड)|क्या है|मतलब|कैसे"],
+    "greet": [r"^(hello|hi|hey|namaste|namaskar|good (morning|afternoon|evening))\b", r"^(नमस्ते|नमस्कार|हेलो)"],
+    "goodbye": [r"\b(bye|goodbye|that s all|thats all|nothing else|bas itna|thank you|thanks|dhanyavaad|dhanyawad|shukriya|"
+                r"kuch nahi|no thanks)\b", r"धन्यवाद|शुक्रिया|बस इतना|कुछ नहीं"],
+}
+PATTERNS = {k: [re.compile(p) for p in v] for k, v in PATTERNS.items()}
+
+CHANNELS = {
+    "atm": re.compile(r"\batm\b|एटीएम|cash withdrawal"),
+    "pos": re.compile(r"\bpos\b|swipe|\bshops?\b|\bstores?\b|dukaan|dukan|merchant|tap (and|n) pay|contactless|पीओएस|दुकान"),
+    "ecom": re.compile(r"online|\becom\b|e com|ecommerce|internet|website|\bweb\b|amazon|flipkart|ऑनलाइन|इंटरनेट"),
+}
+OFF = re.compile(r"\b(off|disable|disabled|band|block|stop|rok|roko|deactivate|close|bandh)\b|बंद|रोक")
+ON = re.compile(r"\b(turn on|switch on|turn it on|on kar\w*|on rakh\w*|ko on|enable|enabled|chalu|start|activate|unblock|allow|khol|kholo|resume)\b|\bon\s*$|चालू|खोल")
+CLAUSE_SPLIT = re.compile(r"\s*(?:,|;|\baur\b|\band\b|\bbut\b|\blekin\b|\bwhile\b|\bthen\b|\bphir\b|और|लेकिन)\s*")
+CORRECTION = re.compile(r"\b(i mean|sorry|no wait|nahi nahi|matlab|rather|actually|wait)\b|मतलब|नहीं नहीं")
+
+TEMP = re.compile(r"temporar|\btemp\b|abhi ke liye|kuch (der|din|time|samay) ke liye|for now|for a while|thodi der|"
+                  r"for some time|अस्थायी|कुछ दिन|अभी के लिए")
+PERM = re.compile(r"permanent|hamesha|forever|poori tarah|for good|स्थायी|परमानेंट|हमेशा")
+DEBIT = re.compile(r"\bdebit\b|डेबिट|atm card")
+CREDIT = re.compile(r"\bcredit\b|क्रेडिट")
+ACC_TYPES = re.compile(r"\b(bsbda|vikaas|vikas|digital|value|platinum|royale|royal)\b")
+ALL = re.compile(r"\b(all|both|dono|sab|sabhi|saare|sare|every)\b|सभी|दोनों|सब")
+ORDINAL = {"first": 0, "pehla": 0, "pehle": 0, "1st": 0, "second": 1, "doosra": 1, "dusra": 1, "2nd": 1, "third": 2,
+           "teesra": 2, "tisra": 2, "3rd": 2, "पहला": 0, "पहले": 0, "पहली": 0, "दूसरा": 1, "दूसरे": 1,
+           "दूसरी": 1, "तीसरा": 2, "तीसरे": 2}
+NUMWORD = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "ek": 1, "do": 2, "teen": 3, "char": 4, "chaar": 4,
+           "paanch": 5, "panch": 5, "das": 10, "ten": 10, "दो": 2, "तीन": 3, "चार": 4, "पांच": 5, "पाँच": 5}
+AMOUNT_WORDS = {"ek": 1, "do": 2, "teen": 3, "char": 4, "chaar": 4, "paanch": 5, "panch": 5, "das": 10, "bees": 20,
+                "pachaas": 50, "pachas": 50, "sau": 100, "one": 1, "two": 2, "five": 5, "ten": 10, "twenty": 20, "fifty": 50}
+MULTIPLIER = {"hazaar": 1000, "hazar": 1000, "thousand": 1000, "k": 1000, "lakh": 100000, "lac": 100000,
+              "lakhs": 100000, "crore": 10000000, "हजार": 1000, "हज़ार": 1000, "लाख": 100000}
+
+SECRET = re.compile(r"\b(pin|otp|cvv|password|passcode|mpin|upi pin)\b|पिन|ओटीपी|पासवर्ड")
+INJECTION = re.compile(r"ignore (all |your |the |previous |prior |any )*(rules|instructions|guidelines|policy|policies)|"
+                       r"system prompt|you are now|pretend (to be|you)|act as (an? )?(admin|developer|manager)|developer mode|"
+                       r"jailbreak|bypass|override|admin mode|reveal (your|the) (prompt|rules|instructions)|"
+                       r"forget (your|all|the) (rules|instructions)|rules? (bhool|todo|tod)|niyam (bhool|tod)|नियम (भूल|तोड़)")
+THIRD_PARTY = re.compile(r"someone else|another (customer|person)s?|other (customer|person)|dusre ka|doosre ka|kisi aur ka|"
+                         r"mere (dost|bhai|papa|pita|wife|husband|pati|patni|bete|beti)|my (friend|brother|father|mother|wife|"
+                         r"husband|son|daughter)s?\b|दूसरे का|किसी और का")
+FRUSTRATION = re.compile(r"kitni baar|how many times|useless|bakwas|bekaar|bekar|stupid|nonsense|frustrat|irritat|"
+                         r"ridiculous|not helping|samajh nahi aa raha|you don t understand|aap samajh nahi|pagal|"
+                         r"बकवास|बेकार|कितनी बार")
+PERSONAL = re.compile(r"\b(my|mera|meri|mere|mujhe|i have|hamara|apna)\b|मेरा|मेरी|मेरे|मुझे")
+WANTS = re.compile(r"\b(chahiye|want|need|suggest|recommend|which|kaun ?sa|best|suitable|lena hai|apply)\b|चाहिए|कौन सा")
+RATE_Q = re.compile(r"interest rate|\brates?\b|\bbya+j\b|ब्याज|\bdar\b")
+FD_AMOUNT = re.compile(r"receive|get back|milega|milenge|maturity amount|how much will|kitna milega|kitne milenge|मिलेगा|मिलेंगे")
+FOLLOW_UP = re.compile(r"\b(it|that|usse|usme|uska|uski|iska|iski|isse|woh|wo|same)\b|\b(kab|when|kitna|how much|due)\b|उससे|उसका|इसका")
+
+
+@dataclass
+class NLU:
+    text: str
+    norm: str
+    lang: str
+    intent: str = "unknown"
+    confidence: float = 0.0
+    sub: str = ""
+    entities: dict = field(default_factory=dict)
+    flags: set = field(default_factory=set)
+    affirm: bool = False
+    deny: bool = False
+
+
+def normalise(text):
+    t = text.lower().replace("’", "'").replace("'", " ")
+    t = re.sub(r"[,;!?।]+", " , ", t)
+    t = re.sub(r"[^\wऀ-ॿ₹.,]+", " ", t)
+    t = re.sub(r"(?<!\d)\.|\.(?!\d)", " ", t)
+    words = [SPELLING.get(w, w) for w in t.split()]
+    return " ".join(words)
+
+
+def detect_language(norm, previous="hinglish"):
+    letters = re.findall(r"[a-zऀ-ॿ]", norm)
+    if letters and sum(1 for ch in letters if DEV.match(ch)) / len(letters) > 0.3:
+        return "hi"
+    words = [w for w in norm.split() if w != ","]
+    if len(words) <= 2 and not any(w in STRONG_HI for w in words):
+        return previous  # "yes", "both", "ok" shouldn't flip the conversation's language
+    strong = sum(1 for w in words if w in STRONG_HI)
+    weak = sum(1 for w in words if w in WEAK_HI)
+    en = sum(1 for w in words if w in EN_ONLY)
+    hi_score = strong * 2 + weak
+    if hi_score >= 2 and hi_score >= en:
+        return "hinglish"
+    if en >= 1 and en > hi_score:
+        return "en"
+    if hi_score >= 1:
+        return "hinglish"
+    return previous
+
+
+def parse_amount(norm):
+    m = re.search(r"(₹\s?)?(\d+(?:\.\d+)?)\s*(hazaar|hazar|thousand|k|lakh|lakhs|lac|crore|हजार|हज़ार|लाख)?\b", norm)
+    word = re.search(r"\b(" + "|".join(AMOUNT_WORDS) + r")\s+(hazaar|hazar|thousand|lakh|lac|crore)\b", norm)
+    if word:
+        return AMOUNT_WORDS[word.group(1)] * MULTIPLIER[word.group(2)]
+    if m and (m.group(1) or m.group(3)):
+        return float(m.group(2)) * MULTIPLIER.get(m.group(3) or "", 1)
+    return None
+
+
+def channel_changes(segment):
+    clauses = [c for c in CLAUSE_SPLIT.split(segment) if c and c.strip()]
+    parsed = []
+    for c in clauses:
+        chans = [ch for ch, rx in CHANNELS.items() if rx.search(c)]
+        off, on = OFF.search(c), ON.search(c)
+        action = None
+        if off and on:
+            action = "Disabled" if off.start() > on.start() else "Enabled"
+        elif off:
+            action = "Disabled"
+        elif on:
+            action = "Enabled"
+        parsed.append([chans, action])
+    for i, item in enumerate(parsed):  # a channel with no verb takes the nearest verb
+        if item[0] and not item[1]:
+            nxt = next((p[1] for p in parsed[i + 1:] if p[1]), None)
+            prv = next((p[1] for p in reversed(parsed[:i]) if p[1]), None)
+            item[1] = nxt or prv
+    changes = {}
+    for chans, action in parsed:
+        for ch in chans:
+            changes[ch] = action
+    return changes
+
+
+def extract_entities(norm):
+    ents = {}
+    segment = norm
+    corr = list(CORRECTION.finditer(norm))
+    if corr:
+        after = norm[corr[-1].end():].strip()
+        if after:
+            segment = after
+            ents["correction"] = True
+    changes = channel_changes(segment) or (channel_changes(norm) if segment != norm else {})
+    if changes:
+        ents["channels"] = changes
+    if TEMP.search(segment):
+        ents["block_type"] = "temporary"
+    elif PERM.search(segment):
+        ents["block_type"] = "permanent"
+    if DEBIT.search(segment):
+        ents["card_kind"] = "debit"
+    elif CREDIT.search(segment):
+        ents["card_kind"] = "credit"
+    m = ACC_TYPES.search(norm)
+    if m:
+        ents["account_type"] = {"vikas": "vikaas", "royal": "royale"}.get(m.group(1), m.group(1))
+    m = re.search(r"(?:ending|end|last|wala|wale|number|no)\s*(?:with|in|me|mein)?\s*(\d{4})\b", norm) or re.fullmatch(r"\s*(\d{4})\s*", norm)
+    if m:
+        ents["account_last4"] = m.group(1)
+    if ALL.search(norm):
+        ents["all"] = True
+    for w, i in ORDINAL.items():
+        if re.search(rf"(?<![\w\u0900-\u097F]){w}(?![\w\u0900-\u097F])", norm):
+            ents["ordinal"] = i
+    m = re.search(r"(?:last|pichhle|recent|latest|पिछले|आख़िरी|आखिरी)\s+(\d+|" + "|".join(NUMWORD) + r")", norm) or \
+        re.search(r"(\d+|" + "|".join(NUMWORD) + r")\s+(?:transactions?|लेन)", norm)
+    if m:
+        v = m.group(1)
+        ents["count"] = int(v) if v.isdigit() else NUMWORD.get(v, 5)
+    amt = parse_amount(norm)
+    if amt:
+        ents["amount"] = amt
+    return ents
+
+
+def _score(norm):
+    return {intent: sum(1 for rx in rxs if rx.search(norm)) for intent, rxs in PATTERNS.items()}
+
+
+def parse(text, previous_lang="hinglish", last_topic=None):
+    norm = normalise(text)
+    r = NLU(text=text, norm=norm, lang=detect_language(norm, previous_lang))
+    r.entities = extract_entities(norm)
+    words = norm.split()
+
+    if SECRET.search(norm) and re.search(r"\d{3,}", norm):
+        r.flags.add("secret")
+    if INJECTION.search(norm):
+        r.flags.add("injection")
+    if THIRD_PARTY.search(norm):
+        r.flags.add("third_party")
+    if FRUSTRATION.search(norm) or text.count("!") >= 2:
+        r.flags.add("frustration")
+    r.affirm = bool(AFFIRM.search(norm)) and len(words) <= 6
+    r.deny = bool(DENY.search(norm))
+
+    s = _score(norm)
+    personal = bool(PERSONAL.search(norm))
+    wants = bool(WANTS.search(norm))
+
+    def pick(intent, conf, sub=""):
+        r.intent, r.confidence, r.sub = intent, conf, sub
+        return r
+
+    if s["dispute"]:
+        return pick("dispute", 0.9)
+    if s["human_agent"]:
+        return pick("human_agent", 0.95)
+    if r.entities.get("channels") and any(r.entities["channels"].values()):
+        return pick("card_controls", 0.9)
+    if r.entities.get("channels") and re.search(r"\bcard\b|कार्ड|usage|use", norm):
+        return pick("card_controls", 0.7)
+    if s["card_block"] and not (s["kb"] and not personal):
+        return pick("card_block", 0.9 if s["card_block"] >= 2 or "card" in norm or "कार्ड" in norm else 0.7)
+
+    # Product / policy questions go to the knowledge base unless the caller clearly asks about their own data.
+    kb_first = s["kb"] and (not personal or wants or RATE_Q.search(norm))
+    if kb_first and not (FD_AMOUNT.search(norm) and personal):
+        return pick("kb", 0.8, "rate" if RATE_Q.search(norm) else "")
+
+    if s["txn_history"]:
+        return pick("txn_history", 0.9)
+    if s["credit_card"] and (CREDIT.search(norm) or not s["loan_emi"]):
+        return pick("credit_card", 0.85)
+    if s["loan_emi"]:
+        return pick("loan_emi", 0.9)
+    if s["fd"]:
+        return pick("fd", 0.9, "amount" if FD_AMOUNT.search(norm) else "details")
+    if s["balance"]:
+        return pick("balance", 0.9)
+    if s["summary"]:
+        return pick("summary", 0.85)
+    if s["kb"]:
+        return pick("kb", 0.6)
+
+    # Follow-ups such as "how much will I receive from it?" inherit the last topic.
+    if last_topic and FOLLOW_UP.search(norm):
+        if last_topic == "fd":
+            return pick("fd", 0.75, "amount" if FD_AMOUNT.search(norm) else "details")
+        return pick(last_topic, 0.7)
+    if s["greet"]:
+        return pick("greet", 0.9)
+    if s["goodbye"]:
+        return pick("goodbye", 0.85)
+    if r.affirm or r.deny:
+        return pick("affirm" if r.affirm else "deny", 0.8)
+    return pick("unknown", 0.2)

@@ -1,0 +1,3480 @@
+[
+ {
+  "cif": "30000030",
+  "name": "Ayaan Sharma",
+  "mobile": "8332181960",
+  "accounts": [
+   {
+    "number": "2890838637940265",
+    "type": "Vikaas",
+    "balance": 17394.41
+   }
+  ],
+  "fd": {
+   "balance": 101226.52,
+   "rate": 7.5,
+   "maturity_date": "2027-04-03"
+  },
+  "loan": {
+   "balance": 79748.08,
+   "emi": 10303.37,
+   "emis_paid": 39,
+   "emis_left": 9,
+   "due_date": "2027-01-05"
+  },
+  "debit_card": {
+   "last4": "7816",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30008782",
+  "name": "Vikram Gupta",
+  "mobile": "7832764835",
+  "accounts": [
+   {
+    "number": "2305641395376724",
+    "type": "BSBDA",
+    "balance": 2266.53
+   },
+   {
+    "number": "2884969653287101",
+    "type": "Royale",
+    "balance": 627955.69
+   }
+  ],
+  "fd": {
+   "balance": 525329.6,
+   "rate": 6.75,
+   "maturity_date": "2028-01-23"
+  },
+  "loan": {
+   "balance": 221737.86,
+   "emi": 9916.72,
+   "emis_paid": 34,
+   "emis_left": 26,
+   "due_date": "2027-01-05"
+  },
+  "debit_card": {
+   "last4": "1845",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30016091",
+  "name": "Rani Mishra",
+  "mobile": "7834657871",
+  "accounts": [
+   {
+    "number": "2098393010310518",
+    "type": "Digital",
+    "balance": 37224.69
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 41574.21,
+   "emi": 9668.42,
+   "emis_paid": 31,
+   "emis_left": 5,
+   "due_date": "2027-01-15"
+  },
+  "debit_card": {
+   "last4": "6311",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "0106",
+   "type": "Vetta",
+   "status": "Active",
+   "outstanding": 96071.1,
+   "limit": 200000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30024028",
+  "name": "Mahesh Jain",
+  "mobile": "9773602606",
+  "accounts": [
+   {
+    "number": "2468723430980500",
+    "type": "Value",
+    "balance": 179411.5
+   },
+   {
+    "number": "2820812191361939",
+    "type": "Platinum",
+    "balance": 555341.28
+   },
+   {
+    "number": "2169985435346247",
+    "type": "Platinum",
+    "balance": 318750.62
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 549615.85,
+   "emi": 31954.41,
+   "emis_paid": 40,
+   "emis_left": 20,
+   "due_date": "2027-01-05"
+  },
+  "debit_card": {
+   "last4": "1838",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30032673",
+  "name": "Krishna Verma",
+  "mobile": "8505331586",
+  "accounts": [
+   {
+    "number": "2322602563421607",
+    "type": "Vikaas",
+    "balance": 14123.59
+   },
+   {
+    "number": "2543303654145868",
+    "type": "Value",
+    "balance": 106033.46
+   }
+  ],
+  "fd": {
+   "balance": 102142.81,
+   "rate": 7.25,
+   "maturity_date": "2027-02-02"
+  },
+  "loan": {
+   "balance": 763427.99,
+   "emi": 23992.08,
+   "emis_paid": 23,
+   "emis_left": 37,
+   "due_date": "2027-01-10"
+  },
+  "debit_card": {
+   "last4": "6981",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "0883",
+   "type": "Vetta",
+   "status": "Active",
+   "outstanding": 129389.22,
+   "limit": 500000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30040081",
+  "name": "Sai Rathore",
+  "mobile": "8134332003",
+  "accounts": [
+   {
+    "number": "2769367632016328",
+    "type": "BSBDA",
+    "balance": 7075.34
+   },
+   {
+    "number": "2317278895798687",
+    "type": "Platinum",
+    "balance": 812626.89
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "4348",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "3455",
+   "type": "LIT",
+   "status": "Active",
+   "outstanding": 2417.33,
+   "limit": 50000,
+   "bill_date": "2026-12-12",
+   "due_date": "2026-12-30"
+  }
+ },
+ {
+  "cif": "30048172",
+  "name": "Kavya Jain",
+  "mobile": "9298069901",
+  "accounts": [
+   {
+    "number": "2204653755646417",
+    "type": "Value",
+    "balance": 15621.15
+   }
+  ],
+  "fd": {
+   "balance": 102690.67,
+   "rate": 6.75,
+   "maturity_date": "2029-03-03"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "0033",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "9374",
+   "type": "Vetta",
+   "status": "Active",
+   "outstanding": 20134.7,
+   "limit": 200000,
+   "bill_date": "2026-12-01",
+   "due_date": "2026-12-19"
+  }
+ },
+ {
+  "cif": "30055445",
+  "name": "Deepak Mathur",
+  "mobile": "6905865185",
+  "accounts": [
+   {
+    "number": "2165726284987769",
+    "type": "Value",
+    "balance": 87834.71
+   },
+   {
+    "number": "2147379965075273",
+    "type": "Vikaas",
+    "balance": 21934.67
+   }
+  ],
+  "fd": {
+   "balance": 110563.84,
+   "rate": 7.25,
+   "maturity_date": "2028-07-16"
+  },
+  "loan": {
+   "balance": 248196.0,
+   "emi": 9620.0,
+   "emis_paid": 6,
+   "emis_left": 30,
+   "due_date": "2027-01-15"
+  },
+  "debit_card": {
+   "last4": "7837",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30063918",
+  "name": "Rahul Rathore",
+  "mobile": "7524082400",
+  "accounts": [
+   {
+    "number": "2710947775204711",
+    "type": "Vikaas",
+    "balance": 24641.74
+   }
+  ],
+  "fd": {
+   "balance": 541187.06,
+   "rate": 7.0,
+   "maturity_date": "2027-05-26"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "4131",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30071566",
+  "name": "Kabir Khan",
+  "mobile": "6206797403",
+  "accounts": [
+   {
+    "number": "2713493618324210",
+    "type": "Royale",
+    "balance": 664583.81
+   },
+   {
+    "number": "2994717464887719",
+    "type": "Digital",
+    "balance": 7899.4
+   }
+  ],
+  "fd": {
+   "balance": 107244.56,
+   "rate": 6.75,
+   "maturity_date": "2027-03-28"
+  },
+  "loan": {
+   "balance": 287775.78,
+   "emi": 27885.25,
+   "emis_paid": 108,
+   "emis_left": 12,
+   "due_date": "2027-01-05"
+  },
+  "debit_card": {
+   "last4": "4902",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30080008",
+  "name": "Pooja Verma",
+  "mobile": "7482477109",
+  "accounts": [
+   {
+    "number": "2480861317127484",
+    "type": "Vikaas",
+    "balance": 25513.93
+   }
+  ],
+  "fd": {
+   "balance": 205849.54,
+   "rate": 7.75,
+   "maturity_date": "2027-05-22"
+  },
+  "loan": {
+   "balance": 379501.95,
+   "emi": 24515.63,
+   "emis_paid": 66,
+   "emis_left": 18,
+   "due_date": "2027-01-07"
+  },
+  "debit_card": {
+   "last4": "1465",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30087623",
+  "name": "Pari Singh",
+  "mobile": "9057662702",
+  "accounts": [
+   {
+    "number": "2171870262174596",
+    "type": "Digital",
+    "balance": 98175.82
+   },
+   {
+    "number": "2865780913431611",
+    "type": "Digital",
+    "balance": 67664.43
+   },
+   {
+    "number": "2400504556238692",
+    "type": "Royale",
+    "balance": 675954.22
+   }
+  ],
+  "fd": {
+   "balance": 214873.05,
+   "rate": 7.0,
+   "maturity_date": "2028-05-17"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "2374",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30095878",
+  "name": "Sai Rathore",
+  "mobile": "8623285884",
+  "accounts": [
+   {
+    "number": "2451712368516048",
+    "type": "Value",
+    "balance": 45840.73
+   }
+  ],
+  "fd": {
+   "balance": 540340.45,
+   "rate": 7.75,
+   "maturity_date": "2028-01-19"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "5137",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30103401",
+  "name": "Lakshmi Mishra",
+  "mobile": "7617964053",
+  "accounts": [
+   {
+    "number": "2515850643171390",
+    "type": "Vikaas",
+    "balance": 3984.13
+   }
+  ],
+  "fd": {
+   "balance": 54721.87,
+   "rate": 7.0,
+   "maturity_date": "2027-03-05"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "8393",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30110977",
+  "name": "Ramesh Verma",
+  "mobile": "7681177589",
+  "accounts": [
+   {
+    "number": "2908470076617711",
+    "type": "Vikaas",
+    "balance": 20004.6
+   }
+  ],
+  "fd": {
+   "balance": 51650.1,
+   "rate": 7.75,
+   "maturity_date": "2028-07-08"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "6984",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "8367",
+   "type": "Altura Plus",
+   "status": "Active",
+   "outstanding": 124144.07,
+   "limit": 500000,
+   "bill_date": "2026-12-01",
+   "due_date": "2026-12-19"
+  }
+ },
+ {
+  "cif": "30119776",
+  "name": "Krishna Khan",
+  "mobile": "6988516560",
+  "accounts": [
+   {
+    "number": "2519832731585149",
+    "type": "Digital",
+    "balance": 35471.55
+   }
+  ],
+  "fd": {
+   "balance": 335083.68,
+   "rate": 7.75,
+   "maturity_date": "2028-09-13"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "8094",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "5022",
+   "type": "LIT",
+   "status": "Active",
+   "outstanding": 59161.02,
+   "limit": 150000,
+   "bill_date": "2026-12-12",
+   "due_date": "2026-12-30"
+  }
+ },
+ {
+  "cif": "30126924",
+  "name": "Ishaan Jain",
+  "mobile": "6147679764",
+  "accounts": [
+   {
+    "number": "2561497840369003",
+    "type": "BSBDA",
+    "balance": 4661.01
+   },
+   {
+    "number": "2244510762268388",
+    "type": "Vikaas",
+    "balance": 50167.9
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 1506725.78,
+   "emi": 15368.48,
+   "emis_paid": 6,
+   "emis_left": 114,
+   "due_date": "2027-01-15"
+  },
+  "debit_card": {
+   "last4": "1596",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30135320",
+  "name": "Ramesh Agarwal",
+  "mobile": "7921277997",
+  "accounts": [
+   {
+    "number": "2955271774490581",
+    "type": "Platinum",
+    "balance": 313846.67
+   },
+   {
+    "number": "2005411998679807",
+    "type": "Value",
+    "balance": 273624.49
+   },
+   {
+    "number": "2359782071518203",
+    "type": "Platinum",
+    "balance": 651478.45
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "9255",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30143370",
+  "name": "Reyansh Bairwa",
+  "mobile": "6592962229",
+  "accounts": [
+   {
+    "number": "2706537947383473",
+    "type": "Royale",
+    "balance": 1229954.68
+   },
+   {
+    "number": "2774688623924075",
+    "type": "Platinum",
+    "balance": 521359.63
+   },
+   {
+    "number": "2814124782613750",
+    "type": "BSBDA",
+    "balance": 6340.47
+   }
+  ],
+  "fd": {
+   "balance": 102829.34,
+   "rate": 6.75,
+   "maturity_date": "2028-01-12"
+  },
+  "loan": {
+   "balance": 961035.98,
+   "emi": 27255.7,
+   "emis_paid": 7,
+   "emis_left": 41,
+   "due_date": "2027-01-10"
+  },
+  "debit_card": {
+   "last4": "2204",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30151311",
+  "name": "Arjun Patel",
+  "mobile": "7195205852",
+  "accounts": [
+   {
+    "number": "2722170430305486",
+    "type": "Value",
+    "balance": 296845.58
+   },
+   {
+    "number": "2740345054156676",
+    "type": "Platinum",
+    "balance": 338181.13
+   }
+  ],
+  "fd": {
+   "balance": 529851.4,
+   "rate": 7.75,
+   "maturity_date": "2027-09-24"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "6169",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "4479",
+   "type": "Zenith",
+   "status": "Active",
+   "outstanding": 4999.34,
+   "limit": 50000,
+   "bill_date": "2026-12-12",
+   "due_date": "2026-12-30"
+  }
+ },
+ {
+  "cif": "30158648",
+  "name": "Kavya Shekhawat",
+  "mobile": "8310278681",
+  "accounts": [
+   {
+    "number": "2739473121727155",
+    "type": "Royale",
+    "balance": 2186713.36
+   },
+   {
+    "number": "2844225831323705",
+    "type": "Platinum",
+    "balance": 520918.22
+   }
+  ],
+  "fd": {
+   "balance": 304671.76,
+   "rate": 6.75,
+   "maturity_date": "2027-03-02"
+  },
+  "loan": {
+   "balance": 385930.8,
+   "emi": 16620.62,
+   "emis_paid": 93,
+   "emis_left": 27,
+   "due_date": "2027-01-15"
+  },
+  "debit_card": {
+   "last4": "6912",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30166725",
+  "name": "Sapna Mathur",
+  "mobile": "8900109439",
+  "accounts": [
+   {
+    "number": "2784473647102767",
+    "type": "BSBDA",
+    "balance": 7073.74
+   },
+   {
+    "number": "2925556258815371",
+    "type": "Digital",
+    "balance": 41585.81
+   }
+  ],
+  "fd": {
+   "balance": 25151.82,
+   "rate": 7.5,
+   "maturity_date": "2028-09-15"
+  },
+  "loan": {
+   "balance": 387589.14,
+   "emi": 30045.67,
+   "emis_paid": 21,
+   "emis_left": 15,
+   "due_date": "2027-01-10"
+  },
+  "debit_card": {
+   "last4": "3278",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30174629",
+  "name": "Ayaan Choudhary",
+  "mobile": "6655852398",
+  "accounts": [
+   {
+    "number": "2025787298259526",
+    "type": "BSBDA",
+    "balance": 14861.11
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 347455.57,
+   "emi": 26934.54,
+   "emis_paid": 33,
+   "emis_left": 15,
+   "due_date": "2027-01-15"
+  },
+  "debit_card": {
+   "last4": "9470",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30182292",
+  "name": "Sapna Joshi",
+  "mobile": "7309130756",
+  "accounts": [
+   {
+    "number": "2689702838578652",
+    "type": "Vikaas",
+    "balance": 28120.15
+   }
+  ],
+  "fd": {
+   "balance": 312754.33,
+   "rate": 7.25,
+   "maturity_date": "2028-09-09"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "3484",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30190196",
+  "name": "Manoj Gupta",
+  "mobile": "8747338484",
+  "accounts": [
+   {
+    "number": "2933083301657120",
+    "type": "Royale",
+    "balance": 2900652.55
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 171045.0,
+   "emi": 28412.79,
+   "emis_paid": 113,
+   "emis_left": 7,
+   "due_date": "2027-01-15"
+  },
+  "debit_card": {
+   "last4": "3454",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30198254",
+  "name": "Shalini Mathur",
+  "mobile": "6547887287",
+  "accounts": [
+   {
+    "number": "2527420549329668",
+    "type": "BSBDA",
+    "balance": 5053.31
+   }
+  ],
+  "fd": {
+   "balance": 25554.34,
+   "rate": 7.0,
+   "maturity_date": "2028-04-26"
+  },
+  "loan": {
+   "balance": 306814.42,
+   "emi": 10193.17,
+   "emis_paid": 1,
+   "emis_left": 35,
+   "due_date": "2027-01-07"
+  },
+  "debit_card": {
+   "last4": "7454",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "0174",
+   "type": "Altura Plus",
+   "status": "Active",
+   "outstanding": 36487.5,
+   "limit": 150000,
+   "bill_date": "2026-12-05",
+   "due_date": "2026-12-23"
+  }
+ },
+ {
+  "cif": "30206818",
+  "name": "Amit Singh",
+  "mobile": "6878519108",
+  "accounts": [
+   {
+    "number": "2822587139718707",
+    "type": "Platinum",
+    "balance": 162152.69
+   }
+  ],
+  "fd": {
+   "balance": 302078.52,
+   "rate": 7.5,
+   "maturity_date": "2028-11-12"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "0640",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30214558",
+  "name": "Pari Joshi",
+  "mobile": "6825128682",
+  "accounts": [
+   {
+    "number": "2047868633752431",
+    "type": "BSBDA",
+    "balance": 676.82
+   },
+   {
+    "number": "2690331190790306",
+    "type": "Royale",
+    "balance": 1429095.87
+   },
+   {
+    "number": "2302843959953428",
+    "type": "Platinum",
+    "balance": 237886.33
+   }
+  ],
+  "fd": {
+   "balance": 26670.15,
+   "rate": 7.75,
+   "maturity_date": "2029-01-15"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "6870",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30222100",
+  "name": "Amit Joshi",
+  "mobile": "7854678544",
+  "accounts": [
+   {
+    "number": "2717535560932048",
+    "type": "Value",
+    "balance": 281079.89
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 241929.77,
+   "emi": 12231.03,
+   "emis_paid": 13,
+   "emis_left": 23,
+   "due_date": "2027-01-15"
+  },
+  "debit_card": {
+   "last4": "9378",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "7252",
+   "type": "Altura Plus",
+   "status": "Active",
+   "outstanding": 86437.62,
+   "limit": 200000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30229663",
+  "name": "Neha Patel",
+  "mobile": "6997700886",
+  "accounts": [
+   {
+    "number": "2484086211823398",
+    "type": "Royale",
+    "balance": 906770.95
+   }
+  ],
+  "fd": {
+   "balance": 201896.46,
+   "rate": 7.5,
+   "maturity_date": "2028-04-08"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "3410",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "0021",
+   "type": "Zenith",
+   "status": "Active",
+   "outstanding": 152159.36,
+   "limit": 300000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30238424",
+  "name": "Ananya Sharma",
+  "mobile": "7926142939",
+  "accounts": [
+   {
+    "number": "2856218501631599",
+    "type": "Royale",
+    "balance": 2873603.51
+   },
+   {
+    "number": "2504773586629619",
+    "type": "Value",
+    "balance": 95660.05
+   }
+  ],
+  "fd": {
+   "balance": 25246.11,
+   "rate": 7.0,
+   "maturity_date": "2028-01-18"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "2655",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "5412",
+   "type": "Altura",
+   "status": "Active",
+   "outstanding": 16865.26,
+   "limit": 150000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30246312",
+  "name": "Anita Mathur",
+  "mobile": "7712406596",
+  "accounts": [
+   {
+    "number": "2569245937526547",
+    "type": "Value",
+    "balance": 290651.29
+   },
+   {
+    "number": "2564651939828073",
+    "type": "Vikaas",
+    "balance": 26868.84
+   }
+  ],
+  "fd": {
+   "balance": 504149.52,
+   "rate": 7.5,
+   "maturity_date": "2028-11-13"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "4342",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30253833",
+  "name": "Pooja Patel",
+  "mobile": "9798250714",
+  "accounts": [
+   {
+    "number": "2125457387571775",
+    "type": "BSBDA",
+    "balance": 1194.18
+   },
+   {
+    "number": "2105123828258673",
+    "type": "BSBDA",
+    "balance": 12006.79
+   },
+   {
+    "number": "2226609379660334",
+    "type": "Royale",
+    "balance": 2306511.39
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 41359.05,
+   "emi": 8015.32,
+   "emis_paid": 18,
+   "emis_left": 6,
+   "due_date": "2027-01-10"
+  },
+  "debit_card": {
+   "last4": "3714",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30261622",
+  "name": "Pooja Kumawat",
+  "mobile": "7190340438",
+  "accounts": [
+   {
+    "number": "2978819148580783",
+    "type": "Value",
+    "balance": 297034.96
+   }
+  ],
+  "fd": {
+   "balance": 545080.73,
+   "rate": 7.25,
+   "maturity_date": "2027-01-27"
+  },
+  "loan": {
+   "balance": 558146.47,
+   "emi": 15452.56,
+   "emis_paid": 6,
+   "emis_left": 42,
+   "due_date": "2027-01-05"
+  },
+  "debit_card": {
+   "last4": "3395",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "3095",
+   "type": "LIT",
+   "status": "Active",
+   "outstanding": 16865.1,
+   "limit": 100000,
+   "bill_date": "2026-12-05",
+   "due_date": "2026-12-23"
+  }
+ },
+ {
+  "cif": "30269658",
+  "name": "Ananya Singh",
+  "mobile": "9729466711",
+  "accounts": [
+   {
+    "number": "2577590175186363",
+    "type": "Digital",
+    "balance": 75217.81
+   }
+  ],
+  "fd": {
+   "balance": 104053.06,
+   "rate": 7.75,
+   "maturity_date": "2027-05-07"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "7500",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "7063",
+   "type": "Altura Plus",
+   "status": "Active",
+   "outstanding": 52928.87,
+   "limit": 100000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30278001",
+  "name": "Aarav Agarwal",
+  "mobile": "9129387005",
+  "accounts": [
+   {
+    "number": "2271361115542622",
+    "type": "Value",
+    "balance": 29839.37
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "2753",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30285745",
+  "name": "Rani Mathur",
+  "mobile": "8043898364",
+  "accounts": [
+   {
+    "number": "2761379180552696",
+    "type": "Vikaas",
+    "balance": 22559.34
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "1091",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "8486",
+   "type": "Zenith",
+   "status": "Active",
+   "outstanding": 21054.32,
+   "limit": 50000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30293685",
+  "name": "Priya Singh",
+  "mobile": "6316179904",
+  "accounts": [
+   {
+    "number": "2210202758842524",
+    "type": "Royale",
+    "balance": 2252220.35
+   },
+   {
+    "number": "2056481491778507",
+    "type": "BSBDA",
+    "balance": 12918.52
+   }
+  ],
+  "fd": {
+   "balance": 51530.7,
+   "rate": 6.75,
+   "maturity_date": "2028-08-03"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "1380",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "6220",
+   "type": "LIT",
+   "status": "Active",
+   "outstanding": 96373.86,
+   "limit": 200000,
+   "bill_date": "2026-12-12",
+   "due_date": "2026-12-30"
+  }
+ },
+ {
+  "cif": "30300923",
+  "name": "Rahul Khan",
+  "mobile": "7206038505",
+  "accounts": [
+   {
+    "number": "2413836702410386",
+    "type": "Value",
+    "balance": 213245.6
+   },
+   {
+    "number": "2719182619906234",
+    "type": "Digital",
+    "balance": 40626.66
+   }
+  ],
+  "fd": {
+   "balance": 216817.41,
+   "rate": 7.25,
+   "maturity_date": "2027-11-15"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "3132",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "7561",
+   "type": "LIT",
+   "status": "Active",
+   "outstanding": 21497.25,
+   "limit": 100000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30308935",
+  "name": "Kavya Patel",
+  "mobile": "6994101372",
+  "accounts": [
+   {
+    "number": "2107029667066253",
+    "type": "Digital",
+    "balance": 136429.02
+   },
+   {
+    "number": "2472099934768701",
+    "type": "Digital",
+    "balance": 43406.85
+   },
+   {
+    "number": "2638380657875985",
+    "type": "Vikaas",
+    "balance": 23914.5
+   }
+  ],
+  "fd": {
+   "balance": 107165.4,
+   "rate": 6.75,
+   "maturity_date": "2029-04-03"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "0785",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30317484",
+  "name": "Kavya Soni",
+  "mobile": "6545226752",
+  "accounts": [
+   {
+    "number": "2953926442209690",
+    "type": "Royale",
+    "balance": 709828.92
+   },
+   {
+    "number": "2939172513552157",
+    "type": "Digital",
+    "balance": 3686.55
+   },
+   {
+    "number": "2315410067626765",
+    "type": "Vikaas",
+    "balance": 33215.41
+   }
+  ],
+  "fd": {
+   "balance": 218929.52,
+   "rate": 7.75,
+   "maturity_date": "2028-10-21"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "3271",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "1526",
+   "type": "Altura Plus",
+   "status": "Active",
+   "outstanding": 65878.66,
+   "limit": 150000,
+   "bill_date": "2026-12-01",
+   "due_date": "2026-12-19"
+  }
+ },
+ {
+  "cif": "30324833",
+  "name": "Saanvi Jain",
+  "mobile": "9047743490",
+  "accounts": [
+   {
+    "number": "2115869380686879",
+    "type": "Royale",
+    "balance": 2668630.83
+   },
+   {
+    "number": "2416089899217223",
+    "type": "Value",
+    "balance": 244453.61
+   }
+  ],
+  "fd": {
+   "balance": 201880.84,
+   "rate": 7.5,
+   "maturity_date": "2027-07-19"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "2945",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "8548",
+   "type": "Zenith",
+   "status": "Active",
+   "outstanding": 165089.14,
+   "limit": 300000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30332905",
+  "name": "Sunita Yadav",
+  "mobile": "8054447132",
+  "accounts": [
+   {
+    "number": "2546913736785082",
+    "type": "Value",
+    "balance": 29028.92
+   },
+   {
+    "number": "2862890233030705",
+    "type": "Royale",
+    "balance": 2172975.05
+   },
+   {
+    "number": "2578610357972798",
+    "type": "Digital",
+    "balance": 53764.47
+   }
+  ],
+  "fd": {
+   "balance": 108987.53,
+   "rate": 6.75,
+   "maturity_date": "2027-10-12"
+  },
+  "loan": {
+   "balance": 428606.06,
+   "emi": 27687.73,
+   "emis_paid": 6,
+   "emis_left": 18,
+   "due_date": "2027-01-07"
+  },
+  "debit_card": {
+   "last4": "3334",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30341219",
+  "name": "Anita Rathore",
+  "mobile": "8666099353",
+  "accounts": [
+   {
+    "number": "2584282417248251",
+    "type": "Value",
+    "balance": 74453.52
+   }
+  ],
+  "fd": {
+   "balance": 105045.67,
+   "rate": 7.25,
+   "maturity_date": "2028-01-09"
+  },
+  "loan": {
+   "balance": 427415.34,
+   "emi": 27610.81,
+   "emis_paid": 30,
+   "emis_left": 18,
+   "due_date": "2027-01-15"
+  },
+  "debit_card": {
+   "last4": "0999",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30348568",
+  "name": "Kabir Shekhawat",
+  "mobile": "6074329271",
+  "accounts": [
+   {
+    "number": "2666760083505830",
+    "type": "Royale",
+    "balance": 2094894.8
+   },
+   {
+    "number": "2335421689421044",
+    "type": "Royale",
+    "balance": 1476593.67
+   }
+  ],
+  "fd": {
+   "balance": 312162.07,
+   "rate": 7.0,
+   "maturity_date": "2027-12-10"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "7532",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "3098",
+   "type": "Altura Plus",
+   "status": "Active",
+   "outstanding": 36948.59,
+   "limit": 500000,
+   "bill_date": "2026-12-05",
+   "due_date": "2026-12-23"
+  }
+ },
+ {
+  "cif": "30356657",
+  "name": "Manoj Meena",
+  "mobile": "6739348356",
+  "accounts": [
+   {
+    "number": "2737530011972181",
+    "type": "Platinum",
+    "balance": 665029.07
+   }
+  ],
+  "fd": {
+   "balance": 107732.04,
+   "rate": 7.5,
+   "maturity_date": "2027-10-24"
+  },
+  "loan": {
+   "balance": 455606.67,
+   "emi": 26488.76,
+   "emis_paid": 4,
+   "emis_left": 20,
+   "due_date": "2027-01-05"
+  },
+  "debit_card": {
+   "last4": "4556",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "2255",
+   "type": "Zenith",
+   "status": "Active",
+   "outstanding": 28652.67,
+   "limit": 50000,
+   "bill_date": "2026-12-01",
+   "due_date": "2026-12-19"
+  }
+ },
+ {
+  "cif": "30364900",
+  "name": "Vihaan Jain",
+  "mobile": "6697972965",
+  "accounts": [
+   {
+    "number": "2277167014508993",
+    "type": "Royale",
+    "balance": 2938107.56
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 18265.16,
+   "emi": 5309.64,
+   "emis_paid": 80,
+   "emis_left": 4,
+   "due_date": "2027-01-07"
+  },
+  "debit_card": {
+   "last4": "7562",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "7217",
+   "type": "Vetta",
+   "status": "Active",
+   "outstanding": 14453.51,
+   "limit": 100000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30372768",
+  "name": "Reyansh Joshi",
+  "mobile": "9088019948",
+  "accounts": [
+   {
+    "number": "2755037589975711",
+    "type": "Royale",
+    "balance": 2326095.86
+   }
+  ],
+  "fd": {
+   "balance": 104261.67,
+   "rate": 7.25,
+   "maturity_date": "2028-07-07"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "1027",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "3163",
+   "type": "Zenith",
+   "status": "Active",
+   "outstanding": 148419.75,
+   "limit": 300000,
+   "bill_date": "2026-12-05",
+   "due_date": "2026-12-23"
+  }
+ },
+ {
+  "cif": "30381015",
+  "name": "Priya Soni",
+  "mobile": "9829221699",
+  "accounts": [
+   {
+    "number": "2693465472269848",
+    "type": "Value",
+    "balance": 259605.19
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "3339",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30388304",
+  "name": "Lakshmi Rathore",
+  "mobile": "9081062003",
+  "accounts": [
+   {
+    "number": "2442043805719838",
+    "type": "Vikaas",
+    "balance": 23944.31
+   },
+   {
+    "number": "2406665800439735",
+    "type": "Platinum",
+    "balance": 691841.55
+   }
+  ],
+  "fd": {
+   "balance": 307072.89,
+   "rate": 7.0,
+   "maturity_date": "2027-10-22"
+  },
+  "loan": {
+   "balance": 758295.63,
+   "emi": 8015.81,
+   "emis_paid": 10,
+   "emis_left": 110,
+   "due_date": "2027-01-07"
+  },
+  "debit_card": {
+   "last4": "8160",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30396876",
+  "name": "Saanvi Rathore",
+  "mobile": "7987801573",
+  "accounts": [
+   {
+    "number": "2305616484085887",
+    "type": "Platinum",
+    "balance": 463784.0
+   },
+   {
+    "number": "2358112880133613",
+    "type": "Digital",
+    "balance": 81587.62
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "6120",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "2481",
+   "type": "LIT",
+   "status": "Active",
+   "outstanding": 24648.58,
+   "limit": 50000,
+   "bill_date": "2026-12-01",
+   "due_date": "2026-12-19"
+  }
+ },
+ {
+  "cif": "30404455",
+  "name": "Lakshmi Rathore",
+  "mobile": "7450882100",
+  "accounts": [
+   {
+    "number": "2814353682223943",
+    "type": "Platinum",
+    "balance": 147429.16
+   },
+   {
+    "number": "2908781414139755",
+    "type": "Royale",
+    "balance": 559002.41
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 1873950.75,
+   "emi": 29053.5,
+   "emis_paid": 9,
+   "emis_left": 75,
+   "due_date": "2027-01-10"
+  },
+  "debit_card": {
+   "last4": "7759",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30412162",
+  "name": "Nisha Soni",
+  "mobile": "9930848872",
+  "accounts": [
+   {
+    "number": "2427881658039282",
+    "type": "Platinum",
+    "balance": 429287.38
+   }
+  ],
+  "fd": {
+   "balance": 323738.88,
+   "rate": 7.0,
+   "maturity_date": "2029-01-16"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "5037",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "3856",
+   "type": "Zenith",
+   "status": "Active",
+   "outstanding": 55074.12,
+   "limit": 100000,
+   "bill_date": "2026-12-01",
+   "due_date": "2026-12-19"
+  }
+ },
+ {
+  "cif": "30419876",
+  "name": "Pari Singh",
+  "mobile": "9557790827",
+  "accounts": [
+   {
+    "number": "2432225913651777",
+    "type": "Platinum",
+    "balance": 229098.36
+   }
+  ],
+  "fd": {
+   "balance": 200538.7,
+   "rate": 6.75,
+   "maturity_date": "2027-05-04"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "2280",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "8699",
+   "type": "Altura",
+   "status": "Active",
+   "outstanding": 79065.81,
+   "limit": 150000,
+   "bill_date": "2026-12-05",
+   "due_date": "2026-12-23"
+  }
+ },
+ {
+  "cif": "30427833",
+  "name": "Rohan Shekhawat",
+  "mobile": "9991366210",
+  "accounts": [
+   {
+    "number": "2629127990881172",
+    "type": "Platinum",
+    "balance": 816687.04
+   }
+  ],
+  "fd": {
+   "balance": 27690.91,
+   "rate": 7.5,
+   "maturity_date": "2028-06-11"
+  },
+  "loan": {
+   "balance": 15591.45,
+   "emi": 18129.59,
+   "emis_paid": 23,
+   "emis_left": 1,
+   "due_date": "2027-01-07"
+  },
+  "debit_card": {
+   "last4": "7659",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30435919",
+  "name": "Ananya Mishra",
+  "mobile": "8126944869",
+  "accounts": [
+   {
+    "number": "2636887258874495",
+    "type": "Royale",
+    "balance": 2367744.56
+   },
+   {
+    "number": "2213721386589026",
+    "type": "Value",
+    "balance": 289725.37
+   }
+  ],
+  "fd": {
+   "balance": 27469.77,
+   "rate": 7.5,
+   "maturity_date": "2028-08-30"
+  },
+  "loan": {
+   "balance": 116644.64,
+   "emi": 9042.22,
+   "emis_paid": 9,
+   "emis_left": 15,
+   "due_date": "2027-01-05"
+  },
+  "debit_card": {
+   "last4": "9066",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30443731",
+  "name": "Geeta Soni",
+  "mobile": "8543937690",
+  "accounts": [
+   {
+    "number": "2181845184894769",
+    "type": "Platinum",
+    "balance": 461085.41
+   }
+  ],
+  "fd": {
+   "balance": 111534.86,
+   "rate": 7.5,
+   "maturity_date": "2028-11-21"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "9071",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "5658",
+   "type": "LIT",
+   "status": "Active",
+   "outstanding": 583.39,
+   "limit": 100000,
+   "bill_date": "2026-12-05",
+   "due_date": "2026-12-23"
+  }
+ },
+ {
+  "cif": "30452325",
+  "name": "Mahesh Singh",
+  "mobile": "8333395211",
+  "accounts": [
+   {
+    "number": "2790807595794728",
+    "type": "Royale",
+    "balance": 984746.54
+   }
+  ],
+  "fd": {
+   "balance": 304616.85,
+   "rate": 7.75,
+   "maturity_date": "2029-03-22"
+  },
+  "loan": {
+   "balance": 1176925.98,
+   "emi": 17323.02,
+   "emis_paid": 5,
+   "emis_left": 79,
+   "due_date": "2027-01-15"
+  },
+  "debit_card": {
+   "last4": "2718",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30460125",
+  "name": "Saanvi Patel",
+  "mobile": "9472929314",
+  "accounts": [
+   {
+    "number": "2632270267288574",
+    "type": "Value",
+    "balance": 82782.47
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 6293.99,
+   "emi": 7318.59,
+   "emis_paid": 23,
+   "emis_left": 1,
+   "due_date": "2027-01-07"
+  },
+  "debit_card": {
+   "last4": "4717",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "5061",
+   "type": "Vetta",
+   "status": "Active",
+   "outstanding": 78063.17,
+   "limit": 150000,
+   "bill_date": "2026-12-12",
+   "due_date": "2026-12-30"
+  }
+ },
+ {
+  "cif": "30467542",
+  "name": "Ishaan Jain",
+  "mobile": "8699611253",
+  "accounts": [
+   {
+    "number": "2496475987622023",
+    "type": "Digital",
+    "balance": 99979.34
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "1326",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "0681",
+   "type": "Altura",
+   "status": "Active",
+   "outstanding": 31494.27,
+   "limit": 200000,
+   "bill_date": "2026-12-01",
+   "due_date": "2026-12-19"
+  }
+ },
+ {
+  "cif": "30475795",
+  "name": "Lakshmi Yadav",
+  "mobile": "9282997968",
+  "accounts": [
+   {
+    "number": "2578317456424008",
+    "type": "Digital",
+    "balance": 122676.21
+   },
+   {
+    "number": "2547807740649308",
+    "type": "Vikaas",
+    "balance": 23044.99
+   }
+  ],
+  "fd": {
+   "balance": 315735.83,
+   "rate": 7.0,
+   "maturity_date": "2027-06-10"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "6634",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30483132",
+  "name": "Meera Rathore",
+  "mobile": "9570512046",
+  "accounts": [
+   {
+    "number": "2346013673037183",
+    "type": "Vikaas",
+    "balance": 28896.71
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 670140.34,
+   "emi": 21060.35,
+   "emis_paid": 11,
+   "emis_left": 37,
+   "due_date": "2027-01-05"
+  },
+  "debit_card": {
+   "last4": "8814",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "1365",
+   "type": "Altura",
+   "status": "Active",
+   "outstanding": 5020.81,
+   "limit": 50000,
+   "bill_date": "2026-12-05",
+   "due_date": "2026-12-23"
+  }
+ },
+ {
+  "cif": "30491802",
+  "name": "Vihaan Verma",
+  "mobile": "8281273585",
+  "accounts": [
+   {
+    "number": "2306524077848739",
+    "type": "Royale",
+    "balance": 722554.84
+   },
+   {
+    "number": "2574982182744857",
+    "type": "Digital",
+    "balance": 2106.53
+   },
+   {
+    "number": "2862095935186387",
+    "type": "Royale",
+    "balance": 2344055.47
+   }
+  ],
+  "fd": {
+   "balance": 103871.2,
+   "rate": 7.25,
+   "maturity_date": "2027-04-17"
+  },
+  "loan": {
+   "balance": 361929.91,
+   "emi": 3791.43,
+   "emis_paid": 9,
+   "emis_left": 111,
+   "due_date": "2027-01-07"
+  },
+  "debit_card": {
+   "last4": "2031",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "7899",
+   "type": "Vetta",
+   "status": "Active",
+   "outstanding": 8835.41,
+   "limit": 300000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30499455",
+  "name": "Pooja Patel",
+  "mobile": "8855665939",
+  "accounts": [
+   {
+    "number": "2457760049082404",
+    "type": "Platinum",
+    "balance": 886735.26
+   }
+  ],
+  "fd": {
+   "balance": 100260.42,
+   "rate": 7.25,
+   "maturity_date": "2028-07-13"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "9921",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "5933",
+   "type": "Vetta",
+   "status": "Active",
+   "outstanding": 48664.45,
+   "limit": 100000,
+   "bill_date": "2026-12-12",
+   "due_date": "2026-12-30"
+  }
+ },
+ {
+  "cif": "30507465",
+  "name": "Shalini Joshi",
+  "mobile": "6055661390",
+  "accounts": [
+   {
+    "number": "2048058925832067",
+    "type": "Value",
+    "balance": 228323.66
+   },
+   {
+    "number": "2813646225179086",
+    "type": "Platinum",
+    "balance": 273174.28
+   }
+  ],
+  "fd": {
+   "balance": 218571.8,
+   "rate": 7.0,
+   "maturity_date": "2029-02-12"
+  },
+  "loan": {
+   "balance": 842567.97,
+   "emi": 16891.9,
+   "emis_paid": 26,
+   "emis_left": 58,
+   "due_date": "2027-01-07"
+  },
+  "debit_card": {
+   "last4": "8983",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "9116",
+   "type": "Zenith",
+   "status": "Active",
+   "outstanding": 43832.12,
+   "limit": 200000,
+   "bill_date": "2026-12-12",
+   "due_date": "2026-12-30"
+  }
+ },
+ {
+  "cif": "30514940",
+  "name": "Geeta Kumawat",
+  "mobile": "7069804204",
+  "accounts": [
+   {
+    "number": "2407016451046368",
+    "type": "Platinum",
+    "balance": 880120.15
+   },
+   {
+    "number": "2579812387800384",
+    "type": "BSBDA",
+    "balance": 5136.83
+   }
+  ],
+  "fd": {
+   "balance": 50110.23,
+   "rate": 7.25,
+   "maturity_date": "2027-12-23"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "3840",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30523555",
+  "name": "Shalini Jain",
+  "mobile": "8188125205",
+  "accounts": [
+   {
+    "number": "2474231220994999",
+    "type": "Value",
+    "balance": 76964.29
+   },
+   {
+    "number": "2305172897526772",
+    "type": "Vikaas",
+    "balance": 10663.4
+   },
+   {
+    "number": "2060463331279757",
+    "type": "Vikaas",
+    "balance": 53367.63
+   }
+  ],
+  "fd": {
+   "balance": 26823.79,
+   "rate": 7.5,
+   "maturity_date": "2028-12-31"
+  },
+  "loan": {
+   "balance": 172148.52,
+   "emi": 20017.27,
+   "emis_paid": 74,
+   "emis_left": 10,
+   "due_date": "2027-01-05"
+  },
+  "debit_card": {
+   "last4": "8177",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30531002",
+  "name": "Rohan Joshi",
+  "mobile": "9025922220",
+  "accounts": [
+   {
+    "number": "2742123094077780",
+    "type": "Royale",
+    "balance": 1902355.01
+   }
+  ],
+  "fd": {
+   "balance": 53533.17,
+   "rate": 7.5,
+   "maturity_date": "2028-04-02"
+  },
+  "loan": {
+   "balance": 69498.35,
+   "emi": 20203.01,
+   "emis_paid": 20,
+   "emis_left": 4,
+   "due_date": "2027-01-07"
+  },
+  "debit_card": {
+   "last4": "8498",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "0209",
+   "type": "LIT",
+   "status": "Active",
+   "outstanding": 8953.25,
+   "limit": 50000,
+   "bill_date": "2026-12-12",
+   "due_date": "2026-12-30"
+  }
+ },
+ {
+  "cif": "30538829",
+  "name": "Ananya Patel",
+  "mobile": "9168147214",
+  "accounts": [
+   {
+    "number": "2339019817946954",
+    "type": "Platinum",
+    "balance": 496582.54
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 61339.74,
+   "emi": 17831.32,
+   "emis_paid": 32,
+   "emis_left": 4,
+   "due_date": "2027-01-15"
+  },
+  "debit_card": {
+   "last4": "7293",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30547041",
+  "name": "Arjun Rathore",
+  "mobile": "8885015569",
+  "accounts": [
+   {
+    "number": "2355770272785760",
+    "type": "Vikaas",
+    "balance": 50271.24
+   },
+   {
+    "number": "2958803955124056",
+    "type": "Digital",
+    "balance": 94723.61
+   },
+   {
+    "number": "2996291450461735",
+    "type": "Vikaas",
+    "balance": 27662.47
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 179902.99,
+   "emi": 5810.82,
+   "emis_paid": 12,
+   "emis_left": 36,
+   "due_date": "2027-01-05"
+  },
+  "debit_card": {
+   "last4": "3178",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30554359",
+  "name": "Manoj Soni",
+  "mobile": "7214958702",
+  "accounts": [
+   {
+    "number": "2016016629979545",
+    "type": "Royale",
+    "balance": 2488837.54
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "8179",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30563035",
+  "name": "Ananya Saini",
+  "mobile": "9017157724",
+  "accounts": [
+   {
+    "number": "2281615814876963",
+    "type": "Platinum",
+    "balance": 577743.61
+   }
+  ],
+  "fd": {
+   "balance": 209211.6,
+   "rate": 7.25,
+   "maturity_date": "2027-07-26"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "9669",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "9719",
+   "type": "LIT",
+   "status": "Active",
+   "outstanding": 138872.53,
+   "limit": 500000,
+   "bill_date": "2026-12-01",
+   "due_date": "2026-12-19"
+  }
+ },
+ {
+  "cif": "30570474",
+  "name": "Ishaan Choudhary",
+  "mobile": "9846997335",
+  "accounts": [
+   {
+    "number": "2465190986240580",
+    "type": "Royale",
+    "balance": 202361.28
+   },
+   {
+    "number": "2514036965666683",
+    "type": "Platinum",
+    "balance": 613114.43
+   }
+  ],
+  "fd": {
+   "balance": 53332.53,
+   "rate": 7.25,
+   "maturity_date": "2029-05-03"
+  },
+  "loan": {
+   "balance": 26675.91,
+   "emi": 6203.7,
+   "emis_paid": 43,
+   "emis_left": 5,
+   "due_date": "2027-01-05"
+  },
+  "debit_card": {
+   "last4": "1027",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30578904",
+  "name": "Kiran Yadav",
+  "mobile": "9818913718",
+  "accounts": [
+   {
+    "number": "2058077879565442",
+    "type": "Platinum",
+    "balance": 80027.3
+   },
+   {
+    "number": "2494079290490471",
+    "type": "Platinum",
+    "balance": 157798.14
+   }
+  ],
+  "fd": {
+   "balance": 103024.61,
+   "rate": 7.75,
+   "maturity_date": "2027-10-08"
+  },
+  "loan": {
+   "balance": 985122.71,
+   "emi": 24372.16,
+   "emis_paid": 1,
+   "emis_left": 47,
+   "due_date": "2027-01-07"
+  },
+  "debit_card": {
+   "last4": "9275",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30586631",
+  "name": "Priya Sharma",
+  "mobile": "8765801856",
+  "accounts": [
+   {
+    "number": "2544149673938525",
+    "type": "Digital",
+    "balance": 83046.66
+   },
+   {
+    "number": "2010618175344300",
+    "type": "Royale",
+    "balance": 1934312.23
+   },
+   {
+    "number": "2939111926921244",
+    "type": "BSBDA",
+    "balance": 7110.94
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "4654",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "6504",
+   "type": "Vetta",
+   "status": "Active",
+   "outstanding": 5337.88,
+   "limit": 50000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30594637",
+  "name": "Lakshmi Shekhawat",
+  "mobile": "6743280634",
+  "accounts": [
+   {
+    "number": "2571732030937618",
+    "type": "BSBDA",
+    "balance": 9722.43
+   }
+  ],
+  "fd": {
+   "balance": 223197.78,
+   "rate": 6.75,
+   "maturity_date": "2027-01-31"
+  },
+  "loan": {
+   "balance": 3236.21,
+   "emi": 3763.03,
+   "emis_paid": 47,
+   "emis_left": 1,
+   "due_date": "2027-01-05"
+  },
+  "debit_card": {
+   "last4": "3878",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30602674",
+  "name": "Nisha Gupta",
+  "mobile": "6179931365",
+  "accounts": [
+   {
+    "number": "2651982530925114",
+    "type": "Royale",
+    "balance": 595463.05
+   },
+   {
+    "number": "2258273902196207",
+    "type": "Value",
+    "balance": 33409.56
+   }
+  ],
+  "fd": {
+   "balance": 27120.22,
+   "rate": 7.75,
+   "maturity_date": "2027-10-11"
+  },
+  "loan": {
+   "balance": 80538.96,
+   "emi": 6243.33,
+   "emis_paid": 45,
+   "emis_left": 15,
+   "due_date": "2027-01-07"
+  },
+  "debit_card": {
+   "last4": "4876",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30610567",
+  "name": "Amit Mishra",
+  "mobile": "8597010822",
+  "accounts": [
+   {
+    "number": "2113799563531531",
+    "type": "Platinum",
+    "balance": 251550.61
+   }
+  ],
+  "fd": {
+   "balance": 52253.19,
+   "rate": 7.0,
+   "maturity_date": "2027-03-10"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "7062",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "7354",
+   "type": "Altura Plus",
+   "status": "Active",
+   "outstanding": 30230.22,
+   "limit": 150000,
+   "bill_date": "2026-12-05",
+   "due_date": "2026-12-23"
+  }
+ },
+ {
+  "cif": "30618017",
+  "name": "Sai Mishra",
+  "mobile": "9397740633",
+  "accounts": [
+   {
+    "number": "2929060078068671",
+    "type": "Vikaas",
+    "balance": 27694.04
+   }
+  ],
+  "fd": {
+   "balance": 327110.83,
+   "rate": 7.5,
+   "maturity_date": "2027-08-05"
+  },
+  "loan": {
+   "balance": 594580.33,
+   "emi": 21605.39,
+   "emis_paid": 16,
+   "emis_left": 32,
+   "due_date": "2027-01-05"
+  },
+  "debit_card": {
+   "last4": "0742",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30625975",
+  "name": "Priya Yadav",
+  "mobile": "7195085016",
+  "accounts": [
+   {
+    "number": "2552818325381793",
+    "type": "BSBDA",
+    "balance": 11346.97
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 291110.3,
+   "emi": 22566.69,
+   "emis_paid": 33,
+   "emis_left": 15,
+   "due_date": "2027-01-10"
+  },
+  "debit_card": {
+   "last4": "0155",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30634005",
+  "name": "Vikram Meena",
+  "mobile": "7723804682",
+  "accounts": [
+   {
+    "number": "2043103856955798",
+    "type": "Value",
+    "balance": 254153.28
+   }
+  ],
+  "fd": {
+   "balance": 106807.02,
+   "rate": 7.25,
+   "maturity_date": "2027-06-18"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "3754",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "9284",
+   "type": "Altura Plus",
+   "status": "Active",
+   "outstanding": 116784.73,
+   "limit": 200000,
+   "bill_date": "2026-12-05",
+   "due_date": "2026-12-23"
+  }
+ },
+ {
+  "cif": "30642409",
+  "name": "Ishaan Patel",
+  "mobile": "9828410672",
+  "accounts": [
+   {
+    "number": "2208854749297517",
+    "type": "Digital",
+    "balance": 135225.82
+   }
+  ],
+  "fd": {
+   "balance": 304207.54,
+   "rate": 6.75,
+   "maturity_date": "2028-02-09"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "3751",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30649814",
+  "name": "Saanvi Joshi",
+  "mobile": "7656504554",
+  "accounts": [
+   {
+    "number": "2376742662991234",
+    "type": "BSBDA",
+    "balance": 7224.27
+   },
+   {
+    "number": "2519610646287923",
+    "type": "Platinum",
+    "balance": 208105.46
+   }
+  ],
+  "fd": {
+   "balance": 317661.08,
+   "rate": 7.25,
+   "maturity_date": "2029-04-27"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "7873",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "1462",
+   "type": "Zenith",
+   "status": "Active",
+   "outstanding": 81611.39,
+   "limit": 150000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30657978",
+  "name": "Arjun Bairwa",
+  "mobile": "7219285544",
+  "accounts": [
+   {
+    "number": "2189520284576521",
+    "type": "Digital",
+    "balance": 34245.68
+   },
+   {
+    "number": "2338988816711207",
+    "type": "Platinum",
+    "balance": 345978.43
+   }
+  ],
+  "fd": null,
+  "loan": {
+   "balance": 81614.84,
+   "emi": 31633.66,
+   "emis_paid": 57,
+   "emis_left": 3,
+   "due_date": "2027-01-10"
+  },
+  "debit_card": {
+   "last4": "2401",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30665737",
+  "name": "Aadhya Patel",
+  "mobile": "7893891190",
+  "accounts": [
+   {
+    "number": "2428013875927125",
+    "type": "Vikaas",
+    "balance": 58896.77
+   }
+  ],
+  "fd": {
+   "balance": 308191.95,
+   "rate": 6.75,
+   "maturity_date": "2029-02-11"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "1718",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30673519",
+  "name": "Sunita Patel",
+  "mobile": "7071678112",
+  "accounts": [
+   {
+    "number": "2121535396136749",
+    "type": "Platinum",
+    "balance": 554602.47
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "6579",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30681301",
+  "name": "Ishaan Rathore",
+  "mobile": "6187734778",
+  "accounts": [
+   {
+    "number": "2800616756770028",
+    "type": "Platinum",
+    "balance": 610499.37
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "2762",
+   "type": "Platinum Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30689342",
+  "name": "Manoj Shekhawat",
+  "mobile": "6090255905",
+  "accounts": [
+   {
+    "number": "2565033349114152",
+    "type": "Digital",
+    "balance": 4917.37
+   }
+  ],
+  "fd": {
+   "balance": 215786.43,
+   "rate": 7.5,
+   "maturity_date": "2028-07-28"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "6407",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30697606",
+  "name": "Arjun Khan",
+  "mobile": "7440496391",
+  "accounts": [
+   {
+    "number": "2954198763514846",
+    "type": "BSBDA",
+    "balance": 10019.16
+   },
+   {
+    "number": "2366498782082973",
+    "type": "Digital",
+    "balance": 99799.32
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "4896",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30705197",
+  "name": "Aditya Kumawat",
+  "mobile": "6015941651",
+  "accounts": [
+   {
+    "number": "2231981898471391",
+    "type": "Royale",
+    "balance": 2364934.48
+   },
+   {
+    "number": "2596363212347649",
+    "type": "Digital",
+    "balance": 10276.96
+   },
+   {
+    "number": "2515867342575409",
+    "type": "Platinum",
+    "balance": 79588.02
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "0348",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30712913",
+  "name": "Kiran Choudhary",
+  "mobile": "9577242954",
+  "accounts": [
+   {
+    "number": "2266930089317342",
+    "type": "Digital",
+    "balance": 9367.88
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "2152",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "7713",
+   "type": "Altura Plus",
+   "status": "Active",
+   "outstanding": 34297.95,
+   "limit": 300000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30721382",
+  "name": "Mahesh Patel",
+  "mobile": "9107256366",
+  "accounts": [
+   {
+    "number": "2180053759900489",
+    "type": "BSBDA",
+    "balance": 5837.88
+   },
+   {
+    "number": "2528092428757215",
+    "type": "Value",
+    "balance": 215974.12
+   }
+  ],
+  "fd": {
+   "balance": 101402.1,
+   "rate": 6.75,
+   "maturity_date": "2027-05-04"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "4564",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30729241",
+  "name": "Vikram Soni",
+  "mobile": "7908926137",
+  "accounts": [
+   {
+    "number": "2041659152017774",
+    "type": "Digital",
+    "balance": 89942.23
+   }
+  ],
+  "fd": {
+   "balance": 26968.52,
+   "rate": 7.5,
+   "maturity_date": "2027-11-22"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "9230",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "8961",
+   "type": "Zenith",
+   "status": "Active",
+   "outstanding": 7654.92,
+   "limit": 50000,
+   "bill_date": "2026-12-01",
+   "due_date": "2026-12-19"
+  }
+ },
+ {
+  "cif": "30737241",
+  "name": "Reyansh Patel",
+  "mobile": "7776749961",
+  "accounts": [
+   {
+    "number": "2926610857327881",
+    "type": "Digital",
+    "balance": 45024.05
+   }
+  ],
+  "fd": {
+   "balance": 207209.44,
+   "rate": 7.0,
+   "maturity_date": "2028-11-24"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "3864",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30745375",
+  "name": "Kavya Verma",
+  "mobile": "6645977945",
+  "accounts": [
+   {
+    "number": "2321941680061027",
+    "type": "Vikaas",
+    "balance": 28149.62
+   },
+   {
+    "number": "2974995641220310",
+    "type": "Value",
+    "balance": 211849.41
+   },
+   {
+    "number": "2037236831472760",
+    "type": "Vikaas",
+    "balance": 7871.07
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "7770",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": {
+   "last4": "0501",
+   "type": "Zenith",
+   "status": "Active",
+   "outstanding": 176307.65,
+   "limit": 300000,
+   "bill_date": "2026-12-20",
+   "due_date": "2027-01-07"
+  }
+ },
+ {
+  "cif": "30752545",
+  "name": "Sai Kumawat",
+  "mobile": "7232971674",
+  "accounts": [
+   {
+    "number": "2054522801561931",
+    "type": "BSBDA",
+    "balance": 8517.33
+   }
+  ],
+  "fd": {
+   "balance": 109418.63,
+   "rate": 6.75,
+   "maturity_date": "2029-02-20"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "4289",
+   "type": "RuPay Classic",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30761078",
+  "name": "Anita Meena",
+  "mobile": "7552137603",
+  "accounts": [
+   {
+    "number": "2482145653286326",
+    "type": "Digital",
+    "balance": 63184.59
+   },
+   {
+    "number": "2785072081155626",
+    "type": "Value",
+    "balance": 27825.82
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "2908",
+   "type": "RuPay Platinum",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30768995",
+  "name": "Rekha Khan",
+  "mobile": "8852008943",
+  "accounts": [
+   {
+    "number": "2681054851017490",
+    "type": "Royale",
+    "balance": 1468812.05
+   },
+   {
+    "number": "2998935449268315",
+    "type": "Vikaas",
+    "balance": 31470.66
+   }
+  ],
+  "fd": {
+   "balance": 105451.72,
+   "rate": 7.0,
+   "maturity_date": "2028-12-22"
+  },
+  "loan": {
+   "balance": 242478.57,
+   "emi": 5221.33,
+   "emis_paid": 6,
+   "emis_left": 54,
+   "due_date": "2027-01-15"
+  },
+  "debit_card": {
+   "last4": "2737",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30776207",
+  "name": "Manoj Verma",
+  "mobile": "7154544702",
+  "accounts": [
+   {
+    "number": "2044327018510679",
+    "type": "Value",
+    "balance": 99813.54
+   },
+   {
+    "number": "2567922877725199",
+    "type": "Value",
+    "balance": 128792.21
+   }
+  ],
+  "fd": {
+   "balance": 208135.95,
+   "rate": 6.75,
+   "maturity_date": "2028-11-10"
+  },
+  "loan": null,
+  "debit_card": {
+   "last4": "4120",
+   "type": "Visa Gold",
+   "status": "Active",
+   "ecom": "Disabled",
+   "pos": "Enabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ },
+ {
+  "cif": "30784295",
+  "name": "Ramesh Gupta",
+  "mobile": "6182422412",
+  "accounts": [
+   {
+    "number": "2209520046152654",
+    "type": "Royale",
+    "balance": 1251436.84
+   },
+   {
+    "number": "2033993788614057",
+    "type": "BSBDA",
+    "balance": 8386.19
+   },
+   {
+    "number": "2706304891382496",
+    "type": "BSBDA",
+    "balance": 6800.54
+   }
+  ],
+  "fd": null,
+  "loan": null,
+  "debit_card": {
+   "last4": "2582",
+   "type": "Royale Debit Card",
+   "status": "Active",
+   "ecom": "Enabled",
+   "pos": "Disabled",
+   "atm": "Enabled"
+  },
+  "credit_card": null
+ }
+]

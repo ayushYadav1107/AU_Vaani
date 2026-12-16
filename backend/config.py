@@ -1,0 +1,36 @@
+"""Paths and settings. Values can be overridden in a .env file at the project root."""
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+KB_DIR = ROOT / "kb"
+FRONTEND_DIR = ROOT / "frontend"
+
+
+def _load_env_file():
+    env = ROOT / ".env"
+    if not env.exists():
+        return
+    for line in env.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+_load_env_file()
+
+AUDIT_DB = Path(os.environ.get("AUDIT_DB", DATA_DIR / "audit.db"))
+CONFIRM_TTL_SECONDS = int(os.environ.get("CONFIRM_TTL_SECONDS", 90))
+MAX_AUTH_ATTEMPTS = int(os.environ.get("MAX_AUTH_ATTEMPTS", 3))
+LOW_CONFIDENCE_LIMIT = int(os.environ.get("LOW_CONFIDENCE_LIMIT", 2))
+SIMULATED_BANK_LATENCY_MS = (int(os.environ.get("BANK_LATENCY_MIN_MS", 30)), int(os.environ.get("BANK_LATENCY_MAX_MS", 90)))
+
+# Optional LLM. Leave unset to run fully offline on the rule-based engine.
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "").lower()  # "anthropic" | "openai" | ""
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-haiku-4-5")
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
+OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")

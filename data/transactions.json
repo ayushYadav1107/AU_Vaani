@@ -1,0 +1,5742 @@
+[
+ {
+  "account_number": "2890838637940265",
+  "date": "2026-12-03",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1780.62
+ },
+ {
+  "account_number": "2890838637940265",
+  "date": "2026-12-02",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1027.41
+ },
+ {
+  "account_number": "2890838637940265",
+  "date": "2026-12-03",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4385.82
+ },
+ {
+  "account_number": "2890838637940265",
+  "date": "2026-11-25",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 689.33
+ },
+ {
+  "account_number": "2890838637940265",
+  "date": "2026-11-26",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 9526.5
+ },
+ {
+  "account_number": "2305641395376724",
+  "date": "2026-12-03",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 22144.62
+ },
+ {
+  "account_number": "2305641395376724",
+  "date": "2026-11-30",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2735.34
+ },
+ {
+  "account_number": "2305641395376724",
+  "date": "2026-11-22",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3390.43
+ },
+ {
+  "account_number": "2305641395376724",
+  "date": "2026-11-20",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 154.5
+ },
+ {
+  "account_number": "2305641395376724",
+  "date": "2026-11-13",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 9225.69
+ },
+ {
+  "account_number": "2884969653287101",
+  "date": "2026-12-04",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 449.97
+ },
+ {
+  "account_number": "2884969653287101",
+  "date": "2026-12-02",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 2390.2
+ },
+ {
+  "account_number": "2884969653287101",
+  "date": "2026-12-03",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 5935.69
+ },
+ {
+  "account_number": "2884969653287101",
+  "date": "2026-11-20",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 644.31
+ },
+ {
+  "account_number": "2884969653287101",
+  "date": "2026-11-15",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 8096.3
+ },
+ {
+  "account_number": "2098393010310518",
+  "date": "2026-12-05",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 882.3
+ },
+ {
+  "account_number": "2098393010310518",
+  "date": "2026-12-02",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 6220.22
+ },
+ {
+  "account_number": "2098393010310518",
+  "date": "2026-12-01",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 12192.01
+ },
+ {
+  "account_number": "2098393010310518",
+  "date": "2026-12-02",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 593.89
+ },
+ {
+  "account_number": "2098393010310518",
+  "date": "2026-12-01",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 835.2
+ },
+ {
+  "account_number": "2468723430980500",
+  "date": "2026-12-04",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1247.2
+ },
+ {
+  "account_number": "2468723430980500",
+  "date": "2026-11-28",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 8957.89
+ },
+ {
+  "account_number": "2468723430980500",
+  "date": "2026-11-25",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1702.87
+ },
+ {
+  "account_number": "2468723430980500",
+  "date": "2026-11-24",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 111.16
+ },
+ {
+  "account_number": "2468723430980500",
+  "date": "2026-11-23",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 8952.27
+ },
+ {
+  "account_number": "2820812191361939",
+  "date": "2026-12-05",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 11621.58
+ },
+ {
+  "account_number": "2820812191361939",
+  "date": "2026-12-01",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 2940.18
+ },
+ {
+  "account_number": "2820812191361939",
+  "date": "2026-11-22",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1312.98
+ },
+ {
+  "account_number": "2820812191361939",
+  "date": "2026-12-02",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3317.71
+ },
+ {
+  "account_number": "2820812191361939",
+  "date": "2026-12-01",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1934.36
+ },
+ {
+  "account_number": "2169985435346247",
+  "date": "2026-12-04",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 2035.03
+ },
+ {
+  "account_number": "2169985435346247",
+  "date": "2026-11-28",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 11836.8
+ },
+ {
+  "account_number": "2169985435346247",
+  "date": "2026-12-03",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 85878.82
+ },
+ {
+  "account_number": "2169985435346247",
+  "date": "2026-11-27",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 2405.1
+ },
+ {
+  "account_number": "2169985435346247",
+  "date": "2026-11-13",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 4554.25
+ },
+ {
+  "account_number": "2322602563421607",
+  "date": "2026-12-03",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 853.4
+ },
+ {
+  "account_number": "2322602563421607",
+  "date": "2026-11-28",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2102.42
+ },
+ {
+  "account_number": "2322602563421607",
+  "date": "2026-11-26",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1065.76
+ },
+ {
+  "account_number": "2322602563421607",
+  "date": "2026-11-20",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1282.46
+ },
+ {
+  "account_number": "2322602563421607",
+  "date": "2026-11-17",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1895.52
+ },
+ {
+  "account_number": "2543303654145868",
+  "date": "2026-12-03",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 3359.02
+ },
+ {
+  "account_number": "2543303654145868",
+  "date": "2026-12-03",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 272.48
+ },
+ {
+  "account_number": "2543303654145868",
+  "date": "2026-11-23",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 705.5
+ },
+ {
+  "account_number": "2543303654145868",
+  "date": "2026-11-22",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 17539.43
+ },
+ {
+  "account_number": "2543303654145868",
+  "date": "2026-11-17",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 169.33
+ },
+ {
+  "account_number": "2769367632016328",
+  "date": "2026-12-04",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 7092.52
+ },
+ {
+  "account_number": "2769367632016328",
+  "date": "2026-12-03",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 17179.85
+ },
+ {
+  "account_number": "2769367632016328",
+  "date": "2026-11-24",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 10978.58
+ },
+ {
+  "account_number": "2769367632016328",
+  "date": "2026-11-22",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 3195.48
+ },
+ {
+  "account_number": "2769367632016328",
+  "date": "2026-11-11",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 6896.84
+ },
+ {
+  "account_number": "2317278895798687",
+  "date": "2026-12-04",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 345.4
+ },
+ {
+  "account_number": "2317278895798687",
+  "date": "2026-12-01",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 21482.75
+ },
+ {
+  "account_number": "2317278895798687",
+  "date": "2026-11-23",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 773.44
+ },
+ {
+  "account_number": "2317278895798687",
+  "date": "2026-11-28",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1989.55
+ },
+ {
+  "account_number": "2317278895798687",
+  "date": "2026-11-19",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 479.53
+ },
+ {
+  "account_number": "2204653755646417",
+  "date": "2026-12-03",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1181.9
+ },
+ {
+  "account_number": "2204653755646417",
+  "date": "2026-12-02",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 5997.5
+ },
+ {
+  "account_number": "2204653755646417",
+  "date": "2026-11-23",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4576.92
+ },
+ {
+  "account_number": "2204653755646417",
+  "date": "2026-11-21",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 317.58
+ },
+ {
+  "account_number": "2204653755646417",
+  "date": "2026-11-09",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 2169.94
+ },
+ {
+  "account_number": "2165726284987769",
+  "date": "2026-12-04",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 31619.73
+ },
+ {
+  "account_number": "2165726284987769",
+  "date": "2026-12-02",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 26894.44
+ },
+ {
+  "account_number": "2165726284987769",
+  "date": "2026-11-25",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 13742.13
+ },
+ {
+  "account_number": "2165726284987769",
+  "date": "2026-11-15",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 430.17
+ },
+ {
+  "account_number": "2165726284987769",
+  "date": "2026-11-18",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 12958.3
+ },
+ {
+  "account_number": "2147379965075273",
+  "date": "2026-12-03",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 916.27
+ },
+ {
+  "account_number": "2147379965075273",
+  "date": "2026-11-27",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3810.88
+ },
+ {
+  "account_number": "2147379965075273",
+  "date": "2026-12-01",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 9439.0
+ },
+ {
+  "account_number": "2147379965075273",
+  "date": "2026-11-24",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 15560.5
+ },
+ {
+  "account_number": "2147379965075273",
+  "date": "2026-11-14",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 882.85
+ },
+ {
+  "account_number": "2710947775204711",
+  "date": "2026-12-03",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 3228.91
+ },
+ {
+  "account_number": "2710947775204711",
+  "date": "2026-11-30",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 24770.72
+ },
+ {
+  "account_number": "2710947775204711",
+  "date": "2026-11-23",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 677.06
+ },
+ {
+  "account_number": "2710947775204711",
+  "date": "2026-12-02",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 25395.09
+ },
+ {
+  "account_number": "2710947775204711",
+  "date": "2026-11-11",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1122.46
+ },
+ {
+  "account_number": "2713493618324210",
+  "date": "2026-12-04",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 6530.45
+ },
+ {
+  "account_number": "2713493618324210",
+  "date": "2026-12-03",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 10003.1
+ },
+ {
+  "account_number": "2713493618324210",
+  "date": "2026-11-27",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 3510.4
+ },
+ {
+  "account_number": "2713493618324210",
+  "date": "2026-11-25",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 7089.9
+ },
+ {
+  "account_number": "2713493618324210",
+  "date": "2026-11-10",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4142.4
+ },
+ {
+  "account_number": "2994717464887719",
+  "date": "2026-12-04",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 97.49
+ },
+ {
+  "account_number": "2994717464887719",
+  "date": "2026-12-02",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4862.85
+ },
+ {
+  "account_number": "2994717464887719",
+  "date": "2026-11-25",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 708.01
+ },
+ {
+  "account_number": "2994717464887719",
+  "date": "2026-11-22",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 67.7
+ },
+ {
+  "account_number": "2994717464887719",
+  "date": "2026-11-21",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 685.67
+ },
+ {
+  "account_number": "2480861317127484",
+  "date": "2026-12-04",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4252.39
+ },
+ {
+  "account_number": "2480861317127484",
+  "date": "2026-11-28",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 6962.51
+ },
+ {
+  "account_number": "2480861317127484",
+  "date": "2026-11-24",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 9937.85
+ },
+ {
+  "account_number": "2480861317127484",
+  "date": "2026-11-19",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 420.7
+ },
+ {
+  "account_number": "2480861317127484",
+  "date": "2026-11-25",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 6731.33
+ },
+ {
+  "account_number": "2171870262174596",
+  "date": "2026-12-03",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 14571.76
+ },
+ {
+  "account_number": "2171870262174596",
+  "date": "2026-11-30",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3952.46
+ },
+ {
+  "account_number": "2171870262174596",
+  "date": "2026-11-22",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3575.44
+ },
+ {
+  "account_number": "2171870262174596",
+  "date": "2026-11-26",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 24985.59
+ },
+ {
+  "account_number": "2171870262174596",
+  "date": "2026-12-01",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 10771.38
+ },
+ {
+  "account_number": "2865780913431611",
+  "date": "2026-12-04",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 24824.61
+ },
+ {
+  "account_number": "2865780913431611",
+  "date": "2026-12-02",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2220.71
+ },
+ {
+  "account_number": "2865780913431611",
+  "date": "2026-11-23",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 73373.37
+ },
+ {
+  "account_number": "2865780913431611",
+  "date": "2026-11-18",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 52254.55
+ },
+ {
+  "account_number": "2865780913431611",
+  "date": "2026-11-25",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4088.89
+ },
+ {
+  "account_number": "2400504556238692",
+  "date": "2026-12-05",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2286.85
+ },
+ {
+  "account_number": "2400504556238692",
+  "date": "2026-11-27",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1734.05
+ },
+ {
+  "account_number": "2400504556238692",
+  "date": "2026-11-23",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 9082.34
+ },
+ {
+  "account_number": "2400504556238692",
+  "date": "2026-12-01",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1992.67
+ },
+ {
+  "account_number": "2400504556238692",
+  "date": "2026-11-14",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 69926.98
+ },
+ {
+  "account_number": "2451712368516048",
+  "date": "2026-12-05",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2333.29
+ },
+ {
+  "account_number": "2451712368516048",
+  "date": "2026-11-28",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 16932.51
+ },
+ {
+  "account_number": "2451712368516048",
+  "date": "2026-12-01",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3793.11
+ },
+ {
+  "account_number": "2451712368516048",
+  "date": "2026-11-23",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 847.08
+ },
+ {
+  "account_number": "2451712368516048",
+  "date": "2026-11-26",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 419.21
+ },
+ {
+  "account_number": "2515850643171390",
+  "date": "2026-12-04",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 6909.73
+ },
+ {
+  "account_number": "2515850643171390",
+  "date": "2026-12-01",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 2881.21
+ },
+ {
+  "account_number": "2515850643171390",
+  "date": "2026-12-01",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 8731.25
+ },
+ {
+  "account_number": "2515850643171390",
+  "date": "2026-12-01",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 8004.85
+ },
+ {
+  "account_number": "2515850643171390",
+  "date": "2026-11-14",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 350.5
+ },
+ {
+  "account_number": "2908470076617711",
+  "date": "2026-12-04",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 18781.09
+ },
+ {
+  "account_number": "2908470076617711",
+  "date": "2026-11-30",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 16962.59
+ },
+ {
+  "account_number": "2908470076617711",
+  "date": "2026-11-29",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 23151.64
+ },
+ {
+  "account_number": "2908470076617711",
+  "date": "2026-12-02",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 508.94
+ },
+ {
+  "account_number": "2908470076617711",
+  "date": "2026-11-09",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1584.69
+ },
+ {
+  "account_number": "2519832731585149",
+  "date": "2026-12-03",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2587.71
+ },
+ {
+  "account_number": "2519832731585149",
+  "date": "2026-12-02",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 54786.2
+ },
+ {
+  "account_number": "2519832731585149",
+  "date": "2026-11-26",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 438.76
+ },
+ {
+  "account_number": "2519832731585149",
+  "date": "2026-11-24",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 8785.19
+ },
+ {
+  "account_number": "2519832731585149",
+  "date": "2026-11-15",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 7101.73
+ },
+ {
+  "account_number": "2561497840369003",
+  "date": "2026-12-05",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 493.28
+ },
+ {
+  "account_number": "2561497840369003",
+  "date": "2026-12-01",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 12042.33
+ },
+ {
+  "account_number": "2561497840369003",
+  "date": "2026-11-29",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 18031.76
+ },
+ {
+  "account_number": "2561497840369003",
+  "date": "2026-11-28",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2417.15
+ },
+ {
+  "account_number": "2561497840369003",
+  "date": "2026-11-30",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 786.06
+ },
+ {
+  "account_number": "2244510762268388",
+  "date": "2026-12-05",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 13989.68
+ },
+ {
+  "account_number": "2244510762268388",
+  "date": "2026-12-02",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 6515.63
+ },
+ {
+  "account_number": "2244510762268388",
+  "date": "2026-11-25",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 817.21
+ },
+ {
+  "account_number": "2244510762268388",
+  "date": "2026-11-24",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 23997.36
+ },
+ {
+  "account_number": "2244510762268388",
+  "date": "2026-11-27",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 346.73
+ },
+ {
+  "account_number": "2955271774490581",
+  "date": "2026-12-03",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 2256.77
+ },
+ {
+  "account_number": "2955271774490581",
+  "date": "2026-11-28",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 258.19
+ },
+ {
+  "account_number": "2955271774490581",
+  "date": "2026-11-23",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1638.27
+ },
+ {
+  "account_number": "2955271774490581",
+  "date": "2026-11-15",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4836.29
+ },
+ {
+  "account_number": "2955271774490581",
+  "date": "2026-11-26",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 927.57
+ },
+ {
+  "account_number": "2005411998679807",
+  "date": "2026-12-04",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 844.56
+ },
+ {
+  "account_number": "2005411998679807",
+  "date": "2026-11-27",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1040.7
+ },
+ {
+  "account_number": "2005411998679807",
+  "date": "2026-11-23",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 2683.78
+ },
+ {
+  "account_number": "2005411998679807",
+  "date": "2026-11-16",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 840.21
+ },
+ {
+  "account_number": "2005411998679807",
+  "date": "2026-11-09",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2493.19
+ },
+ {
+  "account_number": "2359782071518203",
+  "date": "2026-12-03",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 610.0
+ },
+ {
+  "account_number": "2359782071518203",
+  "date": "2026-12-02",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 339.09
+ },
+ {
+  "account_number": "2359782071518203",
+  "date": "2026-11-30",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 9502.85
+ },
+ {
+  "account_number": "2359782071518203",
+  "date": "2026-11-29",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 24999.46
+ },
+ {
+  "account_number": "2359782071518203",
+  "date": "2026-11-30",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 8522.07
+ },
+ {
+  "account_number": "2706537947383473",
+  "date": "2026-12-03",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 2120.78
+ },
+ {
+  "account_number": "2706537947383473",
+  "date": "2026-12-03",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 980.27
+ },
+ {
+  "account_number": "2706537947383473",
+  "date": "2026-11-23",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 6284.36
+ },
+ {
+  "account_number": "2706537947383473",
+  "date": "2026-12-01",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 350.99
+ },
+ {
+  "account_number": "2706537947383473",
+  "date": "2026-12-01",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1766.33
+ },
+ {
+  "account_number": "2774688623924075",
+  "date": "2026-12-05",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1153.61
+ },
+ {
+  "account_number": "2774688623924075",
+  "date": "2026-11-28",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 2378.01
+ },
+ {
+  "account_number": "2774688623924075",
+  "date": "2026-11-25",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 652.32
+ },
+ {
+  "account_number": "2774688623924075",
+  "date": "2026-11-23",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3228.12
+ },
+ {
+  "account_number": "2774688623924075",
+  "date": "2026-11-14",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 899.4
+ },
+ {
+  "account_number": "2814124782613750",
+  "date": "2026-12-03",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2439.17
+ },
+ {
+  "account_number": "2814124782613750",
+  "date": "2026-11-28",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2103.21
+ },
+ {
+  "account_number": "2814124782613750",
+  "date": "2026-11-25",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 363.6
+ },
+ {
+  "account_number": "2814124782613750",
+  "date": "2026-11-30",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 10898.27
+ },
+ {
+  "account_number": "2814124782613750",
+  "date": "2026-11-21",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 1389.81
+ },
+ {
+  "account_number": "2722170430305486",
+  "date": "2026-12-04",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 2974.17
+ },
+ {
+  "account_number": "2722170430305486",
+  "date": "2026-11-29",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 7589.33
+ },
+ {
+  "account_number": "2722170430305486",
+  "date": "2026-12-01",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 62813.44
+ },
+ {
+  "account_number": "2722170430305486",
+  "date": "2026-11-18",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 17305.85
+ },
+ {
+  "account_number": "2722170430305486",
+  "date": "2026-11-25",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 65856.67
+ },
+ {
+  "account_number": "2740345054156676",
+  "date": "2026-12-05",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 3546.37
+ },
+ {
+  "account_number": "2740345054156676",
+  "date": "2026-12-01",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1018.85
+ },
+ {
+  "account_number": "2740345054156676",
+  "date": "2026-12-01",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1481.47
+ },
+ {
+  "account_number": "2740345054156676",
+  "date": "2026-11-25",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 12210.6
+ },
+ {
+  "account_number": "2740345054156676",
+  "date": "2026-11-15",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2188.42
+ },
+ {
+  "account_number": "2739473121727155",
+  "date": "2026-12-04",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 408.0
+ },
+ {
+  "account_number": "2739473121727155",
+  "date": "2026-11-27",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 180.13
+ },
+ {
+  "account_number": "2739473121727155",
+  "date": "2026-11-25",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 9151.77
+ },
+ {
+  "account_number": "2739473121727155",
+  "date": "2026-11-30",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 26476.16
+ },
+ {
+  "account_number": "2739473121727155",
+  "date": "2026-11-26",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 9380.01
+ },
+ {
+  "account_number": "2844225831323705",
+  "date": "2026-12-03",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 3163.76
+ },
+ {
+  "account_number": "2844225831323705",
+  "date": "2026-12-02",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2594.97
+ },
+ {
+  "account_number": "2844225831323705",
+  "date": "2026-11-29",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 570.02
+ },
+ {
+  "account_number": "2844225831323705",
+  "date": "2026-11-20",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 4169.81
+ },
+ {
+  "account_number": "2844225831323705",
+  "date": "2026-11-13",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 1964.85
+ },
+ {
+  "account_number": "2784473647102767",
+  "date": "2026-12-05",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 23740.35
+ },
+ {
+  "account_number": "2784473647102767",
+  "date": "2026-12-01",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 209.33
+ },
+ {
+  "account_number": "2784473647102767",
+  "date": "2026-12-03",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 7752.55
+ },
+ {
+  "account_number": "2784473647102767",
+  "date": "2026-11-15",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 3923.52
+ },
+ {
+  "account_number": "2784473647102767",
+  "date": "2026-12-01",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 399.22
+ },
+ {
+  "account_number": "2925556258815371",
+  "date": "2026-12-04",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3913.74
+ },
+ {
+  "account_number": "2925556258815371",
+  "date": "2026-12-03",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 2227.78
+ },
+ {
+  "account_number": "2925556258815371",
+  "date": "2026-11-30",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 506.84
+ },
+ {
+  "account_number": "2925556258815371",
+  "date": "2026-11-21",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1883.86
+ },
+ {
+  "account_number": "2925556258815371",
+  "date": "2026-11-21",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 618.75
+ },
+ {
+  "account_number": "2025787298259526",
+  "date": "2026-12-04",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 826.24
+ },
+ {
+  "account_number": "2025787298259526",
+  "date": "2026-11-27",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 2039.24
+ },
+ {
+  "account_number": "2025787298259526",
+  "date": "2026-11-27",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 20006.79
+ },
+ {
+  "account_number": "2025787298259526",
+  "date": "2026-11-20",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 5854.78
+ },
+ {
+  "account_number": "2025787298259526",
+  "date": "2026-11-19",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 4336.59
+ },
+ {
+  "account_number": "2689702838578652",
+  "date": "2026-12-03",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 28494.54
+ },
+ {
+  "account_number": "2689702838578652",
+  "date": "2026-11-30",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 14451.7
+ },
+ {
+  "account_number": "2689702838578652",
+  "date": "2026-11-28",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 5753.09
+ },
+ {
+  "account_number": "2689702838578652",
+  "date": "2026-11-19",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2249.83
+ },
+ {
+  "account_number": "2689702838578652",
+  "date": "2026-11-23",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 395.88
+ },
+ {
+  "account_number": "2933083301657120",
+  "date": "2026-12-03",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1044.05
+ },
+ {
+  "account_number": "2933083301657120",
+  "date": "2026-11-29",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 36615.96
+ },
+ {
+  "account_number": "2933083301657120",
+  "date": "2026-11-27",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 9372.26
+ },
+ {
+  "account_number": "2933083301657120",
+  "date": "2026-11-22",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 28973.37
+ },
+ {
+  "account_number": "2933083301657120",
+  "date": "2026-11-23",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 1361.42
+ },
+ {
+  "account_number": "2527420549329668",
+  "date": "2026-12-04",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 627.46
+ },
+ {
+  "account_number": "2527420549329668",
+  "date": "2026-12-01",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1575.1
+ },
+ {
+  "account_number": "2527420549329668",
+  "date": "2026-11-30",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 790.19
+ },
+ {
+  "account_number": "2527420549329668",
+  "date": "2026-11-19",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 17217.98
+ },
+ {
+  "account_number": "2527420549329668",
+  "date": "2026-11-17",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 725.76
+ },
+ {
+  "account_number": "2822587139718707",
+  "date": "2026-12-04",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 67528.87
+ },
+ {
+  "account_number": "2822587139718707",
+  "date": "2026-12-04",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 887.8
+ },
+ {
+  "account_number": "2822587139718707",
+  "date": "2026-12-02",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 11403.94
+ },
+ {
+  "account_number": "2822587139718707",
+  "date": "2026-11-15",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 6635.87
+ },
+ {
+  "account_number": "2822587139718707",
+  "date": "2026-11-22",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 530.26
+ },
+ {
+  "account_number": "2047868633752431",
+  "date": "2026-12-04",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 10798.22
+ },
+ {
+  "account_number": "2047868633752431",
+  "date": "2026-12-01",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3870.31
+ },
+ {
+  "account_number": "2047868633752431",
+  "date": "2026-12-01",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 8916.94
+ },
+ {
+  "account_number": "2047868633752431",
+  "date": "2026-11-28",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 36674.91
+ },
+ {
+  "account_number": "2047868633752431",
+  "date": "2026-11-18",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 510.41
+ },
+ {
+  "account_number": "2690331190790306",
+  "date": "2026-12-05",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 2922.46
+ },
+ {
+  "account_number": "2690331190790306",
+  "date": "2026-11-29",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 23133.43
+ },
+ {
+  "account_number": "2690331190790306",
+  "date": "2026-12-01",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 18390.03
+ },
+ {
+  "account_number": "2690331190790306",
+  "date": "2026-12-01",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1506.94
+ },
+ {
+  "account_number": "2690331190790306",
+  "date": "2026-11-15",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 7026.88
+ },
+ {
+  "account_number": "2302843959953428",
+  "date": "2026-12-03",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2448.64
+ },
+ {
+  "account_number": "2302843959953428",
+  "date": "2026-12-01",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 3082.32
+ },
+ {
+  "account_number": "2302843959953428",
+  "date": "2026-11-29",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 6083.39
+ },
+ {
+  "account_number": "2302843959953428",
+  "date": "2026-11-17",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2690.01
+ },
+ {
+  "account_number": "2302843959953428",
+  "date": "2026-11-25",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 15901.24
+ },
+ {
+  "account_number": "2717535560932048",
+  "date": "2026-12-03",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 24777.44
+ },
+ {
+  "account_number": "2717535560932048",
+  "date": "2026-11-30",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 77930.14
+ },
+ {
+  "account_number": "2717535560932048",
+  "date": "2026-11-23",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3092.7
+ },
+ {
+  "account_number": "2717535560932048",
+  "date": "2026-11-27",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 345.72
+ },
+ {
+  "account_number": "2717535560932048",
+  "date": "2026-11-27",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 9530.07
+ },
+ {
+  "account_number": "2484086211823398",
+  "date": "2026-12-03",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2445.59
+ },
+ {
+  "account_number": "2484086211823398",
+  "date": "2026-11-30",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1034.6
+ },
+ {
+  "account_number": "2484086211823398",
+  "date": "2026-11-24",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 11572.71
+ },
+ {
+  "account_number": "2484086211823398",
+  "date": "2026-11-16",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3612.35
+ },
+ {
+  "account_number": "2484086211823398",
+  "date": "2026-11-11",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1681.03
+ },
+ {
+  "account_number": "2856218501631599",
+  "date": "2026-12-03",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 13786.14
+ },
+ {
+  "account_number": "2856218501631599",
+  "date": "2026-12-04",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1512.57
+ },
+ {
+  "account_number": "2856218501631599",
+  "date": "2026-11-23",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3170.09
+ },
+ {
+  "account_number": "2856218501631599",
+  "date": "2026-12-01",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 500.74
+ },
+ {
+  "account_number": "2856218501631599",
+  "date": "2026-11-09",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3635.05
+ },
+ {
+  "account_number": "2504773586629619",
+  "date": "2026-12-03",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 842.67
+ },
+ {
+  "account_number": "2504773586629619",
+  "date": "2026-12-03",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 377.58
+ },
+ {
+  "account_number": "2504773586629619",
+  "date": "2026-11-27",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 691.03
+ },
+ {
+  "account_number": "2504773586629619",
+  "date": "2026-11-25",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 403.79
+ },
+ {
+  "account_number": "2504773586629619",
+  "date": "2026-11-22",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3785.26
+ },
+ {
+  "account_number": "2569245937526547",
+  "date": "2026-12-03",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1995.05
+ },
+ {
+  "account_number": "2569245937526547",
+  "date": "2026-11-28",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 933.97
+ },
+ {
+  "account_number": "2569245937526547",
+  "date": "2026-11-25",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 2433.84
+ },
+ {
+  "account_number": "2569245937526547",
+  "date": "2026-11-15",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 15251.68
+ },
+ {
+  "account_number": "2569245937526547",
+  "date": "2026-12-01",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2681.77
+ },
+ {
+  "account_number": "2564651939828073",
+  "date": "2026-12-03",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 15704.27
+ },
+ {
+  "account_number": "2564651939828073",
+  "date": "2026-11-27",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 5279.93
+ },
+ {
+  "account_number": "2564651939828073",
+  "date": "2026-11-27",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 1253.15
+ },
+ {
+  "account_number": "2564651939828073",
+  "date": "2026-11-27",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3835.52
+ },
+ {
+  "account_number": "2564651939828073",
+  "date": "2026-11-13",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 526.21
+ },
+ {
+  "account_number": "2125457387571775",
+  "date": "2026-12-03",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1032.73
+ },
+ {
+  "account_number": "2125457387571775",
+  "date": "2026-11-30",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 444.74
+ },
+ {
+  "account_number": "2125457387571775",
+  "date": "2026-11-25",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 20715.98
+ },
+ {
+  "account_number": "2125457387571775",
+  "date": "2026-11-24",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 24016.57
+ },
+ {
+  "account_number": "2125457387571775",
+  "date": "2026-11-26",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 382.87
+ },
+ {
+  "account_number": "2105123828258673",
+  "date": "2026-12-05",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2117.21
+ },
+ {
+  "account_number": "2105123828258673",
+  "date": "2026-11-29",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 4473.27
+ },
+ {
+  "account_number": "2105123828258673",
+  "date": "2026-11-24",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 4518.87
+ },
+ {
+  "account_number": "2105123828258673",
+  "date": "2026-11-15",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 17948.96
+ },
+ {
+  "account_number": "2105123828258673",
+  "date": "2026-11-25",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 500.48
+ },
+ {
+  "account_number": "2226609379660334",
+  "date": "2026-12-05",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1847.07
+ },
+ {
+  "account_number": "2226609379660334",
+  "date": "2026-11-30",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 21907.01
+ },
+ {
+  "account_number": "2226609379660334",
+  "date": "2026-11-27",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 29634.64
+ },
+ {
+  "account_number": "2226609379660334",
+  "date": "2026-11-18",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 704.11
+ },
+ {
+  "account_number": "2226609379660334",
+  "date": "2026-11-10",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 502.29
+ },
+ {
+  "account_number": "2978819148580783",
+  "date": "2026-12-04",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 881.52
+ },
+ {
+  "account_number": "2978819148580783",
+  "date": "2026-11-30",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1629.78
+ },
+ {
+  "account_number": "2978819148580783",
+  "date": "2026-11-23",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 139.32
+ },
+ {
+  "account_number": "2978819148580783",
+  "date": "2026-12-01",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 885.99
+ },
+ {
+  "account_number": "2978819148580783",
+  "date": "2026-11-11",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 2871.93
+ },
+ {
+  "account_number": "2577590175186363",
+  "date": "2026-12-04",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 829.36
+ },
+ {
+  "account_number": "2577590175186363",
+  "date": "2026-12-02",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 9924.25
+ },
+ {
+  "account_number": "2577590175186363",
+  "date": "2026-12-01",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1051.22
+ },
+ {
+  "account_number": "2577590175186363",
+  "date": "2026-11-15",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3874.07
+ },
+ {
+  "account_number": "2577590175186363",
+  "date": "2026-11-11",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 747.14
+ },
+ {
+  "account_number": "2271361115542622",
+  "date": "2026-12-04",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 6921.71
+ },
+ {
+  "account_number": "2271361115542622",
+  "date": "2026-12-04",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3046.92
+ },
+ {
+  "account_number": "2271361115542622",
+  "date": "2026-11-22",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 3006.82
+ },
+ {
+  "account_number": "2271361115542622",
+  "date": "2026-11-26",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 359.62
+ },
+ {
+  "account_number": "2271361115542622",
+  "date": "2026-12-01",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1428.15
+ },
+ {
+  "account_number": "2761379180552696",
+  "date": "2026-12-03",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2219.97
+ },
+ {
+  "account_number": "2761379180552696",
+  "date": "2026-12-02",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 3444.12
+ },
+ {
+  "account_number": "2761379180552696",
+  "date": "2026-12-01",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 492.02
+ },
+ {
+  "account_number": "2761379180552696",
+  "date": "2026-11-18",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 797.74
+ },
+ {
+  "account_number": "2761379180552696",
+  "date": "2026-11-09",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 258.68
+ },
+ {
+  "account_number": "2210202758842524",
+  "date": "2026-12-03",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 17355.4
+ },
+ {
+  "account_number": "2210202758842524",
+  "date": "2026-12-02",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 22980.51
+ },
+ {
+  "account_number": "2210202758842524",
+  "date": "2026-11-29",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 14716.86
+ },
+ {
+  "account_number": "2210202758842524",
+  "date": "2026-11-18",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3622.47
+ },
+ {
+  "account_number": "2210202758842524",
+  "date": "2026-11-25",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 9823.43
+ },
+ {
+  "account_number": "2056481491778507",
+  "date": "2026-12-04",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 885.13
+ },
+ {
+  "account_number": "2056481491778507",
+  "date": "2026-12-02",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2944.22
+ },
+ {
+  "account_number": "2056481491778507",
+  "date": "2026-11-29",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 36869.63
+ },
+ {
+  "account_number": "2056481491778507",
+  "date": "2026-11-15",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1515.89
+ },
+ {
+  "account_number": "2056481491778507",
+  "date": "2026-11-14",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 24946.89
+ },
+ {
+  "account_number": "2413836702410386",
+  "date": "2026-12-04",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1782.71
+ },
+ {
+  "account_number": "2413836702410386",
+  "date": "2026-12-04",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3259.25
+ },
+ {
+  "account_number": "2413836702410386",
+  "date": "2026-11-21",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3175.19
+ },
+ {
+  "account_number": "2413836702410386",
+  "date": "2026-11-26",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 591.88
+ },
+ {
+  "account_number": "2413836702410386",
+  "date": "2026-11-22",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1943.07
+ },
+ {
+  "account_number": "2719182619906234",
+  "date": "2026-12-04",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2068.22
+ },
+ {
+  "account_number": "2719182619906234",
+  "date": "2026-12-03",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 8618.71
+ },
+ {
+  "account_number": "2719182619906234",
+  "date": "2026-11-21",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 239.87
+ },
+ {
+  "account_number": "2719182619906234",
+  "date": "2026-12-02",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 4793.42
+ },
+ {
+  "account_number": "2719182619906234",
+  "date": "2026-11-27",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 29859.98
+ },
+ {
+  "account_number": "2107029667066253",
+  "date": "2026-12-03",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1078.44
+ },
+ {
+  "account_number": "2107029667066253",
+  "date": "2026-11-29",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 692.36
+ },
+ {
+  "account_number": "2107029667066253",
+  "date": "2026-11-24",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1435.37
+ },
+ {
+  "account_number": "2107029667066253",
+  "date": "2026-11-29",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 6128.94
+ },
+ {
+  "account_number": "2107029667066253",
+  "date": "2026-11-10",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 36645.22
+ },
+ {
+  "account_number": "2472099934768701",
+  "date": "2026-12-03",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 41376.16
+ },
+ {
+  "account_number": "2472099934768701",
+  "date": "2026-11-30",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 4635.94
+ },
+ {
+  "account_number": "2472099934768701",
+  "date": "2026-11-25",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1288.97
+ },
+ {
+  "account_number": "2472099934768701",
+  "date": "2026-12-02",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 3291.86
+ },
+ {
+  "account_number": "2472099934768701",
+  "date": "2026-11-27",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 4353.65
+ },
+ {
+  "account_number": "2638380657875985",
+  "date": "2026-12-03",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 30109.83
+ },
+ {
+  "account_number": "2638380657875985",
+  "date": "2026-11-30",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 2185.87
+ },
+ {
+  "account_number": "2638380657875985",
+  "date": "2026-12-03",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 4545.09
+ },
+ {
+  "account_number": "2638380657875985",
+  "date": "2026-11-29",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 34012.75
+ },
+ {
+  "account_number": "2638380657875985",
+  "date": "2026-11-30",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 17908.91
+ },
+ {
+  "account_number": "2953926442209690",
+  "date": "2026-12-04",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 542.75
+ },
+ {
+  "account_number": "2953926442209690",
+  "date": "2026-11-29",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 538.65
+ },
+ {
+  "account_number": "2953926442209690",
+  "date": "2026-11-29",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2235.41
+ },
+ {
+  "account_number": "2953926442209690",
+  "date": "2026-12-02",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 3645.4
+ },
+ {
+  "account_number": "2953926442209690",
+  "date": "2026-11-17",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2073.16
+ },
+ {
+  "account_number": "2939172513552157",
+  "date": "2026-12-04",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 26763.32
+ },
+ {
+  "account_number": "2939172513552157",
+  "date": "2026-12-03",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 628.32
+ },
+ {
+  "account_number": "2939172513552157",
+  "date": "2026-11-24",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1482.64
+ },
+ {
+  "account_number": "2939172513552157",
+  "date": "2026-12-01",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 3103.08
+ },
+ {
+  "account_number": "2939172513552157",
+  "date": "2026-11-09",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1252.79
+ },
+ {
+  "account_number": "2315410067626765",
+  "date": "2026-12-05",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 807.7
+ },
+ {
+  "account_number": "2315410067626765",
+  "date": "2026-12-03",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4281.34
+ },
+ {
+  "account_number": "2315410067626765",
+  "date": "2026-11-26",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2649.85
+ },
+ {
+  "account_number": "2315410067626765",
+  "date": "2026-11-26",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1640.48
+ },
+ {
+  "account_number": "2315410067626765",
+  "date": "2026-11-26",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 901.67
+ },
+ {
+  "account_number": "2115869380686879",
+  "date": "2026-12-03",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 59068.21
+ },
+ {
+  "account_number": "2115869380686879",
+  "date": "2026-12-03",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 276.2
+ },
+ {
+  "account_number": "2115869380686879",
+  "date": "2026-11-23",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 6139.51
+ },
+ {
+  "account_number": "2115869380686879",
+  "date": "2026-11-30",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3151.25
+ },
+ {
+  "account_number": "2115869380686879",
+  "date": "2026-11-14",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4438.31
+ },
+ {
+  "account_number": "2416089899217223",
+  "date": "2026-12-03",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2633.69
+ },
+ {
+  "account_number": "2416089899217223",
+  "date": "2026-12-01",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1625.94
+ },
+ {
+  "account_number": "2416089899217223",
+  "date": "2026-11-29",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 666.36
+ },
+ {
+  "account_number": "2416089899217223",
+  "date": "2026-11-23",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 16435.92
+ },
+ {
+  "account_number": "2416089899217223",
+  "date": "2026-11-11",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 2182.98
+ },
+ {
+  "account_number": "2546913736785082",
+  "date": "2026-12-04",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2287.64
+ },
+ {
+  "account_number": "2546913736785082",
+  "date": "2026-12-01",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2022.08
+ },
+ {
+  "account_number": "2546913736785082",
+  "date": "2026-11-27",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2876.27
+ },
+ {
+  "account_number": "2546913736785082",
+  "date": "2026-11-15",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3356.61
+ },
+ {
+  "account_number": "2546913736785082",
+  "date": "2026-11-18",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 539.15
+ },
+ {
+  "account_number": "2862890233030705",
+  "date": "2026-12-04",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2467.03
+ },
+ {
+  "account_number": "2862890233030705",
+  "date": "2026-11-29",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1087.8
+ },
+ {
+  "account_number": "2862890233030705",
+  "date": "2026-11-22",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 514.08
+ },
+ {
+  "account_number": "2862890233030705",
+  "date": "2026-11-19",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 2598.26
+ },
+ {
+  "account_number": "2862890233030705",
+  "date": "2026-11-19",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1444.69
+ },
+ {
+  "account_number": "2578610357972798",
+  "date": "2026-12-04",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4362.86
+ },
+ {
+  "account_number": "2578610357972798",
+  "date": "2026-11-27",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4780.06
+ },
+ {
+  "account_number": "2578610357972798",
+  "date": "2026-11-29",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 459.83
+ },
+ {
+  "account_number": "2578610357972798",
+  "date": "2026-11-30",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1593.11
+ },
+ {
+  "account_number": "2578610357972798",
+  "date": "2026-11-11",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 18310.8
+ },
+ {
+  "account_number": "2584282417248251",
+  "date": "2026-12-03",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 355.87
+ },
+ {
+  "account_number": "2584282417248251",
+  "date": "2026-12-01",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4405.91
+ },
+ {
+  "account_number": "2584282417248251",
+  "date": "2026-12-01",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 3755.36
+ },
+ {
+  "account_number": "2584282417248251",
+  "date": "2026-11-23",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 2736.15
+ },
+ {
+  "account_number": "2584282417248251",
+  "date": "2026-11-27",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 20015.65
+ },
+ {
+  "account_number": "2666760083505830",
+  "date": "2026-12-05",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 15632.5
+ },
+ {
+  "account_number": "2666760083505830",
+  "date": "2026-11-30",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1595.52
+ },
+ {
+  "account_number": "2666760083505830",
+  "date": "2026-12-01",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1132.47
+ },
+ {
+  "account_number": "2666760083505830",
+  "date": "2026-11-30",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 23684.24
+ },
+ {
+  "account_number": "2666760083505830",
+  "date": "2026-11-19",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 14587.49
+ },
+ {
+  "account_number": "2335421689421044",
+  "date": "2026-12-05",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 6726.38
+ },
+ {
+  "account_number": "2335421689421044",
+  "date": "2026-11-29",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 822.68
+ },
+ {
+  "account_number": "2335421689421044",
+  "date": "2026-12-01",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1348.74
+ },
+ {
+  "account_number": "2335421689421044",
+  "date": "2026-11-18",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1356.16
+ },
+ {
+  "account_number": "2335421689421044",
+  "date": "2026-11-13",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2528.14
+ },
+ {
+  "account_number": "2737530011972181",
+  "date": "2026-12-05",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2114.06
+ },
+ {
+  "account_number": "2737530011972181",
+  "date": "2026-12-03",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 10618.66
+ },
+ {
+  "account_number": "2737530011972181",
+  "date": "2026-11-28",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 17867.76
+ },
+ {
+  "account_number": "2737530011972181",
+  "date": "2026-11-21",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 22380.85
+ },
+ {
+  "account_number": "2737530011972181",
+  "date": "2026-12-01",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 7113.61
+ },
+ {
+  "account_number": "2277167014508993",
+  "date": "2026-12-03",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1424.45
+ },
+ {
+  "account_number": "2277167014508993",
+  "date": "2026-11-30",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2061.05
+ },
+ {
+  "account_number": "2277167014508993",
+  "date": "2026-11-26",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3234.86
+ },
+ {
+  "account_number": "2277167014508993",
+  "date": "2026-12-01",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 12282.57
+ },
+ {
+  "account_number": "2277167014508993",
+  "date": "2026-11-17",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2665.49
+ },
+ {
+  "account_number": "2755037589975711",
+  "date": "2026-12-04",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 644.85
+ },
+ {
+  "account_number": "2755037589975711",
+  "date": "2026-12-02",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 860.85
+ },
+ {
+  "account_number": "2755037589975711",
+  "date": "2026-12-02",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 3821.89
+ },
+ {
+  "account_number": "2755037589975711",
+  "date": "2026-11-20",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 7721.68
+ },
+ {
+  "account_number": "2755037589975711",
+  "date": "2026-11-13",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 18642.87
+ },
+ {
+  "account_number": "2693465472269848",
+  "date": "2026-12-03",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1660.21
+ },
+ {
+  "account_number": "2693465472269848",
+  "date": "2026-11-28",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 7095.96
+ },
+ {
+  "account_number": "2693465472269848",
+  "date": "2026-11-23",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 19258.6
+ },
+ {
+  "account_number": "2693465472269848",
+  "date": "2026-11-21",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 522.16
+ },
+ {
+  "account_number": "2693465472269848",
+  "date": "2026-11-10",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1718.18
+ },
+ {
+  "account_number": "2442043805719838",
+  "date": "2026-12-03",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 8537.13
+ },
+ {
+  "account_number": "2442043805719838",
+  "date": "2026-12-01",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 68226.7
+ },
+ {
+  "account_number": "2442043805719838",
+  "date": "2026-12-03",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 9321.97
+ },
+ {
+  "account_number": "2442043805719838",
+  "date": "2026-11-30",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 5040.19
+ },
+ {
+  "account_number": "2442043805719838",
+  "date": "2026-11-22",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1995.78
+ },
+ {
+  "account_number": "2406665800439735",
+  "date": "2026-12-05",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 709.95
+ },
+ {
+  "account_number": "2406665800439735",
+  "date": "2026-11-30",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 23967.71
+ },
+ {
+  "account_number": "2406665800439735",
+  "date": "2026-12-01",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 160.25
+ },
+ {
+  "account_number": "2406665800439735",
+  "date": "2026-11-19",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 100.91
+ },
+ {
+  "account_number": "2406665800439735",
+  "date": "2026-11-25",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1362.03
+ },
+ {
+  "account_number": "2305616484085887",
+  "date": "2026-12-04",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2475.18
+ },
+ {
+  "account_number": "2305616484085887",
+  "date": "2026-11-30",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 163.36
+ },
+ {
+  "account_number": "2305616484085887",
+  "date": "2026-12-01",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 114.16
+ },
+ {
+  "account_number": "2305616484085887",
+  "date": "2026-11-20",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 30482.46
+ },
+ {
+  "account_number": "2305616484085887",
+  "date": "2026-11-29",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 6831.53
+ },
+ {
+  "account_number": "2358112880133613",
+  "date": "2026-12-05",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 7956.08
+ },
+ {
+  "account_number": "2358112880133613",
+  "date": "2026-11-30",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 307.61
+ },
+ {
+  "account_number": "2358112880133613",
+  "date": "2026-11-26",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 20908.81
+ },
+ {
+  "account_number": "2358112880133613",
+  "date": "2026-11-23",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 55010.08
+ },
+ {
+  "account_number": "2358112880133613",
+  "date": "2026-11-10",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 8069.32
+ },
+ {
+  "account_number": "2814353682223943",
+  "date": "2026-12-03",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 3962.69
+ },
+ {
+  "account_number": "2814353682223943",
+  "date": "2026-12-01",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 1115.97
+ },
+ {
+  "account_number": "2814353682223943",
+  "date": "2026-11-29",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2667.41
+ },
+ {
+  "account_number": "2814353682223943",
+  "date": "2026-11-25",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 263.16
+ },
+ {
+  "account_number": "2814353682223943",
+  "date": "2026-11-22",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 19051.09
+ },
+ {
+  "account_number": "2908781414139755",
+  "date": "2026-12-04",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 14240.12
+ },
+ {
+  "account_number": "2908781414139755",
+  "date": "2026-11-27",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 1278.75
+ },
+ {
+  "account_number": "2908781414139755",
+  "date": "2026-11-29",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1303.59
+ },
+ {
+  "account_number": "2908781414139755",
+  "date": "2026-11-17",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 29369.59
+ },
+ {
+  "account_number": "2908781414139755",
+  "date": "2026-11-13",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 17339.57
+ },
+ {
+  "account_number": "2427881658039282",
+  "date": "2026-12-03",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 39305.33
+ },
+ {
+  "account_number": "2427881658039282",
+  "date": "2026-11-28",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 33356.24
+ },
+ {
+  "account_number": "2427881658039282",
+  "date": "2026-11-27",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 22229.65
+ },
+ {
+  "account_number": "2427881658039282",
+  "date": "2026-11-21",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 4095.93
+ },
+ {
+  "account_number": "2427881658039282",
+  "date": "2026-11-11",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 4278.3
+ },
+ {
+  "account_number": "2432225913651777",
+  "date": "2026-12-04",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 37942.9
+ },
+ {
+  "account_number": "2432225913651777",
+  "date": "2026-11-29",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 3476.88
+ },
+ {
+  "account_number": "2432225913651777",
+  "date": "2026-12-01",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 21098.36
+ },
+ {
+  "account_number": "2432225913651777",
+  "date": "2026-11-27",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 6617.49
+ },
+ {
+  "account_number": "2432225913651777",
+  "date": "2026-11-13",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 5352.65
+ },
+ {
+  "account_number": "2629127990881172",
+  "date": "2026-12-05",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4586.39
+ },
+ {
+  "account_number": "2629127990881172",
+  "date": "2026-11-30",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3525.55
+ },
+ {
+  "account_number": "2629127990881172",
+  "date": "2026-11-29",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 153.65
+ },
+ {
+  "account_number": "2629127990881172",
+  "date": "2026-11-30",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 21379.08
+ },
+ {
+  "account_number": "2629127990881172",
+  "date": "2026-11-30",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 596.0
+ },
+ {
+  "account_number": "2636887258874495",
+  "date": "2026-12-05",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 5230.24
+ },
+ {
+  "account_number": "2636887258874495",
+  "date": "2026-12-04",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 21563.06
+ },
+ {
+  "account_number": "2636887258874495",
+  "date": "2026-11-29",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 49.58
+ },
+ {
+  "account_number": "2636887258874495",
+  "date": "2026-11-18",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 5678.06
+ },
+ {
+  "account_number": "2636887258874495",
+  "date": "2026-11-25",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 577.67
+ },
+ {
+  "account_number": "2213721386589026",
+  "date": "2026-12-05",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 3422.07
+ },
+ {
+  "account_number": "2213721386589026",
+  "date": "2026-12-01",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1509.54
+ },
+ {
+  "account_number": "2213721386589026",
+  "date": "2026-11-25",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 319.26
+ },
+ {
+  "account_number": "2213721386589026",
+  "date": "2026-11-15",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 20146.29
+ },
+ {
+  "account_number": "2213721386589026",
+  "date": "2026-11-14",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2945.63
+ },
+ {
+  "account_number": "2181845184894769",
+  "date": "2026-12-04",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 827.84
+ },
+ {
+  "account_number": "2181845184894769",
+  "date": "2026-11-28",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 282.47
+ },
+ {
+  "account_number": "2181845184894769",
+  "date": "2026-11-26",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 3858.61
+ },
+ {
+  "account_number": "2181845184894769",
+  "date": "2026-11-26",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 7592.81
+ },
+ {
+  "account_number": "2181845184894769",
+  "date": "2026-11-26",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1869.07
+ },
+ {
+  "account_number": "2790807595794728",
+  "date": "2026-12-05",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 43457.1
+ },
+ {
+  "account_number": "2790807595794728",
+  "date": "2026-12-01",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2509.2
+ },
+ {
+  "account_number": "2790807595794728",
+  "date": "2026-11-29",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1609.11
+ },
+ {
+  "account_number": "2790807595794728",
+  "date": "2026-11-21",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1978.24
+ },
+ {
+  "account_number": "2790807595794728",
+  "date": "2026-11-18",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 2500.06
+ },
+ {
+  "account_number": "2632270267288574",
+  "date": "2026-12-03",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 4734.39
+ },
+ {
+  "account_number": "2632270267288574",
+  "date": "2026-11-30",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2450.5
+ },
+ {
+  "account_number": "2632270267288574",
+  "date": "2026-11-28",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3496.69
+ },
+ {
+  "account_number": "2632270267288574",
+  "date": "2026-11-16",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 22461.55
+ },
+ {
+  "account_number": "2632270267288574",
+  "date": "2026-11-14",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 543.19
+ },
+ {
+  "account_number": "2496475987622023",
+  "date": "2026-12-03",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 9350.1
+ },
+ {
+  "account_number": "2496475987622023",
+  "date": "2026-12-02",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 359.29
+ },
+ {
+  "account_number": "2496475987622023",
+  "date": "2026-11-25",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 981.49
+ },
+ {
+  "account_number": "2496475987622023",
+  "date": "2026-11-29",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 50.94
+ },
+ {
+  "account_number": "2496475987622023",
+  "date": "2026-11-22",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 12212.64
+ },
+ {
+  "account_number": "2578317456424008",
+  "date": "2026-12-03",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 622.48
+ },
+ {
+  "account_number": "2578317456424008",
+  "date": "2026-11-27",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2846.94
+ },
+ {
+  "account_number": "2578317456424008",
+  "date": "2026-11-27",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4326.02
+ },
+ {
+  "account_number": "2578317456424008",
+  "date": "2026-11-28",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 1548.39
+ },
+ {
+  "account_number": "2578317456424008",
+  "date": "2026-11-14",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 8259.09
+ },
+ {
+  "account_number": "2547807740649308",
+  "date": "2026-12-05",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 2768.96
+ },
+ {
+  "account_number": "2547807740649308",
+  "date": "2026-12-02",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 710.24
+ },
+ {
+  "account_number": "2547807740649308",
+  "date": "2026-11-28",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 631.4
+ },
+ {
+  "account_number": "2547807740649308",
+  "date": "2026-11-17",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 7354.64
+ },
+ {
+  "account_number": "2547807740649308",
+  "date": "2026-11-30",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 2563.29
+ },
+ {
+  "account_number": "2346013673037183",
+  "date": "2026-12-05",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2220.72
+ },
+ {
+  "account_number": "2346013673037183",
+  "date": "2026-12-04",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2159.45
+ },
+ {
+  "account_number": "2346013673037183",
+  "date": "2026-11-25",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 24252.28
+ },
+ {
+  "account_number": "2346013673037183",
+  "date": "2026-12-02",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 4784.76
+ },
+ {
+  "account_number": "2346013673037183",
+  "date": "2026-11-09",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1452.93
+ },
+ {
+  "account_number": "2306524077848739",
+  "date": "2026-12-03",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 526.8
+ },
+ {
+  "account_number": "2306524077848739",
+  "date": "2026-11-28",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 3270.89
+ },
+ {
+  "account_number": "2306524077848739",
+  "date": "2026-11-25",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 383.7
+ },
+ {
+  "account_number": "2306524077848739",
+  "date": "2026-11-16",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 743.38
+ },
+ {
+  "account_number": "2306524077848739",
+  "date": "2026-11-29",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 11366.81
+ },
+ {
+  "account_number": "2574982182744857",
+  "date": "2026-12-05",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 77584.24
+ },
+ {
+  "account_number": "2574982182744857",
+  "date": "2026-12-01",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 523.91
+ },
+ {
+  "account_number": "2574982182744857",
+  "date": "2026-11-29",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 16027.91
+ },
+ {
+  "account_number": "2574982182744857",
+  "date": "2026-11-18",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1096.04
+ },
+ {
+  "account_number": "2574982182744857",
+  "date": "2026-11-25",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1898.07
+ },
+ {
+  "account_number": "2862095935186387",
+  "date": "2026-12-05",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 800.34
+ },
+ {
+  "account_number": "2862095935186387",
+  "date": "2026-11-30",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 3832.15
+ },
+ {
+  "account_number": "2862095935186387",
+  "date": "2026-11-27",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 500.34
+ },
+ {
+  "account_number": "2862095935186387",
+  "date": "2026-11-19",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 5294.58
+ },
+ {
+  "account_number": "2862095935186387",
+  "date": "2026-11-25",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2496.24
+ },
+ {
+  "account_number": "2457760049082404",
+  "date": "2026-12-04",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2340.9
+ },
+ {
+  "account_number": "2457760049082404",
+  "date": "2026-11-29",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2615.46
+ },
+ {
+  "account_number": "2457760049082404",
+  "date": "2026-11-30",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 20991.22
+ },
+ {
+  "account_number": "2457760049082404",
+  "date": "2026-11-15",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 32961.1
+ },
+ {
+  "account_number": "2457760049082404",
+  "date": "2026-11-13",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1306.51
+ },
+ {
+  "account_number": "2048058925832067",
+  "date": "2026-12-04",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2200.41
+ },
+ {
+  "account_number": "2048058925832067",
+  "date": "2026-12-02",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 89073.89
+ },
+ {
+  "account_number": "2048058925832067",
+  "date": "2026-11-25",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1422.8
+ },
+ {
+  "account_number": "2048058925832067",
+  "date": "2026-11-29",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 66401.94
+ },
+ {
+  "account_number": "2048058925832067",
+  "date": "2026-11-11",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 1567.53
+ },
+ {
+  "account_number": "2813646225179086",
+  "date": "2026-12-03",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 84504.73
+ },
+ {
+  "account_number": "2813646225179086",
+  "date": "2026-12-03",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3591.46
+ },
+ {
+  "account_number": "2813646225179086",
+  "date": "2026-11-28",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1964.08
+ },
+ {
+  "account_number": "2813646225179086",
+  "date": "2026-11-27",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 13912.13
+ },
+ {
+  "account_number": "2813646225179086",
+  "date": "2026-11-13",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2701.14
+ },
+ {
+  "account_number": "2407016451046368",
+  "date": "2026-12-04",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 31918.7
+ },
+ {
+  "account_number": "2407016451046368",
+  "date": "2026-11-29",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 4294.26
+ },
+ {
+  "account_number": "2407016451046368",
+  "date": "2026-11-25",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 38463.62
+ },
+ {
+  "account_number": "2407016451046368",
+  "date": "2026-11-15",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 2051.2
+ },
+ {
+  "account_number": "2407016451046368",
+  "date": "2026-11-15",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1664.69
+ },
+ {
+  "account_number": "2579812387800384",
+  "date": "2026-12-04",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2466.18
+ },
+ {
+  "account_number": "2579812387800384",
+  "date": "2026-12-01",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 1816.48
+ },
+ {
+  "account_number": "2579812387800384",
+  "date": "2026-11-23",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 779.08
+ },
+ {
+  "account_number": "2579812387800384",
+  "date": "2026-11-15",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4533.76
+ },
+ {
+  "account_number": "2579812387800384",
+  "date": "2026-11-19",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 6734.2
+ },
+ {
+  "account_number": "2474231220994999",
+  "date": "2026-12-05",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 623.05
+ },
+ {
+  "account_number": "2474231220994999",
+  "date": "2026-11-29",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 187.07
+ },
+ {
+  "account_number": "2474231220994999",
+  "date": "2026-11-26",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 19794.57
+ },
+ {
+  "account_number": "2474231220994999",
+  "date": "2026-11-23",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2343.33
+ },
+ {
+  "account_number": "2474231220994999",
+  "date": "2026-11-29",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 4280.67
+ },
+ {
+  "account_number": "2305172897526772",
+  "date": "2026-12-03",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 4791.13
+ },
+ {
+  "account_number": "2305172897526772",
+  "date": "2026-11-30",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 8011.08
+ },
+ {
+  "account_number": "2305172897526772",
+  "date": "2026-11-21",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1341.86
+ },
+ {
+  "account_number": "2305172897526772",
+  "date": "2026-11-25",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 170.18
+ },
+ {
+  "account_number": "2305172897526772",
+  "date": "2026-11-13",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 22603.28
+ },
+ {
+  "account_number": "2060463331279757",
+  "date": "2026-12-04",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 9453.72
+ },
+ {
+  "account_number": "2060463331279757",
+  "date": "2026-11-29",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1824.1
+ },
+ {
+  "account_number": "2060463331279757",
+  "date": "2026-12-03",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2868.97
+ },
+ {
+  "account_number": "2060463331279757",
+  "date": "2026-11-26",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1357.16
+ },
+ {
+  "account_number": "2060463331279757",
+  "date": "2026-11-09",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 669.26
+ },
+ {
+  "account_number": "2742123094077780",
+  "date": "2026-12-05",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1755.28
+ },
+ {
+  "account_number": "2742123094077780",
+  "date": "2026-12-01",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 3201.62
+ },
+ {
+  "account_number": "2742123094077780",
+  "date": "2026-11-21",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1527.93
+ },
+ {
+  "account_number": "2742123094077780",
+  "date": "2026-11-28",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 679.41
+ },
+ {
+  "account_number": "2742123094077780",
+  "date": "2026-12-01",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 19444.29
+ },
+ {
+  "account_number": "2339019817946954",
+  "date": "2026-12-05",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 49866.42
+ },
+ {
+  "account_number": "2339019817946954",
+  "date": "2026-11-29",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3228.32
+ },
+ {
+  "account_number": "2339019817946954",
+  "date": "2026-11-27",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 432.72
+ },
+ {
+  "account_number": "2339019817946954",
+  "date": "2026-11-17",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 29.94
+ },
+ {
+  "account_number": "2339019817946954",
+  "date": "2026-11-10",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1114.14
+ },
+ {
+  "account_number": "2355770272785760",
+  "date": "2026-12-04",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 9274.55
+ },
+ {
+  "account_number": "2355770272785760",
+  "date": "2026-11-29",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 31245.8
+ },
+ {
+  "account_number": "2355770272785760",
+  "date": "2026-12-01",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 6928.81
+ },
+ {
+  "account_number": "2355770272785760",
+  "date": "2026-11-27",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 847.25
+ },
+ {
+  "account_number": "2355770272785760",
+  "date": "2026-11-09",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 247.46
+ },
+ {
+  "account_number": "2958803955124056",
+  "date": "2026-12-03",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4301.37
+ },
+ {
+  "account_number": "2958803955124056",
+  "date": "2026-12-01",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3573.37
+ },
+ {
+  "account_number": "2958803955124056",
+  "date": "2026-11-23",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3020.39
+ },
+ {
+  "account_number": "2958803955124056",
+  "date": "2026-11-19",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 62913.81
+ },
+ {
+  "account_number": "2958803955124056",
+  "date": "2026-11-23",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 916.15
+ },
+ {
+  "account_number": "2996291450461735",
+  "date": "2026-12-04",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3954.82
+ },
+ {
+  "account_number": "2996291450461735",
+  "date": "2026-12-03",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 458.37
+ },
+ {
+  "account_number": "2996291450461735",
+  "date": "2026-12-03",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4808.17
+ },
+ {
+  "account_number": "2996291450461735",
+  "date": "2026-11-20",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 201.79
+ },
+ {
+  "account_number": "2996291450461735",
+  "date": "2026-11-14",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 7505.25
+ },
+ {
+  "account_number": "2016016629979545",
+  "date": "2026-12-05",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 18767.78
+ },
+ {
+  "account_number": "2016016629979545",
+  "date": "2026-11-27",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1939.58
+ },
+ {
+  "account_number": "2016016629979545",
+  "date": "2026-12-01",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 5305.6
+ },
+ {
+  "account_number": "2016016629979545",
+  "date": "2026-11-25",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 3318.99
+ },
+ {
+  "account_number": "2016016629979545",
+  "date": "2026-11-10",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 31762.37
+ },
+ {
+  "account_number": "2281615814876963",
+  "date": "2026-12-04",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 175.03
+ },
+ {
+  "account_number": "2281615814876963",
+  "date": "2026-12-02",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 241.43
+ },
+ {
+  "account_number": "2281615814876963",
+  "date": "2026-11-26",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 4106.07
+ },
+ {
+  "account_number": "2281615814876963",
+  "date": "2026-12-02",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 622.27
+ },
+ {
+  "account_number": "2281615814876963",
+  "date": "2026-11-13",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 8193.47
+ },
+ {
+  "account_number": "2465190986240580",
+  "date": "2026-12-05",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 6601.31
+ },
+ {
+  "account_number": "2465190986240580",
+  "date": "2026-11-29",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 662.77
+ },
+ {
+  "account_number": "2465190986240580",
+  "date": "2026-11-25",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 535.24
+ },
+ {
+  "account_number": "2465190986240580",
+  "date": "2026-11-19",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 476.01
+ },
+ {
+  "account_number": "2465190986240580",
+  "date": "2026-11-26",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2234.63
+ },
+ {
+  "account_number": "2514036965666683",
+  "date": "2026-12-03",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 2122.97
+ },
+ {
+  "account_number": "2514036965666683",
+  "date": "2026-12-01",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 835.38
+ },
+ {
+  "account_number": "2514036965666683",
+  "date": "2026-11-29",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 7832.4
+ },
+ {
+  "account_number": "2514036965666683",
+  "date": "2026-11-21",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 3138.06
+ },
+ {
+  "account_number": "2514036965666683",
+  "date": "2026-11-17",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 916.49
+ },
+ {
+  "account_number": "2058077879565442",
+  "date": "2026-12-05",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2857.99
+ },
+ {
+  "account_number": "2058077879565442",
+  "date": "2026-12-02",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 87550.92
+ },
+ {
+  "account_number": "2058077879565442",
+  "date": "2026-11-30",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 6096.26
+ },
+ {
+  "account_number": "2058077879565442",
+  "date": "2026-11-23",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 710.57
+ },
+ {
+  "account_number": "2058077879565442",
+  "date": "2026-11-11",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 9223.41
+ },
+ {
+  "account_number": "2494079290490471",
+  "date": "2026-12-05",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 26048.18
+ },
+ {
+  "account_number": "2494079290490471",
+  "date": "2026-12-04",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1936.46
+ },
+ {
+  "account_number": "2494079290490471",
+  "date": "2026-11-28",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 19161.46
+ },
+ {
+  "account_number": "2494079290490471",
+  "date": "2026-11-28",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 621.49
+ },
+ {
+  "account_number": "2494079290490471",
+  "date": "2026-11-18",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 272.38
+ },
+ {
+  "account_number": "2544149673938525",
+  "date": "2026-12-05",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2499.66
+ },
+ {
+  "account_number": "2544149673938525",
+  "date": "2026-11-28",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 1530.09
+ },
+ {
+  "account_number": "2544149673938525",
+  "date": "2026-11-27",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 560.29
+ },
+ {
+  "account_number": "2544149673938525",
+  "date": "2026-11-21",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1147.14
+ },
+ {
+  "account_number": "2544149673938525",
+  "date": "2026-12-01",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 57850.84
+ },
+ {
+  "account_number": "2010618175344300",
+  "date": "2026-12-05",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4523.96
+ },
+ {
+  "account_number": "2010618175344300",
+  "date": "2026-11-27",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 508.24
+ },
+ {
+  "account_number": "2010618175344300",
+  "date": "2026-11-22",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 34982.74
+ },
+ {
+  "account_number": "2010618175344300",
+  "date": "2026-11-25",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 23410.97
+ },
+ {
+  "account_number": "2010618175344300",
+  "date": "2026-11-10",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 440.76
+ },
+ {
+  "account_number": "2939111926921244",
+  "date": "2026-12-05",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 608.11
+ },
+ {
+  "account_number": "2939111926921244",
+  "date": "2026-11-29",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 76348.25
+ },
+ {
+  "account_number": "2939111926921244",
+  "date": "2026-12-01",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 14311.99
+ },
+ {
+  "account_number": "2939111926921244",
+  "date": "2026-11-24",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 8267.87
+ },
+ {
+  "account_number": "2939111926921244",
+  "date": "2026-11-09",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 21800.02
+ },
+ {
+  "account_number": "2571732030937618",
+  "date": "2026-12-05",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 51667.1
+ },
+ {
+  "account_number": "2571732030937618",
+  "date": "2026-11-29",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 18435.13
+ },
+ {
+  "account_number": "2571732030937618",
+  "date": "2026-11-23",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 1560.24
+ },
+ {
+  "account_number": "2571732030937618",
+  "date": "2026-12-01",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2069.77
+ },
+ {
+  "account_number": "2571732030937618",
+  "date": "2026-11-17",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 807.15
+ },
+ {
+  "account_number": "2651982530925114",
+  "date": "2026-12-05",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 68789.91
+ },
+ {
+  "account_number": "2651982530925114",
+  "date": "2026-12-02",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 6663.92
+ },
+ {
+  "account_number": "2651982530925114",
+  "date": "2026-11-28",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 421.02
+ },
+ {
+  "account_number": "2651982530925114",
+  "date": "2026-11-29",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 3457.13
+ },
+ {
+  "account_number": "2651982530925114",
+  "date": "2026-11-14",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3471.51
+ },
+ {
+  "account_number": "2258273902196207",
+  "date": "2026-12-05",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 428.51
+ },
+ {
+  "account_number": "2258273902196207",
+  "date": "2026-11-29",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 763.42
+ },
+ {
+  "account_number": "2258273902196207",
+  "date": "2026-12-03",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2492.78
+ },
+ {
+  "account_number": "2258273902196207",
+  "date": "2026-11-23",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 5674.47
+ },
+ {
+  "account_number": "2258273902196207",
+  "date": "2026-11-29",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 42314.48
+ },
+ {
+  "account_number": "2113799563531531",
+  "date": "2026-12-03",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 19473.88
+ },
+ {
+  "account_number": "2113799563531531",
+  "date": "2026-12-03",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 4856.5
+ },
+ {
+  "account_number": "2113799563531531",
+  "date": "2026-11-29",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 8920.89
+ },
+ {
+  "account_number": "2113799563531531",
+  "date": "2026-11-27",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 7636.25
+ },
+ {
+  "account_number": "2113799563531531",
+  "date": "2026-11-13",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 8622.54
+ },
+ {
+  "account_number": "2929060078068671",
+  "date": "2026-12-05",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 39080.41
+ },
+ {
+  "account_number": "2929060078068671",
+  "date": "2026-12-01",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 11323.29
+ },
+ {
+  "account_number": "2929060078068671",
+  "date": "2026-11-22",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 17893.65
+ },
+ {
+  "account_number": "2929060078068671",
+  "date": "2026-11-17",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 43865.95
+ },
+ {
+  "account_number": "2929060078068671",
+  "date": "2026-11-21",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 2275.85
+ },
+ {
+  "account_number": "2552818325381793",
+  "date": "2026-12-03",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2197.83
+ },
+ {
+  "account_number": "2552818325381793",
+  "date": "2026-12-01",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 566.44
+ },
+ {
+  "account_number": "2552818325381793",
+  "date": "2026-11-23",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 552.05
+ },
+ {
+  "account_number": "2552818325381793",
+  "date": "2026-12-02",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 10985.7
+ },
+ {
+  "account_number": "2552818325381793",
+  "date": "2026-11-23",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 1538.97
+ },
+ {
+  "account_number": "2043103856955798",
+  "date": "2026-12-03",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 31983.83
+ },
+ {
+  "account_number": "2043103856955798",
+  "date": "2026-12-03",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 890.94
+ },
+ {
+  "account_number": "2043103856955798",
+  "date": "2026-11-25",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 11581.33
+ },
+ {
+  "account_number": "2043103856955798",
+  "date": "2026-11-29",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 14499.69
+ },
+ {
+  "account_number": "2043103856955798",
+  "date": "2026-11-10",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 88351.69
+ },
+ {
+  "account_number": "2208854749297517",
+  "date": "2026-12-03",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1010.86
+ },
+ {
+  "account_number": "2208854749297517",
+  "date": "2026-12-03",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 784.51
+ },
+ {
+  "account_number": "2208854749297517",
+  "date": "2026-11-21",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 24025.35
+ },
+ {
+  "account_number": "2208854749297517",
+  "date": "2026-11-23",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 451.61
+ },
+ {
+  "account_number": "2208854749297517",
+  "date": "2026-11-13",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 7564.2
+ },
+ {
+  "account_number": "2376742662991234",
+  "date": "2026-12-05",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 386.45
+ },
+ {
+  "account_number": "2376742662991234",
+  "date": "2026-12-01",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3154.9
+ },
+ {
+  "account_number": "2376742662991234",
+  "date": "2026-11-24",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 14573.79
+ },
+ {
+  "account_number": "2376742662991234",
+  "date": "2026-11-15",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2589.79
+ },
+ {
+  "account_number": "2376742662991234",
+  "date": "2026-11-30",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 20988.51
+ },
+ {
+  "account_number": "2519610646287923",
+  "date": "2026-12-04",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1553.92
+ },
+ {
+  "account_number": "2519610646287923",
+  "date": "2026-12-02",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 49578.3
+ },
+ {
+  "account_number": "2519610646287923",
+  "date": "2026-11-30",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 7369.05
+ },
+ {
+  "account_number": "2519610646287923",
+  "date": "2026-11-25",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3326.74
+ },
+ {
+  "account_number": "2519610646287923",
+  "date": "2026-11-30",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 7999.94
+ },
+ {
+  "account_number": "2189520284576521",
+  "date": "2026-12-05",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 3420.57
+ },
+ {
+  "account_number": "2189520284576521",
+  "date": "2026-12-03",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1659.38
+ },
+ {
+  "account_number": "2189520284576521",
+  "date": "2026-12-03",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 3132.57
+ },
+ {
+  "account_number": "2189520284576521",
+  "date": "2026-12-02",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 240.64
+ },
+ {
+  "account_number": "2189520284576521",
+  "date": "2026-11-13",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 242.24
+ },
+ {
+  "account_number": "2338988816711207",
+  "date": "2026-12-05",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 405.05
+ },
+ {
+  "account_number": "2338988816711207",
+  "date": "2026-12-04",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1977.69
+ },
+ {
+  "account_number": "2338988816711207",
+  "date": "2026-11-29",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 7239.05
+ },
+ {
+  "account_number": "2338988816711207",
+  "date": "2026-11-16",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 777.96
+ },
+ {
+  "account_number": "2338988816711207",
+  "date": "2026-11-10",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 9513.52
+ },
+ {
+  "account_number": "2428013875927125",
+  "date": "2026-12-03",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 29163.33
+ },
+ {
+  "account_number": "2428013875927125",
+  "date": "2026-12-01",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 595.53
+ },
+ {
+  "account_number": "2428013875927125",
+  "date": "2026-11-25",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3786.4
+ },
+ {
+  "account_number": "2428013875927125",
+  "date": "2026-11-23",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1429.4
+ },
+ {
+  "account_number": "2428013875927125",
+  "date": "2026-11-19",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 4341.16
+ },
+ {
+  "account_number": "2121535396136749",
+  "date": "2026-12-05",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 1660.81
+ },
+ {
+  "account_number": "2121535396136749",
+  "date": "2026-12-01",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 16452.53
+ },
+ {
+  "account_number": "2121535396136749",
+  "date": "2026-12-03",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 7509.08
+ },
+ {
+  "account_number": "2121535396136749",
+  "date": "2026-11-21",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 252.98
+ },
+ {
+  "account_number": "2121535396136749",
+  "date": "2026-11-17",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 6952.44
+ },
+ {
+  "account_number": "2800616756770028",
+  "date": "2026-12-03",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2038.63
+ },
+ {
+  "account_number": "2800616756770028",
+  "date": "2026-11-27",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 523.55
+ },
+ {
+  "account_number": "2800616756770028",
+  "date": "2026-11-25",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 13653.76
+ },
+ {
+  "account_number": "2800616756770028",
+  "date": "2026-11-25",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 651.39
+ },
+ {
+  "account_number": "2800616756770028",
+  "date": "2026-11-13",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 448.85
+ },
+ {
+  "account_number": "2565033349114152",
+  "date": "2026-12-04",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 423.06
+ },
+ {
+  "account_number": "2565033349114152",
+  "date": "2026-12-01",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2809.83
+ },
+ {
+  "account_number": "2565033349114152",
+  "date": "2026-11-28",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1908.86
+ },
+ {
+  "account_number": "2565033349114152",
+  "date": "2026-11-26",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1575.59
+ },
+ {
+  "account_number": "2565033349114152",
+  "date": "2026-11-19",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 12926.84
+ },
+ {
+  "account_number": "2954198763514846",
+  "date": "2026-12-05",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 6768.97
+ },
+ {
+  "account_number": "2954198763514846",
+  "date": "2026-11-28",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 33920.76
+ },
+ {
+  "account_number": "2954198763514846",
+  "date": "2026-11-29",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 687.84
+ },
+ {
+  "account_number": "2954198763514846",
+  "date": "2026-11-25",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 698.14
+ },
+ {
+  "account_number": "2954198763514846",
+  "date": "2026-11-09",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1486.2
+ },
+ {
+  "account_number": "2366498782082973",
+  "date": "2026-12-05",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 914.13
+ },
+ {
+  "account_number": "2366498782082973",
+  "date": "2026-12-01",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1853.22
+ },
+ {
+  "account_number": "2366498782082973",
+  "date": "2026-11-25",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 918.81
+ },
+ {
+  "account_number": "2366498782082973",
+  "date": "2026-11-28",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 736.58
+ },
+ {
+  "account_number": "2366498782082973",
+  "date": "2026-11-21",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2933.25
+ },
+ {
+  "account_number": "2231981898471391",
+  "date": "2026-12-03",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 5760.1
+ },
+ {
+  "account_number": "2231981898471391",
+  "date": "2026-11-30",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 325.17
+ },
+ {
+  "account_number": "2231981898471391",
+  "date": "2026-11-28",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 225.71
+ },
+ {
+  "account_number": "2231981898471391",
+  "date": "2026-11-26",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 3050.13
+ },
+ {
+  "account_number": "2231981898471391",
+  "date": "2026-11-17",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 3513.25
+ },
+ {
+  "account_number": "2596363212347649",
+  "date": "2026-12-05",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 757.69
+ },
+ {
+  "account_number": "2596363212347649",
+  "date": "2026-11-30",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2987.23
+ },
+ {
+  "account_number": "2596363212347649",
+  "date": "2026-11-22",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 22042.27
+ },
+ {
+  "account_number": "2596363212347649",
+  "date": "2026-11-27",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1154.73
+ },
+ {
+  "account_number": "2596363212347649",
+  "date": "2026-11-22",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 2468.15
+ },
+ {
+  "account_number": "2515867342575409",
+  "date": "2026-12-04",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 418.87
+ },
+ {
+  "account_number": "2515867342575409",
+  "date": "2026-12-02",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 63119.44
+ },
+ {
+  "account_number": "2515867342575409",
+  "date": "2026-11-25",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 426.62
+ },
+ {
+  "account_number": "2515867342575409",
+  "date": "2026-11-27",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 408.72
+ },
+ {
+  "account_number": "2515867342575409",
+  "date": "2026-12-01",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 1515.23
+ },
+ {
+  "account_number": "2266930089317342",
+  "date": "2026-12-03",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2673.17
+ },
+ {
+  "account_number": "2266930089317342",
+  "date": "2026-12-01",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 6200.79
+ },
+ {
+  "account_number": "2266930089317342",
+  "date": "2026-11-21",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1271.07
+ },
+ {
+  "account_number": "2266930089317342",
+  "date": "2026-11-23",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 773.34
+ },
+ {
+  "account_number": "2266930089317342",
+  "date": "2026-11-25",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2474.49
+ },
+ {
+  "account_number": "2180053759900489",
+  "date": "2026-12-04",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 775.34
+ },
+ {
+  "account_number": "2180053759900489",
+  "date": "2026-12-01",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 21619.77
+ },
+ {
+  "account_number": "2180053759900489",
+  "date": "2026-11-22",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 227.73
+ },
+ {
+  "account_number": "2180053759900489",
+  "date": "2026-12-02",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 2239.84
+ },
+ {
+  "account_number": "2180053759900489",
+  "date": "2026-11-23",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 18237.15
+ },
+ {
+  "account_number": "2528092428757215",
+  "date": "2026-12-04",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 183.67
+ },
+ {
+  "account_number": "2528092428757215",
+  "date": "2026-11-27",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 12644.79
+ },
+ {
+  "account_number": "2528092428757215",
+  "date": "2026-12-01",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 21938.22
+ },
+ {
+  "account_number": "2528092428757215",
+  "date": "2026-11-26",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 934.37
+ },
+ {
+  "account_number": "2528092428757215",
+  "date": "2026-11-27",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3849.71
+ },
+ {
+  "account_number": "2041659152017774",
+  "date": "2026-12-05",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 365.64
+ },
+ {
+  "account_number": "2041659152017774",
+  "date": "2026-12-02",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2794.38
+ },
+ {
+  "account_number": "2041659152017774",
+  "date": "2026-11-21",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1109.02
+ },
+ {
+  "account_number": "2041659152017774",
+  "date": "2026-11-22",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3785.09
+ },
+ {
+  "account_number": "2041659152017774",
+  "date": "2026-11-09",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 1003.92
+ },
+ {
+  "account_number": "2926610857327881",
+  "date": "2026-12-05",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 53298.87
+ },
+ {
+  "account_number": "2926610857327881",
+  "date": "2026-12-03",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 710.73
+ },
+ {
+  "account_number": "2926610857327881",
+  "date": "2026-11-28",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 2262.42
+ },
+ {
+  "account_number": "2926610857327881",
+  "date": "2026-11-20",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 588.65
+ },
+ {
+  "account_number": "2926610857327881",
+  "date": "2026-11-19",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1986.83
+ },
+ {
+  "account_number": "2321941680061027",
+  "date": "2026-12-03",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 15704.31
+ },
+ {
+  "account_number": "2321941680061027",
+  "date": "2026-12-02",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 449.0
+ },
+ {
+  "account_number": "2321941680061027",
+  "date": "2026-11-23",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 18666.13
+ },
+ {
+  "account_number": "2321941680061027",
+  "date": "2026-11-23",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1814.3
+ },
+ {
+  "account_number": "2321941680061027",
+  "date": "2026-11-30",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 527.23
+ },
+ {
+  "account_number": "2974995641220310",
+  "date": "2026-12-04",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 805.73
+ },
+ {
+  "account_number": "2974995641220310",
+  "date": "2026-12-01",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 569.57
+ },
+ {
+  "account_number": "2974995641220310",
+  "date": "2026-11-28",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 1774.03
+ },
+ {
+  "account_number": "2974995641220310",
+  "date": "2026-11-28",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 69465.69
+ },
+ {
+  "account_number": "2974995641220310",
+  "date": "2026-11-22",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 7338.37
+ },
+ {
+  "account_number": "2037236831472760",
+  "date": "2026-12-03",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1385.29
+ },
+ {
+  "account_number": "2037236831472760",
+  "date": "2026-11-27",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 3907.2
+ },
+ {
+  "account_number": "2037236831472760",
+  "date": "2026-11-21",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 2195.71
+ },
+ {
+  "account_number": "2037236831472760",
+  "date": "2026-11-15",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 773.4
+ },
+ {
+  "account_number": "2037236831472760",
+  "date": "2026-11-25",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 6765.8
+ },
+ {
+  "account_number": "2054522801561931",
+  "date": "2026-12-05",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 24417.17
+ },
+ {
+  "account_number": "2054522801561931",
+  "date": "2026-11-30",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 6641.8
+ },
+ {
+  "account_number": "2054522801561931",
+  "date": "2026-11-25",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 27528.47
+ },
+ {
+  "account_number": "2054522801561931",
+  "date": "2026-11-28",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 754.58
+ },
+ {
+  "account_number": "2054522801561931",
+  "date": "2026-11-10",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3905.04
+ },
+ {
+  "account_number": "2482145653286326",
+  "date": "2026-12-03",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2196.51
+ },
+ {
+  "account_number": "2482145653286326",
+  "date": "2026-11-28",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 36460.0
+ },
+ {
+  "account_number": "2482145653286326",
+  "date": "2026-11-27",
+  "description": "NEFT/Salary credit",
+  "type": "CR",
+  "amount": 60780.08
+ },
+ {
+  "account_number": "2482145653286326",
+  "date": "2026-11-16",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 4738.8
+ },
+ {
+  "account_number": "2482145653286326",
+  "date": "2026-11-13",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2822.69
+ },
+ {
+  "account_number": "2785072081155626",
+  "date": "2026-12-03",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 928.6
+ },
+ {
+  "account_number": "2785072081155626",
+  "date": "2026-12-01",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2214.34
+ },
+ {
+  "account_number": "2785072081155626",
+  "date": "2026-12-01",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 1437.8
+ },
+ {
+  "account_number": "2785072081155626",
+  "date": "2026-11-15",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 35315.15
+ },
+ {
+  "account_number": "2785072081155626",
+  "date": "2026-11-14",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 208.09
+ },
+ {
+  "account_number": "2681054851017490",
+  "date": "2026-12-03",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 590.1
+ },
+ {
+  "account_number": "2681054851017490",
+  "date": "2026-11-30",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 573.0
+ },
+ {
+  "account_number": "2681054851017490",
+  "date": "2026-11-25",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 940.38
+ },
+ {
+  "account_number": "2681054851017490",
+  "date": "2026-11-16",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 20947.67
+ },
+ {
+  "account_number": "2681054851017490",
+  "date": "2026-11-15",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 5105.26
+ },
+ {
+  "account_number": "2998935449268315",
+  "date": "2026-12-03",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 13803.27
+ },
+ {
+  "account_number": "2998935449268315",
+  "date": "2026-12-02",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 207.13
+ },
+ {
+  "account_number": "2998935449268315",
+  "date": "2026-12-01",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 5607.31
+ },
+ {
+  "account_number": "2998935449268315",
+  "date": "2026-11-26",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 549.41
+ },
+ {
+  "account_number": "2998935449268315",
+  "date": "2026-12-01",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 463.15
+ },
+ {
+  "account_number": "2044327018510679",
+  "date": "2026-12-03",
+  "description": "UPI/Grocery store",
+  "type": "DR",
+  "amount": 477.84
+ },
+ {
+  "account_number": "2044327018510679",
+  "date": "2026-11-28",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 6133.64
+ },
+ {
+  "account_number": "2044327018510679",
+  "date": "2026-11-25",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 6079.3
+ },
+ {
+  "account_number": "2044327018510679",
+  "date": "2026-12-02",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 599.26
+ },
+ {
+  "account_number": "2044327018510679",
+  "date": "2026-11-27",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 261.97
+ },
+ {
+  "account_number": "2567922877725199",
+  "date": "2026-12-03",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 2984.54
+ },
+ {
+  "account_number": "2567922877725199",
+  "date": "2026-12-01",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 6513.29
+ },
+ {
+  "account_number": "2567922877725199",
+  "date": "2026-11-28",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 4834.48
+ },
+ {
+  "account_number": "2567922877725199",
+  "date": "2026-12-01",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 12051.4
+ },
+ {
+  "account_number": "2567922877725199",
+  "date": "2026-11-29",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 418.78
+ },
+ {
+  "account_number": "2209520046152654",
+  "date": "2026-12-05",
+  "description": "Interest credit",
+  "type": "CR",
+  "amount": 20.88
+ },
+ {
+  "account_number": "2209520046152654",
+  "date": "2026-11-29",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 17020.35
+ },
+ {
+  "account_number": "2209520046152654",
+  "date": "2026-12-03",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 9368.31
+ },
+ {
+  "account_number": "2209520046152654",
+  "date": "2026-11-24",
+  "description": "NACH/Loan EMI",
+  "type": "DR",
+  "amount": 7770.45
+ },
+ {
+  "account_number": "2209520046152654",
+  "date": "2026-11-18",
+  "description": "POS/Pharmacy",
+  "type": "DR",
+  "amount": 2121.85
+ },
+ {
+  "account_number": "2033993788614057",
+  "date": "2026-12-03",
+  "description": "POS/Fuel station",
+  "type": "DR",
+  "amount": 1200.2
+ },
+ {
+  "account_number": "2033993788614057",
+  "date": "2026-11-27",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 5849.27
+ },
+ {
+  "account_number": "2033993788614057",
+  "date": "2026-12-02",
+  "description": "UPI/Electricity bill",
+  "type": "DR",
+  "amount": 3612.77
+ },
+ {
+  "account_number": "2033993788614057",
+  "date": "2026-11-15",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 9988.8
+ },
+ {
+  "account_number": "2033993788614057",
+  "date": "2026-11-25",
+  "description": "UPI/Mobile recharge",
+  "type": "DR",
+  "amount": 578.1
+ },
+ {
+  "account_number": "2706304891382496",
+  "date": "2026-12-04",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 16244.08
+ },
+ {
+  "account_number": "2706304891382496",
+  "date": "2026-11-30",
+  "description": "Cash deposit",
+  "type": "CR",
+  "amount": 10591.2
+ },
+ {
+  "account_number": "2706304891382496",
+  "date": "2026-11-29",
+  "description": "IMPS/Transfer from family",
+  "type": "CR",
+  "amount": 12035.18
+ },
+ {
+  "account_number": "2706304891382496",
+  "date": "2026-11-26",
+  "description": "UPI/Online shopping",
+  "type": "DR",
+  "amount": 7337.94
+ },
+ {
+  "account_number": "2706304891382496",
+  "date": "2026-11-11",
+  "description": "ATM cash withdrawal",
+  "type": "DR",
+  "amount": 6283.47
+ }
+]
