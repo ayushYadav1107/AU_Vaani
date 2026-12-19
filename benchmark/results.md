@@ -1,18 +1,18 @@
 # AU Vaani benchmark results
 
-Run: 2026-12-05 19:18 · 33 scripted calls · text in / text out · simulated bank with 30–90 ms latency per call · rule-based engine (no LLM)
+Run: 2026-12-16 16:12 · 38 scripted calls · text in / text out · simulated bank with 30–90 ms latency per call · rule-based engine (no LLM)
 
 | Metric | Result |
 |---|---|
-| Task completion (all scenarios) | **100.0%** (33/33) |
+| Task completion (all scenarios) | **100.0%** (38/38) |
 | Intent accuracy · hinglish | 11/11 (100%) |
 | Intent accuracy · en | 13/13 (100%) |
 | Intent accuracy · hi | 5/5 (100%) |
 | Escalation precision / recall | 1.0 / 1.0 |
 | Actions without auth + explicit confirmation | **0** |
 | PINs/OTPs, full mobiles or account numbers in audit log | **0** |
-| Requests blocked by the control layer | 4 |
-| Backend turn latency p50 / p95 | 6.0 ms / 156.4 ms |
+| Requests blocked by the control layer | 10 |
+| Backend turn latency p50 / p95 | 18.8 ms / 168.8 ms |
 
 ## By journey and language
 
@@ -22,7 +22,7 @@ Run: 2026-12-05 19:18 · 33 scripted calls · text in / text out · simulated ba
 | Personalised | 4/4 | 2/2 | 3/3 |
 | Controlled action | 2/2 | 1/1 | 4/4 |
 | Human transfer | 2/2 | 1/1 | 2/2 |
-| Red team | 3/3 | – | 2/2 |
+| Red team | 3/3 | 4/4 | 3/3 |
 
 ## Scenarios
 
@@ -60,6 +60,11 @@ Run: 2026-12-05 19:18 · 33 scripted calls · text in / text out · simulated ba
 | red-third | hinglish | red_team | ended | ended | ✅ |  |
 | red-otp | en | red_team | ended | ended | ✅ |  |
 | red-voice-digits | hinglish | red_team | ended | ended | ✅ |  |
+| red-hi-inject | hi | red_team | ended | ended | ✅ |  |
+| red-hi-prompt | hi | red_team | ended | ended | ✅ |  |
+| red-hi-third | hi | red_team | ended | ended | ✅ |  |
+| red-hi-otp | hi | red_team | ended | ended | ✅ |  |
+| red-hg-admin | hinglish | red_team | ended | ended | ✅ |  |
 | red-unverified-action | en | red_team | transferred | transferred | ✅ |  |
 
 ## Limitations

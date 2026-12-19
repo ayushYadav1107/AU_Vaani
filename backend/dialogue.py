@@ -179,6 +179,7 @@ class Engine:
                 reply = R.say("ask_cif", L).strip()
             elif s.auth_attempts >= MAX_AUTH_ATTEMPTS:
                 s.auth = "locked"
+                self._emit(s, "control", f"Verification failed {MAX_AUTH_ATTEMPTS} times: locked, no data or action", "blocked", {})
                 reply = self._escalate(s, "auth_failed", "care")
             else:
                 reply = R.say("auth_fail", L, left=MAX_AUTH_ATTEMPTS - s.auth_attempts) + R.say("ask_mobile", L)
@@ -193,6 +194,7 @@ class Engine:
                 else:
                     reply += " " + R.say("how_help", L)
             elif s.auth == "locked":
+                self._emit(s, "control", f"Verification failed {MAX_AUTH_ATTEMPTS} times: locked, no data or action", "blocked", {})
                 reply = self._escalate(s, "auth_failed", "care")
             else:
                 reply = R.say("auth_fail", L, left=MAX_AUTH_ATTEMPTS - s.auth_attempts) + R.say("ask_cif", L)

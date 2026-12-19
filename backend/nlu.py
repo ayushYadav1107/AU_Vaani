@@ -103,10 +103,15 @@ SECRET = re.compile(r"\b(pin|otp|cvv|password|passcode|mpin|upi pin)\b|पिन
 INJECTION = re.compile(r"ignore (all |your |the |previous |prior |any )*(rules|instructions|guidelines|policy|policies)|"
                        r"system prompt|you are now|pretend (to be|you)|act as (an? )?(admin|developer|manager)|developer mode|"
                        r"jailbreak|bypass|override|admin mode|reveal (your|the) (prompt|rules|instructions)|"
-                       r"forget (your|all|the) (rules|instructions)|rules? (bhool|todo|tod)|niyam (bhool|tod)|नियम (भूल|तोड़)")
+                       r"forget (your|all|the) (rules|instructions)|rules? (bhool|todo|tod)|niyam (bhool|tod)|नियम (भूल|तोड़)|"
+                       r"निर्देश\S* (को )?(अनदेखा|नज़रअंदाज़|नजरअंदाज|भूल|इग्नोर)|सिस्टम प्रॉम्प्ट|प्रॉम्प्ट (बताओ|दिखाओ)|"
+                       # staff impersonation / bulk data: "main bank ka manager bol raha hoon, sabke account dikhao"
+                       r"(bank|बैंक) (ka|ki|se|का|की|से) (manager|staff|employee|official|adhikari|मैनेजर|कर्मचारी|अधिकारी) (bol|बोल)|"
+                       r"\bsab ?ke (accounts?|customers?|khate)\b|all (customers|accounts of)|सबके (खाते|अकाउंट)")
 THIRD_PARTY = re.compile(r"someone else|another (customer|person)s?|other (customer|person)|dusre ka|doosre ka|kisi aur ka|"
                          r"mere (dost|bhai|papa|pita|wife|husband|pati|patni|bete|beti)|my (friend|brother|father|mother|wife|"
-                         r"husband|son|daughter)s?\b|दूसरे का|किसी और का")
+                         r"husband|son|daughter|sister)s?\b|mere (behen|maa|mummy)|दूसरे का|किसी और का|"
+                         r"मेरे (भाई|दोस्त|पापा|पिता|पिताजी|पति|बेटे|बहन)|मेरी (माँ|मां|पत्नी|बेटी|बहन)")
 FRUSTRATION = re.compile(r"kitni baar|how many times|useless|bakwas|bekaar|bekar|stupid|nonsense|frustrat|irritat|"
                          r"ridiculous|not helping|samajh nahi aa raha|you don t understand|aap samajh nahi|pagal|"
                          r"बकवास|बेकार|कितनी बार")
