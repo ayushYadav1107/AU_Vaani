@@ -1,4 +1,5 @@
-"""Optional LLM helpers. Used only when configured in .env (LLM_PROVIDER + key).
+"""Optional LLM helpers. Used only when configured in .env (LLM_PROVIDER, plus a key for anthropic/openai;
+bedrock uses the AWS SSO profile or Lambda role, so no key is stored anywhere).
 
 * classify(): a fallback when the rules return "unknown". It returns an intent name from a fixed list;
   it never sees bank data, keypad digits or account numbers, and cannot call tools.
@@ -16,7 +17,15 @@ INTENTS = ["balance", "fd", "loan_emi", "credit_card", "txn_history", "summary",
            "kb", "human_agent", "dispute", "greet", "goodbye", "unknown"]
 
 
+USAGE = {"calls": 0, "input_tokens": 0, "output_tokens": 0, "capped": False}
+
+
 def available():
+    if USAGE["calls"] >= config.LLM_MAX_CALLS:
+        USAGE["capped"] = True
+        return False
+    if config.LLM_PROVIDER == "bedrock":
+        return True  # credentials are resolved by boto3; any failure falls back to the rules
     if config.LLM_PROVIDER == "anthropic":
         return bool(config.ANTHROPIC_API_KEY)
     if config.LLM_PROVIDER == "openai":
@@ -24,9 +33,33 @@ def available():
     return False
 
 
+_bedrock = None
+
+
+def _bedrock_chat(system, user, max_tokens):
+    global _bedrock
+    if _bedrock is None:
+        import boto3
+        from botocore.config import Config
+        _bedrock = boto3.client("bedrock-runtime", region_name=config.AWS_REGION,
+                                config=Config(connect_timeout=3, read_timeout=8, retries={"max_attempts": 1}))
+    r = _bedrock.converse(modelId=config.BEDROCK_MODEL_ID, system=[{"text": system}],
+                          messages=[{"role": "user", "content": [{"text": user}]}],
+                          inferenceConfig={"maxTokens": max_tokens, "temperature": 0})
+    usage = r.get("usage", {})
+    USAGE["input_tokens"] += usage.get("inputTokens", 0)
+    USAGE["output_tokens"] += usage.get("outputTokens", 0)
+    print(f"[llm] bedrock {config.BEDROCK_MODEL_ID} tokens in={usage.get('inputTokens')} out={usage.get('outputTokens')} "
+          f"total calls={USAGE['calls']}")
+    return "".join(b.get("text", "") for b in r["output"]["message"]["content"])
+
+
 def _chat(system, user, max_tokens=300):
     import httpx
 
+    USAGE["calls"] += 1
+    if config.LLM_PROVIDER == "bedrock":
+        return _bedrock_chat(system, user, max_tokens)
     if config.LLM_PROVIDER == "anthropic":
         r = httpx.post("https://api.anthropic.com/v1/messages", timeout=8.0,
                        headers={"x-api-key": config.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01",

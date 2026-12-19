@@ -29,8 +29,14 @@ LOW_CONFIDENCE_LIMIT = int(os.environ.get("LOW_CONFIDENCE_LIMIT", 2))
 SIMULATED_BANK_LATENCY_MS = (int(os.environ.get("BANK_LATENCY_MIN_MS", 30)), int(os.environ.get("BANK_LATENCY_MAX_MS", 90)))
 
 # Optional LLM. Leave unset to run fully offline on the rule-based engine.
-LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "").lower()  # "anthropic" | "openai" | ""
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "").lower()  # "bedrock" | "anthropic" | "openai" | ""
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-haiku-4-5")
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
 OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
+# Amazon Bedrock (on-demand). Credentials come from the AWS SSO profile (AWS_PROFILE) locally or the Lambda role
+# in AWS: no keys in code or .env. Any Converse-capable model ID or inference profile works.
+AWS_REGION = os.environ.get("AWS_REGION", "ap-south-1")
+BEDROCK_MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "apac.amazon.nova-lite-v1:0")
+# Cost guard: hard cap on LLM calls per server process (a public demo URL must not run up the team budget).
+LLM_MAX_CALLS = int(os.environ.get("LLM_MAX_CALLS", 2000))

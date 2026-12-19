@@ -58,7 +58,7 @@ def dashboard_page():
 @app.get("/api/health")
 def health():
     return {"ok": True, "data_source": bank.source, "kb_sections": len(kb.chunks), "rate_rows": len(kb.rates),
-            "llm": llm.available(), "bank_outage": bank.outage, "simulated_bank": True}
+            "llm": llm.available(), "llm_provider": llm.config.LLM_PROVIDER or None, "llm_usage": llm.USAGE, "bank_outage": bank.outage, "simulated_bank": True}
 
 
 @app.get("/api/demo/callers")
