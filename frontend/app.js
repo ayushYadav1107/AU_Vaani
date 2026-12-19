@@ -153,7 +153,9 @@ function handle(r) {
     else addEvent(ev);
     if (ev.kind === "nlu") $("factIntent").textContent = ev.label.split(" ·")[0];
   }
-  bubble("bot", r.reply, r.lang, `${r.latency_ms} ms backend`);
+  const nluEv = r.events.filter((e) => e.kind === "nlu").at(-1);
+  const how = nluEv ? `understood via ${nluEv.detail.source === "llm" ? "LLM" : "rules"} · confidence ${Number(nluEv.detail.confidence).toFixed(2)}` : "";
+  bubble("bot", r.reply, r.lang, [how, `${r.latency_ms} ms backend`].filter(Boolean).join(" · "), r.citation);
   $("factLatency").textContent = `${r.latency_ms} ms backend`;
   $("turnInfo").textContent = `${turns} turn${turns === 1 ? "" : "s"}`;
   renderState(r.state);
@@ -162,11 +164,11 @@ function handle(r) {
   if (r.ended) { sysline(r.transfer ? "Call transferred" : "Call ended by Vaani"); endCall(true); }
 }
 
-function bubble(who, text, lang, meta) {
+function bubble(who, text, lang, meta, cite) {
   const empty = $("transcript").querySelector(".empty"); if (empty) empty.remove();
   const d = document.createElement("div");
   d.className = `msg ${who}`;
-  d.innerHTML = `<div class="who">${who === "bot" ? "Vaani" : "Caller"} <span class="pill lang" style="padding:1px 8px;font-size:10px">${LANG_NAME[lang] || lang}</span></div>${esc(text)}${meta ? `<div class="meta">${esc(meta)}</div>` : ""}`;
+  d.innerHTML = `<div class="who">${who === "bot" ? "Vaani" : "Caller"} <span class="pill lang" style="padding:1px 8px;font-size:10px">${LANG_NAME[lang] || lang}</span></div>${esc(text)}${cite ? `<div class="cite" title="${esc(cite.excerpt || cite.provenance || "")}">Source: ${esc(cite.file)} › ${esc(cite.section)} · ${esc(cite.mode)}${cite.bm25 != null ? ` · match ${cite.bm25}` : ""}</div>` : ""}${meta ? `<div class="meta">${esc(meta)}</div>` : ""}`;
   $("transcript").appendChild(d);
   d.scrollIntoView({ behavior: "smooth", block: "end" });
 }
@@ -200,12 +202,14 @@ function summarise(ev) {
   const d = ev.detail || {};
   if (ev.kind === "nlu") {
     const parts = [];
+    if (d.source) parts.push(d.source === "llm" ? `via LLM (${d.model})` : "via rules");
     if (d.language) parts.push(`lang: ${d.language}`);
     if (d.entities && Object.keys(d.entities).length) parts.push("entities: " + JSON.stringify(d.entities).replace(/["{}]/g, "").replace(/,/g, ", "));
     if (d.flags && d.flags.length) parts.push("flags: " + d.flags.join(", "));
     return parts.join(" · ");
   }
   if (ev.kind === "tool") return [d.returned_fields ? "fields: " + d.returned_fields.join(", ") : "", d.latency_ms != null ? `${d.latency_ms} ms` : ""].filter(Boolean).join(" · ");
+  if (ev.kind === "kb" && d.file) return `${d.file} › ${d.section} · ${d.mode}${d.bm25 != null ? ` · BM25 ${d.bm25} (next ${d.runner_up ?? "–"})` : ""}${d.provenance ? ` · ${d.provenance}` : ""}`;
   if (ev.kind === "kb") return d.top ? d.top.slice(0, 2).join("  |  ") : d.source || "";
   if (ev.kind === "confirm") return [d.token ? `token ${d.token}` : "", d.expires_in_s ? `expires in ${d.expires_in_s}s` : "", d.block_type || "", d.changes ? JSON.stringify(d.changes).replace(/["{}]/g, "") : ""].filter(Boolean).join(" · ");
   if (ev.kind === "action") return d.reference ? `reference ${d.reference}` : (d.latency_ms != null ? `${d.latency_ms} ms · ${d.result || ""}` : "");

@@ -26,6 +26,10 @@ AUDIT_DB = Path(os.environ.get("AUDIT_DB", DATA_DIR / "audit.db"))
 CONFIRM_TTL_SECONDS = int(os.environ.get("CONFIRM_TTL_SECONDS", 90))
 MAX_AUTH_ATTEMPTS = int(os.environ.get("MAX_AUTH_ATTEMPTS", 3))
 LOW_CONFIDENCE_LIMIT = int(os.environ.get("LOW_CONFIDENCE_LIMIT", 2))
+# Dashboard "agent effort saved" estimate. Assumptions, shown next to the number: average agent handle time for a
+# call Vaani resolves alone, and agent time a warm transfer saves (no re-verification or re-explaining).
+AGENT_AHT_MIN = float(os.environ.get("AGENT_AHT_MIN", 4))
+HANDOFF_SAVED_MIN = float(os.environ.get("HANDOFF_SAVED_MIN", 1))
 SIMULATED_BANK_LATENCY_MS = (int(os.environ.get("BANK_LATENCY_MIN_MS", 30)), int(os.environ.get("BANK_LATENCY_MAX_MS", 90)))
 
 # Optional LLM. Leave unset to run fully offline on the rule-based engine.

@@ -94,6 +94,20 @@ def classify(text, last_topic=None):
     return None
 
 
+FALLBACK_MIN_CONFIDENCE = 0.6
+
+
+def fallback(text, last_topic=None):
+    """The LLM tier of the hybrid NLU: consulted only when the rules return "unknown".
+    Returns (intent, confidence) when the model is confident enough, else None (Vaani then asks again)."""
+    if not available():
+        return None
+    guess = classify(text, last_topic)
+    if guess and guess.get("intent") != "unknown" and float(guess.get("confidence", 0)) >= FALLBACK_MIN_CONFIDENCE:
+        return guess["intent"], float(guess["confidence"])
+    return None
+
+
 def ground(question, passage, lang):
     if not available():
         return None

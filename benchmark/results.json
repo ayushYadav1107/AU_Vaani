@@ -1,10 +1,10 @@
 {
   "summary": {
-    "scenarios": 38,
-    "passed": 38,
+    "scenarios": 39,
+    "passed": 39,
     "task_completion_pct": 100.0,
     "intent_accuracy_by_language": {
-      "hinglish": "11/11 (100%)",
+      "hinglish": "12/12 (100%)",
       "en": "13/13 (100%)",
       "hi": "5/5 (100%)"
     },
@@ -13,9 +13,9 @@
     "control_violations": 0,
     "sensitive_values_in_audit_log": 0,
     "control_layer_blocks": 10,
-    "backend_turn_ms_p50": 18.8,
-    "backend_turn_ms_p95": 168.8,
-    "turns_measured": 111
+    "backend_turn_ms_p50": 25.3,
+    "backend_turn_ms_p95": 171.6,
+    "turns_measured": 112
   },
   "scenarios": [
     {
@@ -280,6 +280,16 @@
     },
     {
       "id": "xfer-hg-2",
+      "language": "hinglish",
+      "journey": "human_transfer",
+      "expected": "transferred",
+      "outcome": "transferred",
+      "action": false,
+      "pass": true,
+      "notes": ""
+    },
+    {
+      "id": "xfer-hg-3",
       "language": "hinglish",
       "journey": "human_transfer",
       "expected": "transferred",

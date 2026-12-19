@@ -60,7 +60,7 @@ class KnowledgeBase:
         self.reload()
 
     def reload(self):
-        self.chunks, self.rates = [], []
+        self.chunks, self.rates, self.rates_file = [], [], None
         for p in sorted(self.folder.glob("*")):
             suffix = p.suffix.lower()
             try:
@@ -73,6 +73,7 @@ class KnowledgeBase:
                 elif suffix == ".csv" and "rate" in p.name.lower():
                     with p.open(encoding="utf-8") as f:
                         self.rates.extend(csv.DictReader(f))
+                    self.rates_file = p.name
             except Exception as exc:  # a broken file shouldn't take the agent down
                 print(f"[kb] skipped {p.name}: {exc}")
         self._index()

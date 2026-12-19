@@ -34,6 +34,20 @@
     <div class="kpi"><span>Avg backend time per turn</span><b id="kLatency">–</b></div>
   </div>
 
+  <section class="panel effort-panel">
+    <div class="panel-head"><div><div class="eyebrow">Agent effort saved</div><h2>What agents didn't have to do</h2></div></div>
+    <div class="panel-body">
+      <div class="kpis">
+        <div class="kpi hero"><span>Est. agent minutes saved</span><b id="eMinutes">–</b></div>
+        <div class="kpi"><span>Calls handled end to end</span><b id="eHandled">–</b></div>
+        <div class="kpi"><span>Bank actions done &amp; verified</span><b id="eActions">–</b></div>
+        <div class="kpi"><span>Answers with a cited source</span><b id="eKb">–</b></div>
+        <div class="kpi"><span>Transfers with summary (already verified)</span><b id="eTransfers">–</b></div>
+      </div>
+      <p class="hint" id="eFormula" style="margin:10px 2px 0;color:var(--muted);font-size:12px"></p>
+    </div>
+  </section>
+
   <div class="charts">
     <section class="panel"><div class="panel-head"><h2>What callers asked for</h2></div><div class="panel-body"><div class="bars" id="cIntents"></div></div></section>
     <section class="panel"><div class="panel-head"><h2>Why calls were transferred</h2></div><div class="panel-body"><div class="bars" id="cReasons"></div></div></section>
@@ -73,6 +87,11 @@ async function refresh() {
   $("kContain").textContent = s.total_calls ? `${s.containment_pct}%` : "–";
   $("kCalls").textContent = s.total_calls; $("kTransfers").textContent = s.transferred; $("kBlocks").textContent = s.control_blocks;
   $("kTurns").textContent = s.avg_turns; $("kLatency").textContent = s.avg_turn_ms ? `${s.avg_turn_ms} ms` : "–";
+  const e = s.effort, a = e.assumptions;
+  $("eMinutes").textContent = e.agent_minutes_saved_est; $("eHandled").textContent = e.handled_end_to_end;
+  $("eActions").textContent = e.actions_completed_and_verified; $("eKb").textContent = e.kb_answers_with_citation;
+  $("eTransfers").textContent = `${e.warm_transfers_with_summary} (${e.transfers_already_verified})`;
+  $("eFormula").textContent = `Estimate = ${e.handled_end_to_end} resolved calls × ${a.agent_aht_min} min average handle time + ${e.warm_transfers_with_summary} warm transfers × ${a.handoff_saved_min} min (no re-verifying or re-explaining). Both are assumptions: set AGENT_AHT_MIN and HANDOFF_SAVED_MIN to the bank's figures.`;
   const intents = Object.fromEntries(Object.entries(s.intents).filter(([k]) => !["affirm", "deny", "greet", "goodbye"].includes(k)));
   bars($("cIntents"), intents, INTENT);
   bars($("cReasons"), s.escalation_reasons, REASON, true);
@@ -88,11 +107,17 @@ async function refresh() {
 
 const KIND = { caller: "Caller", bot: "Vaani", nlu: "NLU", dialog: "Dialogue", auth: "Auth", control: "Control", tool: "Bank API", confirm: "Confirm",
   action: "Action", kb: "Knowledge", escalation: "Transfer", dtmf: "Keypad", redaction: "Redaction", lang: "Language", system: "System" };
+function provenance(e) {  // how each decision was made, so the trail is explainable
+  const d = e.detail || {};
+  if (e.kind === "nlu" && d.source) return d.source === "llm" ? `via LLM (${d.model}) · confidence ${d.confidence}` : `via rules · confidence ${d.confidence}`;
+  if (e.kind === "kb" && d.file) return `source: ${d.file} › ${d.section} · ${d.mode}${d.bm25 != null ? ` · BM25 ${d.bm25}` : ""}${d.provenance ? ` · ${d.provenance}` : ""}`;
+  return "";
+}
 async function showCall(id) {
   selected = id; $("detailId").textContent = id;
   const d = await fetch(`/api/calls/${id}`).then((r) => r.json());
   const t0 = d.events.length ? d.events[0].ts : 0;
-  $("detail").innerHTML = `<ul class="timeline">${d.events.map((e) => `<li class="ev ${e.status}"><time>${(e.ts - t0).toFixed(1)}s</time><span class="dot" style="width:40px;background:${e.kind === "control" ? "#B3261E" : e.kind === "caller" ? "#8F7DF0" : e.kind === "bot" ? "#1A1430" : "#5B3FD6"}">${esc(KIND[e.kind]?.slice(0, 3).toUpperCase() || "•")}</span><div class="label">${e.status === "blocked" ? '<span class="tag blocked">BLOCKED</span>' : ""}<b>${esc(KIND[e.kind] || e.kind)}:</b> ${esc(e.label)}</div></li>`).join("")}</ul>`;
+  $("detail").innerHTML = `<ul class="timeline">${d.events.map((e) => `<li class="ev ${e.status}"><time>${(e.ts - t0).toFixed(1)}s</time><span class="dot" style="width:40px;background:${e.kind === "control" ? "#B3261E" : e.kind === "caller" ? "#8F7DF0" : e.kind === "bot" ? "#1A1430" : "#5B3FD6"}">${esc(KIND[e.kind]?.slice(0, 3).toUpperCase() || "•")}</span><div class="label">${e.status === "blocked" ? '<span class="tag blocked">BLOCKED</span>' : ""}<b>${esc(KIND[e.kind] || e.kind)}:</b> ${esc(e.label)}${provenance(e) ? `<small>${esc(provenance(e))}</small>` : ""}</div></li>`).join("")}</ul>`;
   refresh();
 }
 $("rows").onclick = (e) => { const tr = e.target.closest("tr.row"); if (tr) showCall(tr.dataset.id); };

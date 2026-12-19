@@ -1,0 +1,136 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  AU Vaani live demo. One t3.micro runs the FastAPI app from the public GitHub repo; CloudFront gives it an HTTPS URL
+  (the browser microphone needs HTTPS). The instance accepts traffic only from CloudFront, has no SSH, and uses an
+  IAM role (no keys) for optional Bedrock calls. Delete the stack to remove everything.
+
+Parameters:
+  RepoUrl:
+    Type: String
+    Description: Public GitHub URL of this repository (https://github.com/<you>/<repo>.git)
+  Branch:
+    Type: String
+    Default: main
+  LlmProvider:
+    Type: String
+    Default: ""
+    AllowedValues: ["", bedrock]
+    Description: Empty = rules only (no LLM cost). bedrock = on-demand Bedrock fallback, capped by LLM_MAX_CALLS.
+  BedrockModelId:
+    Type: String
+    Default: apac.amazon.nova-lite-v1:0
+  InstanceType:
+    Type: String
+    Default: t3.micro
+    AllowedValues: [t3.micro, t3.small, t3a.micro, t3a.small]
+  CloudFrontPrefixList:
+    Type: String
+    Description: ID of com.amazonaws.global.cloudfront.origin-facing (deploy.sh looks it up)
+  AmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+
+Resources:
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore  # Session Manager instead of SSH
+      Policies:
+        - PolicyName: bedrock-invoke-only
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource:
+                  - arn:aws:bedrock:*::foundation-model/*
+                  - !Sub arn:aws:bedrock:*:${AWS::AccountId}:inference-profile/*
+
+  Profile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref Role]
+
+  SecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: AU Vaani - port 8000 from CloudFront only, no SSH
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 8000
+          ToPort: 8000
+          SourcePrefixListId: !Ref CloudFrontPrefixList
+
+  Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref AmiId
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref Profile
+      SecurityGroupIds: [!GetAtt SecurityGroup.GroupId]
+      MetadataOptions: { HttpTokens: required }
+      Tags:
+        - { Key: Name, Value: au-vaani-demo }
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -eux
+          dnf install -y git python3.11
+          useradd -r -m -d /opt/vaani vaani || true
+          sudo -u vaani git clone --branch ${Branch} ${RepoUrl} /opt/vaani/app
+          sudo -u vaani python3.11 -m venv /opt/vaani/venv
+          cat > /etc/systemd/system/vaani.service <<'UNIT'
+          [Unit]
+          Description=AU Vaani
+          After=network-online.target
+          Wants=network-online.target
+          [Service]
+          User=vaani
+          WorkingDirectory=/opt/vaani/app
+          Environment=LLM_PROVIDER=${LlmProvider}
+          Environment=BEDROCK_MODEL_ID=${BedrockModelId}
+          Environment=AWS_REGION=${AWS::Region}
+          # A reboot picks up new commits: aws ec2 reboot-instances --instance-ids <id>
+          ExecStartPre=-/usr/bin/git pull --ff-only
+          ExecStartPre=/opt/vaani/venv/bin/pip install -q -r requirements.txt
+          ExecStart=/opt/vaani/venv/bin/python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000
+          Restart=always
+          [Install]
+          WantedBy=multi-user.target
+          UNIT
+          systemctl daemon-reload
+          systemctl enable --now vaani
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: AU Vaani demo
+        PriceClass: PriceClass_200  # includes India edge locations
+        Origins:
+          - Id: app
+            DomainName: !GetAtt Instance.PublicDnsName
+            CustomOriginConfig:
+              HTTPPort: 8000
+              OriginProtocolPolicy: http-only
+        DefaultCacheBehavior:
+          TargetOriginId: app
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad          # Managed-CachingDisabled
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac  # Managed-AllViewerExceptHostHeader
+
+Outputs:
+  Url:
+    Description: Live demo link (HTTPS, microphone works in Chrome / Edge)
+    Value: !Sub https://${Distribution.DomainName}
+  InstanceId:
+    Value: !Ref Instance

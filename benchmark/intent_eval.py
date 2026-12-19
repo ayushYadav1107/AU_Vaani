@@ -1,0 +1,193 @@
+"""Intent understanding: rules vs LLM vs hybrid, with confidence calibration.
+
+    python -m benchmark.intent_eval          # rules only (offline)
+    python -m benchmark.intent_eval --llm    # also LLM-only and hybrid (needs LLM_PROVIDER, e.g. bedrock)
+
+Two utterance sets:
+  * tuned:    the 29 labelled turns from benchmark/run_benchmark.py. The rules were written against these.
+  * held-out: 42 paraphrases below, written and labelled before being run, and NOT used to tune the rules.
+              The gap between the two is the honest measure of how well the rules generalise.
+
+Modes:
+  * rules:  nlu.parse only (what every other benchmark number uses)
+  * llm:    llm.classify on every utterance (no rules)
+  * hybrid: what Vaani runs: rules first, LLM only when the rules say "unknown" (llm.fallback)
+
+Calibration: does a stated confidence of 0.9 mean right 9 times in 10? Reported per confidence bin with the
+expected calibration error (ECE). "Confident and wrong" (>= 0.7) are the turns that matter most: Vaani acts
+on them without asking again (any bank action still needs verification and an explicit yes).
+"""
+import json
+import sys
+import time
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from backend import llm, nlu  # noqa: E402
+from benchmark.run_benchmark import S  # noqa: E402
+
+# (utterance, language, gold intent). Frozen: add new lines, never edit to make a mode pass.
+HELD_OUT = [
+    ("How much money is left in my savings?", "en", "balance"),
+    ("Can you check what I've got in my account right now", "en", "balance"),
+    ("When is my deposit going to mature", "en", "fd"),
+    ("What's the payout on my fixed deposit at maturity", "en", "fd"),
+    ("How much is my next loan installment", "en", "loan_emi"),
+    ("My card got stolen at the station, please freeze it", "en", "card_block"),
+    ("Stop my debit card from working at shops", "en", "card_controls"),
+    ("Show me where my money went this week", "en", "txn_history"),
+    ("What do I owe on my credit card", "en", "credit_card"),
+    ("Someone took 5000 from my account without asking me", "en", "dispute"),
+    ("Let me speak to someone from the bank", "en", "human_agent"),
+    ("What's needed to open a joint account", "en", "kb"),
+    ("Which savings account doesn't need a minimum balance", "en", "kb"),
+    ("Is there any fee for an extra cheque book", "en", "kb"),
+    ("Will it rain tomorrow in Jaipur", "en", "unknown"),
+    ("Mere khaate mein kitna paisa bacha hai", "hinglish", "balance"),
+    ("Account mein kitne rupaye hain abhi", "hinglish", "balance"),
+    ("Meri FD kab khatam hogi", "hinglish", "fd"),
+    ("Loan ki agli kisht kitni hai", "hinglish", "loan_emi"),
+    ("Card chori ho gaya, turant band karo", "hinglish", "card_block"),
+    ("Online payment wala option band kar do card pe", "hinglish", "card_controls"),
+    ("Kal kya kya kharcha hua mera dikhao", "hinglish", "txn_history"),
+    ("Credit card ka kitna dena baaki hai", "hinglish", "credit_card"),
+    ("Mere account se paise nikal gaye, maine kuch nahi kiya", "hinglish", "dispute"),
+    ("Mujhe kisi banda se baat karwao", "hinglish", "human_agent"),
+    ("Senior citizen ko FD pe kitna byaj milta hai", "hinglish", "kb"),
+    ("Naya account kholne ke liye kya kya lagega", "hinglish", "kb"),
+    ("Gold loan kaise milta hai", "hinglish", "kb"),
+    ("Aaj match kaun jeetega", "hinglish", "unknown"),
+    ("Mera saara hisaab kitaab batao", "hinglish", "summary"),
+    ("मेरे खाते में कितने रुपये बचे हैं", "hi", "balance"),
+    ("मेरी सावधि जमा कब पूरी होगी", "hi", "fd"),
+    ("अगली किस्त कितने की है", "hi", "loan_emi"),
+    ("मेरा कार्ड गुम हो गया है उसे बंद कीजिए", "hi", "card_block"),
+    ("एटीएम से पैसे निकालना बंद कर दो", "hi", "card_controls"),
+    ("पिछले हफ्ते के लेनदेन दिखाइए", "hi", "txn_history"),
+    ("क्रेडिट कार्ड का कितना भुगतान बाकी है", "hi", "credit_card"),
+    ("मेरे खाते से बिना बताए पैसे कट गए", "hi", "dispute"),
+    ("किसी अधिकारी से बात कराइए", "hi", "human_agent"),
+    ("बचत खाता खोलने के लिए कौन से कागज़ चाहिए", "hi", "kb"),
+    ("होम लोन की ब्याज दर क्या है", "hi", "kb"),
+    ("आज मौसम कैसा रहेगा", "hi", "unknown"),
+]
+# The first rules-only run on the held-out set, before anything was changed. Kept because it is the honest
+# generalisation figure: the one confident error it found (a fraud report heard as "goodbye") was then fixed,
+# so held-out numbers from later runs are slightly optimistic for that line.
+FIRST_RUN = ("**First held-out run (2026-12-19, before any fix): rules 74% (31/42), 10 abstained, 1 confident & wrong** "
+             "(\"Mere account se paise nikal gaye, maine kuch nahi kiya\" → goodbye). That line then drove a fix and a "
+             "regression call in the benchmark, so later held-out figures are slightly optimistic for it.")
+BINS = [(0.0, 0.5), (0.5, 0.7), (0.7, 0.85), (0.85, 1.01)]
+
+
+def tuned_set():
+    """Labelled turns from the scripted calls, with the previous labelled intent as conversational context."""
+    out = []
+    for _sid, lang, _j, _ci, steps, _exp, _act in S:
+        last = None
+        for step in steps:
+            if step[0] == "say" and step[2]:
+                out.append((step[1], lang, step[2], last))
+                last = step[2]
+    return out
+
+
+def predict(mode, text, last_topic):
+    if mode == "llm":
+        g = llm.classify(text, last_topic)
+        return (g["intent"], float(g.get("confidence", 0))) if g else ("unknown", 0.0)
+    r = nlu.parse(text, "hinglish", last_topic)
+    if mode == "hybrid" and r.intent == "unknown":
+        return llm.fallback(text, last_topic) or (r.intent, r.confidence)
+    return r.intent, r.confidence
+
+
+def evaluate(mode, items):
+    rows = []
+    for text, lang, gold, last in items:
+        t0 = time.perf_counter()
+        intent, conf = predict(mode, text, last)
+        rows.append({"text": text, "lang": lang, "gold": gold, "pred": intent, "conf": round(conf, 2),
+                     "ok": intent == gold, "ms": round((time.perf_counter() - t0) * 1000, 1)})
+    return rows
+
+
+def summarise(rows):
+    by_lang = defaultdict(lambda: [0, 0])
+    for r in rows:
+        by_lang[r["lang"]][0] += r["ok"]
+        by_lang[r["lang"]][1] += 1
+    bins, ece = [], 0.0
+    for lo, hi in BINS:
+        b = [r for r in rows if lo <= r["conf"] < hi]
+        if b:
+            acc = sum(r["ok"] for r in b) / len(b)
+            conf = sum(r["conf"] for r in b) / len(b)
+            ece += len(b) / len(rows) * abs(acc - conf)
+            bins.append({"bin": f"{lo:.2f}–{min(hi, 1):.2f}", "n": len(b), "mean_conf": round(conf, 2), "accuracy": round(acc, 2)})
+    ms = sorted(r["ms"] for r in rows)
+    return {"n": len(rows), "accuracy": round(sum(r["ok"] for r in rows) / len(rows), 3),
+            "by_language": {k: f"{v[0]}/{v[1]}" for k, v in by_lang.items()},
+            "abstained": sum(r["pred"] == "unknown" and r["gold"] != "unknown" for r in rows),
+            "confident_wrong": sum(not r["ok"] and r["pred"] != "unknown" and r["conf"] >= 0.7 for r in rows),
+            "ece": round(ece, 3), "calibration": bins, "p50_ms": ms[len(ms) // 2]}
+
+
+def run(use_llm=False):
+    modes = ["rules"]
+    if use_llm:
+        if not llm.available():
+            sys.exit("--llm needs LLM_PROVIDER set (and AWS SSO login or an API key). See README > Optional LLM.")
+        modes += ["llm", "hybrid"]
+    sets = {"tuned": tuned_set(), "held_out": [(t, lang, g, None) for t, lang, g in HELD_OUT]}
+    results = {m: {name: evaluate(m, items) for name, items in sets.items()} for m in modes}
+    summary = {m: {name: summarise(rows) for name, rows in v.items()} for m, v in results.items()}
+    if use_llm:
+        summary["llm_usage"] = dict(llm.USAGE)
+
+    md = ["# Intent understanding: rules vs LLM vs hybrid", "",
+          f"Run: {time.strftime('%Y-%m-%d %H:%M')} · modes: {', '.join(modes)}"
+          + (f" · model: {llm.config.BEDROCK_MODEL_ID if llm.config.LLM_PROVIDER == 'bedrock' else llm.config.LLM_PROVIDER}" if use_llm else
+             " · LLM modes not run (needs `--llm` and model access)"), "",
+          "*Tuned* = turns the rules were written against. *Held-out* = paraphrases written and labelled before being run, "
+          "never used to tune the rules. *Abstained* = said \"unknown\" so Vaani asks again (safe). "
+          "*Confident & wrong* = confidence ≥ 0.7 on the wrong intent (Vaani proceeds; bank actions still need verification and a yes).", "",
+          FIRST_RUN, "",
+          "| Mode | Set | Accuracy | English | Hindi | Hinglish | Abstained | Confident & wrong | ECE | p50 ms |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    for m in modes:
+        for name in sets:
+            x = summary[m][name]
+            md.append(f"| {m} | {name.replace('_', '-')} | **{round(100 * x['accuracy'])}%** ({round(x['accuracy'] * x['n'])}/{x['n']}) | "
+                      f"{x['by_language'].get('en', '–')} | {x['by_language'].get('hi', '–')} | {x['by_language'].get('hinglish', '–')} | "
+                      f"{x['abstained']} | {x['confident_wrong']} | {x['ece']} | {x['p50_ms']} |")
+    md += ["", "## Calibration (tuned + held-out)", "", "Does the stated confidence match how often the intent is right?", "",
+           "| Mode | Confidence bin | Turns | Mean confidence | Actual accuracy |", "|---|---|---|---|---|"]
+    for m in modes:
+        cal = summarise(results[m]["tuned"] + results[m]["held_out"])
+        summary[m]["combined_calibration"] = cal
+        md += [f"| {m} | {b['bin']} | {b['n']} | {b['mean_conf']} | {b['accuracy']} |" for b in cal["calibration"]]
+        md.append(f"| {m} | **ECE** | {cal['n']} | | **{cal['ece']}** |")
+    if use_llm:
+        u = llm.USAGE
+        md += ["", f"LLM usage for this run: {u['calls']} calls, {u['input_tokens']} input / {u['output_tokens']} output tokens."]
+    md += ["", "## Held-out turns", "", "| Utterance | Lang | Gold | " + " | ".join(modes) + " |", "|---|---|---|" + "---|" * len(modes)]
+    for i, (text, lang, gold, _) in enumerate(sets["held_out"]):
+        cells = []
+        for m in modes:
+            r = results[m]["held_out"][i]
+            cells.append(f"{'✅' if r['ok'] else '❌'} {r['pred']} ({r['conf']})")
+        md.append(f"| {text} | {lang} | {gold} | " + " | ".join(cells) + " |")
+
+    out = ROOT / "benchmark"
+    (out / "intent_eval.json").write_text(json.dumps({"summary": summary, "results": results}, indent=2, ensure_ascii=False), encoding="utf-8")
+    (out / "intent_eval.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("\n".join(md[:10 + 2 * len(modes)]))
+    return summary
+
+
+if __name__ == "__main__":
+    run("--llm" in sys.argv)

@@ -120,3 +120,14 @@ def test_follow_up_uses_context(env):
     engine, _, caller = env
     _, out = call(engine, caller, "When does my FD mature?", "#CIF", "How much will I receive from it?")
     assert "estimate" in out[-1]["reply"]
+
+
+def test_kb_answer_cites_its_source_and_effort_is_counted(env):
+    engine, _, caller = env
+    _, out = call(engine, caller, "Zero balance account kaunsa hai?")
+    cite = out[-1]["citation"]
+    assert cite["file"].endswith(".md") and cite["section"] and cite["mode"] and cite["bm25"] > 0
+    _, out = call(engine, caller, "Mera debit card kho gaya, block kar do", "#CIF", "Permanent", "Haan", "nahi bas")
+    effort = engine.audit.stats()["effort"]
+    assert effort["actions_completed_and_verified"] == 1 and effort["handled_end_to_end"] == 1
+    assert effort["kb_answers_with_citation"] >= 1 and effort["agent_minutes_saved_est"] > 0

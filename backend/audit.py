@@ -5,7 +5,7 @@ import sqlite3
 import threading
 import time
 
-from .config import AUDIT_DB
+from .config import AGENT_AHT_MIN, AUDIT_DB, HANDOFF_SAVED_MIN
 
 _lock = threading.Lock()
 
@@ -81,6 +81,8 @@ class Audit:
         with self._conn() as c:
             calls = [dict(r) for r in c.execute("SELECT * FROM calls WHERE outcome != 'in_progress'")]
             blocks = c.execute("SELECT COUNT(*) FROM events WHERE kind='control' AND status='blocked'").fetchone()[0]
+            actions = c.execute("SELECT COUNT(*) FROM events WHERE kind='action' AND label LIKE 'Outcome verified%'").fetchone()[0]
+            kb_cited = c.execute("SELECT COUNT(*) FROM events WHERE kind='kb' AND status='ok'").fetchone()[0]
             intents = {}
             for r in c.execute("SELECT label FROM events WHERE kind='nlu'"):
                 name = r["label"].split(" ")[0]
@@ -110,6 +112,15 @@ class Audit:
             "intents": dict(sorted(intents.items(), key=lambda kv: -kv[1])),
             "languages": langs,
             "escalation_reasons": unresolved,
+            "effort": {
+                "handled_end_to_end": resolved,
+                "actions_completed_and_verified": actions,
+                "kb_answers_with_citation": kb_cited,
+                "warm_transfers_with_summary": outcomes.get("transferred", 0),
+                "transfers_already_verified": sum(1 for c in calls if c["outcome"] == "transferred" and c["verified"]),
+                "agent_minutes_saved_est": round(resolved * AGENT_AHT_MIN + outcomes.get("transferred", 0) * HANDOFF_SAVED_MIN, 1),
+                "assumptions": {"agent_aht_min": AGENT_AHT_MIN, "handoff_saved_min": HANDOFF_SAVED_MIN},
+            },
         }
 
     def clear(self):

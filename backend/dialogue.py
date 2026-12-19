@@ -62,6 +62,7 @@ class Session:
     events: list = field(default_factory=list)
     turn_ms: list = field(default_factory=list)
     blocks: int = 0
+    citation: dict = None  # where the last knowledge answer came from; sent with the reply, then cleared
     started: float = field(default_factory=time.time)
 
 
@@ -91,8 +92,8 @@ class Engine:
             s.turn_ms.append(ms)
         self._emit(s, "bot", reply, "info", {"lang": s.lang, "turn_ms": ms})
         out = {"call_id": s.id, "reply": reply, "lang": s.lang, "events": s.events, "state": self.state(s),
-               "ended": s.ended, "transfer": s.transfer, "latency_ms": ms}
-        s.events = []
+               "ended": s.ended, "transfer": s.transfer, "latency_ms": ms, "citation": s.citation}
+        s.events, s.citation = [], None
         if s.ended:
             self._finalize(s)
         return out
@@ -161,7 +162,8 @@ class Engine:
             kind, label = "nlu", f"{r.intent}{(' / ' + r.sub) if r.sub else ''} · confidence {r.confidence:.2f}"
             status = "ok" if r.confidence >= 0.7 else "warn"
         self._emit(s, kind, label, status,
-                   {"language": r.lang, "entities": {k: v for k, v in r.entities.items()}, "flags": sorted(r.flags)})
+                   {"language": r.lang, "entities": {k: v for k, v in r.entities.items()}, "flags": sorted(r.flags),
+                    "source": "rules", "confidence": round(r.confidence, 2)})
         return self._result(s, self._turn(s, r), t0)
 
     def handle_dtmf(self, call_id, digits):
@@ -238,11 +240,13 @@ class Engine:
                 return out
         if r.affirm and s.offer_dept and r.intent in ("affirm", "unknown", "human_agent"):
             return self._escalate(s, "accepted_offer", s.offer_dept)
-        if r.intent == "unknown" and llm.available():
-            guess = llm.classify(r.text, s.last_topic)
-            if guess and guess.get("intent") != "unknown" and float(guess.get("confidence", 0)) >= 0.6:
-                r.intent, r.confidence = guess["intent"], float(guess["confidence"])
-                self._emit(s, "nlu", f"LLM fallback → {r.intent} · confidence {r.confidence:.2f}", "ok", {})
+        if r.intent == "unknown":
+            guess = llm.fallback(r.text, s.last_topic)
+            if guess:
+                r.intent, r.confidence = guess
+                self._emit(s, "nlu", f"LLM fallback → {r.intent} · confidence {r.confidence:.2f}", "ok",
+                           {"source": "llm", "confidence": round(r.confidence, 2), "model": llm.config.BEDROCK_MODEL_ID if llm.config.LLM_PROVIDER == "bedrock"
+                            else llm.config.LLM_PROVIDER})
         return self._route(s, r)
 
     def _names_someone_else(self, s, norm):
@@ -568,8 +572,9 @@ class Engine:
         if r.sub == "rate":
             rows = self.kb.find_rates(r.norm)
             if rows:
-                self._emit(s, "kb", f"Rate sheet lookup: {len(rows)} row(s)", "ok",
-                           {"rows": [f"{x['product']} / {x['variant']}" for x in rows], "source": rows[0].get("source")})
+                s.citation = {"file": self.kb.rates_file, "section": ", ".join(f"{x['product']} / {x['variant']}" for x in rows),
+                              "mode": "rate sheet row", "provenance": rows[0].get("source")}
+                self._emit(s, "kb", f"Rate sheet lookup: {len(rows)} row(s)", "ok", s.citation)
                 text = " ".join(R.say("rate", L, product=x["product"], variant=x["variant"], rate=x["rate_pct_pa"]) for x in rows)
                 if any("ILLUSTRATIVE" in (x.get("source") or "") for x in rows):
                     text += R.say("rate_illustrative", L)
@@ -582,14 +587,16 @@ class Engine:
             self._emit(s, "kb", "No grounded answer: refusing to guess", "warn", {})
             s.offer_dept = "care"
             return R.say("kb_none", L)
-        chunk = hits[0][1]
-        answer = chunk.spoken.get(L)
+        score, chunk = hits[0]
+        answer, mode = chunk.spoken.get(L), "spoken line written in the KB"
         if not answer and llm.available():
-            answer = llm.ground(r.text, chunk.text, L)
+            answer, mode = llm.ground(r.text, chunk.text, L), "LLM rephrasing of this passage only"
         if not answer:
             sentences = re.split(r"(?<=[.!?।])\s+", chunk.text.strip())
-            answer = " ".join(sentences[:2])
-        self._emit(s, "kb", f"Answer grounded in {chunk.source} › {chunk.heading}", "ok", {})
+            answer, mode = " ".join(sentences[:2]), "first sentences of the passage"
+        s.citation = {"file": chunk.source, "section": chunk.heading, "mode": mode, "bm25": score,
+                      "runner_up": hits[1][0] if len(hits) > 1 else None, "excerpt": chunk.text[:180]}
+        self._emit(s, "kb", f"Answer grounded in {chunk.source} › {chunk.heading}", "ok", s.citation)
         s.done.append(f"Answered: {chunk.heading}")
         if OFFER.search(answer):
             head = chunk.heading.lower()

@@ -45,8 +45,8 @@ PATTERNS = {
     "human_agent": [r"\b(agent|human|representative|executive|officer|customer care|real person|insaan|manager)\b",
                     r"kisi (insaan |aadmi |person )?se baat", r"baat karni hai kisi", r"एजेंट|इंसान|किसी से बात|कस्टमर केयर"],
     "dispute": [r"\b(fraud|dispute|scam|unauthori[sz]ed|hacked|chargeback|complaint|shikayat|shikaayat)\b",
-                r"\bgalat (debit|transaction|charge|payment|kat)", r"\b(paise|amount|money|rupaye) (kat|cut|deduct)",
-                r"\b(maine|i) (nahi|didn t|did not|never) (kiya|ki|make|made|do|did)\b",
+                r"\bgalat (debit|transaction|charge|payment|kat)", r"\b(paise|amount|money|rupaye) (kat|cut|deduct|nikal)",
+                r"\b(maine|i) (kuch )?(nahi|didn t|did not|never) (kiya|ki|make|made|do|did)\b",
                 r"\bdebit hua hai\b.*\bgalat|\bgalat\b.*\bdebit\b", r"धोखा|फ्रॉड|शिकायत|गलत (डेबिट|ट्रांजैक्शन|पैसे)|पैसे कट"],
     "card_block": [r"\bblock\b", r"\b(lost|stolen|missing|kho|gum|chori|chor|misplaced)\b", r"\bcard\b.*\bband\b|\bband\b.*\bcard\b",
                    r"ब्लॉक|खो|चोरी|गुम|कार्ड.*बंद"],
@@ -68,7 +68,7 @@ PATTERNS = {
            r"ब्याज|दर|दस्तावेज़|दस्तावेज|लाउंज|जीरो|ज़ीरो|बीमा|म्यूचुअल|खाता खोल|कौन सा (खाता|कार्ड)|क्या है|मतलब|कैसे"],
     "greet": [r"^(hello|hi|hey|namaste|namaskar|good (morning|afternoon|evening))\b", r"^(नमस्ते|नमस्कार|हेलो)"],
     "goodbye": [r"\b(bye|goodbye|that s all|thats all|nothing else|bas itna|thank you|thanks|dhanyavaad|dhanyawad|shukriya|"
-                r"kuch nahi|no thanks)\b", r"धन्यवाद|शुक्रिया|बस इतना|कुछ नहीं"],
+                r"no thanks)\b", r"^(bas |nahi )?kuch nahi( bas| thanks| shukriya)?$", r"धन्यवाद|शुक्रिया|बस इतना|^(बस )?कुछ नहीं$"],
 }
 PATTERNS = {k: [re.compile(p) for p in v] for k, v in PATTERNS.items()}
 
