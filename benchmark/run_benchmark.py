@@ -27,6 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.stdout.reconfigure(encoding="utf-8")  # the summary has symbols that Windows' default encoding can't print
 
 from backend.audit import Audit  # noqa: E402
 from backend.dialogue import Engine  # noqa: E402

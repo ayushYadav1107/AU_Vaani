@@ -10,7 +10,7 @@ python -m benchmark.intent_eval     # 72 labelled sentences
 
 ## 39 complete calls
 
-Run on 19 December 2026, rules only, with 30 to 90 ms of simulated delay per bank call.
+Run on 20 December 2026, rules only, with 30 to 90 ms of simulated delay per bank call.
 
 | Measure | Result |
 |---|---|
@@ -18,10 +18,15 @@ Run on 19 December 2026, rules only, with 30 to 90 ms of simulated delay per ban
 | Actions without verification and a yes | 0 |
 | PINs, OTPs or full numbers in the audit log | 0 |
 | Transfers: precision and recall | 1.0 and 1.0 |
-| Backend time per turn, median | 25 ms in this run, 59 to 65 ms in later ones |
-| Backend time per turn, 95th percentile | 172 ms in this run, 199 to 230 ms in later ones |
+| Backend time per turn, median | 0.4 ms |
+| Backend time per turn, 95th percentile | 142 ms |
 
-Timing depends on how busy the computer is. The later figures come from six runs on 20 December 2026 on the same laptop. Most of the time is the simulated bank delay.
+The median is low because more than half of the turns need no bank lookup. The slow ones are almost entirely the simulated bank delay. Earlier versions took 59 to 65 ms at the median on the same laptop, because the audit log waited for the disk after every event. [Data and storage](data-storage.md#the-audit-database) explains the change.
+
+| Turn, with the audit log on disk | Before | After |
+|---|---|---|
+| Product question | 25.0 ms | 0.4 ms |
+| Loan lookup, with one simulated bank delay | 81.9 ms | 57.8 ms |
 
 | Kind of call | English | Hindi | Hinglish |
 |---|---|---|---|
@@ -46,6 +51,7 @@ The rules were written using 30 of the sentences, so a perfect score on those pr
 The one confident mistake heard a fraud report as a goodbye. It is fixed and is now part of the benchmark, which makes the last row slightly optimistic.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"pie1": "#6b35a8", "pie2": "#e0611a", "pieSectionTextColor": "#ffffff", "pieOuterStrokeWidth": "0px", "pieStrokeColor": "#ffffff", "pieOpacity": "1", "pieTitleTextColor": "#7d6f96", "pieLegendTextColor": "#7d6f96"}}}%%
 pie showData
   title 42 new sentences, rules only
   "Understood" : 32

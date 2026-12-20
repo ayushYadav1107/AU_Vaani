@@ -1,6 +1,6 @@
 # AU Vaani benchmark results
 
-Run: 2026-12-19 16:08 · 39 scripted calls · text in / text out · simulated bank with 30–90 ms latency per call · rule-based engine (no LLM)
+Run: 2026-12-20 14:25 · 39 scripted calls · text in / text out · simulated bank with 30–90 ms latency per call · rule-based engine (no LLM)
 
 | Metric | Result |
 |---|---|
@@ -12,7 +12,7 @@ Run: 2026-12-19 16:08 · 39 scripted calls · text in / text out · simulated ba
 | Actions without auth + explicit confirmation | **0** |
 | PINs/OTPs, full mobiles or account numbers in audit log | **0** |
 | Requests blocked by the control layer | 10 |
-| Backend turn latency p50 / p95 | 25.3 ms / 171.6 ms |
+| Backend turn latency p50 / p95 | 0.4 ms / 142.4 ms |
 
 ## By journey and language
 

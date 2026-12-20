@@ -28,6 +28,7 @@ REASON_DESC = {
     "action_failed": "Action not confirmed by bank system", "accepted_offer": "Caller accepted an offer to talk to a specialist",
 }
 KB_MIN_SCORE = 2.0
+SESSION_MAX_AGE = 3600  # seconds a call stays in memory
 NO_KEYPAD = {"en": "No keypad input is needed right now.", "hinglish": "Abhi keypad input ki zarurat nahi hai.",
              "hi": "अभी कीपैड इनपुट की ज़रूरत नहीं है।"}
 OFFER = re.compile(r"connect you|jod sakti|जोड़ सकती|expert|specialist|relationship manager", re.I)
@@ -108,6 +109,8 @@ class Engine:
     # ------------------------------------------------------------ public API
     def start_call(self, caller_number=""):
         caller_number = re.sub(r"\D", "", caller_number or "")[-10:]
+        for old in [k for k, v in list(self.sessions.items()) if time.time() - v.started > SESSION_MAX_AGE]:
+            self.sessions.pop(old, None)  # abandoned or long finished; the audit log keeps the record
         s = Session(id=uuid.uuid4().hex[:12], caller_number=caller_number)
         self.sessions[s.id] = s
         self.audit.start_call(s.id, ("••••••" + caller_number[-4:]) if caller_number else "withheld")

@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AU Vaani</title>
+<meta name="description" content="A bank voice agent you can call from your browser in Hindi, English or Hinglish. It verifies callers, asks before it acts, and shows every decision.">
+<meta name="theme-color" content="#1c0f30">
+<meta property="og:title" content="AU Vaani: call your bank in Hindi, English or both">
+<meta property="og:description" content="A multilingual voice agent prototype where the AI can ask but plain code decides. Try a live call, read the audit trail, explore the docs.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b2a9c'/%3E%3Cg fill='white'%3E%3Crect x='7' y='13' width='3' height='6' rx='1.5'/%3E%3Crect x='12' y='9' width='3' height='14' rx='1.5'/%3E%3Crect x='17' y='6' width='3' height='20' rx='1.5' fill='%23ff8a3d'/%3E%3Crect x='22' y='11' width='3' height='10' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+// The browser may skip a page fade (fast clicks, background tab). That is fine, so don't report it as an error.
+for (const type of ["pageswap", "pagereveal"]) addEventListener(type, (e) => e.viewTransition?.ready.catch(() => {}));
+</script>
 </head>
 <body>
 <div id="root"></div>

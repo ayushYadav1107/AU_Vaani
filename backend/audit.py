@@ -1,13 +1,18 @@
-"""Audit trail: one record per call plus every event in it. SQLite, masked values only."""
+"""Audit trail: one record per call plus every event in it. SQLite, masked values only.
+
+One connection is kept open in write-ahead-log mode, so an event costs microseconds instead of a disk flush. If the
+machine loses power, the last moments may be missing, but the file stays consistent; a server crash loses nothing.
+"""
 import json
 import re
 import sqlite3
 import threading
 import time
+from contextlib import contextmanager
 
 from .config import AGENT_AHT_MIN, AUDIT_DB, HANDOFF_SAVED_MIN
 
-_lock = threading.Lock()
+_lock = threading.RLock()
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS calls (
@@ -40,21 +45,28 @@ def scrub(value):
 class Audit:
     def __init__(self, path=AUDIT_DB):
         self.path = str(path)
-        with _lock, self._conn() as c:
+        self._db = sqlite3.connect(self.path, timeout=10, check_same_thread=False)  # every use goes through _conn()
+        self._db.row_factory = sqlite3.Row
+        self._db.execute("PRAGMA journal_mode=WAL")
+        self._db.execute("PRAGMA synchronous=NORMAL")
+        with self._conn() as c:
             c.executescript(SCHEMA)
+            # Live calls are kept in memory, so any still open here belong to a server that has stopped.
+            c.execute("UPDATE calls SET outcome='ended' WHERE outcome='in_progress'")
 
+    @contextmanager
     def _conn(self):
-        conn = sqlite3.connect(self.path, timeout=10)
-        conn.row_factory = sqlite3.Row
-        return conn
+        """The shared connection, one thread at a time; commits on success, rolls back on error."""
+        with _lock, self._db:
+            yield self._db
 
     def start_call(self, call_id, caller_masked):
-        with _lock, self._conn() as c:
+        with self._conn() as c:
             c.execute("INSERT INTO calls(call_id, started_at, caller_masked, outcome) VALUES (?,?,?,?)",
                       (call_id, time.time(), caller_masked, "in_progress"))
 
     def event(self, call_id, kind, label, status="info", detail=None):
-        with _lock, self._conn() as c:
+        with self._conn() as c:
             c.execute("INSERT INTO events(call_id, ts, kind, label, status, detail) VALUES (?,?,?,?,?,?)",
                       (call_id, time.time(), kind, scrub(label), status, json.dumps(scrub(detail or {}), ensure_ascii=False)))
 
@@ -63,7 +75,7 @@ class Audit:
             return
         fields = {k: (json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v) for k, v in fields.items()}
         cols = ", ".join(f"{k}=?" for k in fields)
-        with _lock, self._conn() as c:
+        with self._conn() as c:
             c.execute(f"UPDATE calls SET {cols} WHERE call_id=?", (*[scrub(v) for v in fields.values()], call_id))
 
     def list_calls(self, limit=200):
@@ -129,6 +141,6 @@ class Audit:
         }
 
     def clear(self):
-        with _lock, self._conn() as c:
+        with self._conn() as c:
             c.execute("DELETE FROM events")
             c.execute("DELETE FROM calls")

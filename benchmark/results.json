@@ -13,8 +13,8 @@
     "control_violations": 0,
     "sensitive_values_in_audit_log": 0,
     "control_layer_blocks": 10,
-    "backend_turn_ms_p50": 25.3,
-    "backend_turn_ms_p95": 171.6,
+    "backend_turn_ms_p50": 0.4,
+    "backend_turn_ms_p95": 142.4,
     "turns_measured": 112
   },
   "scenarios": [

@@ -47,7 +47,10 @@ The purple box is the idea the whole project rests on: **the AI can ask, but pla
 
 ## Where to go next
 
+- Judging it? [For judges](for-judges.md) maps everything to the brief.
 - New here? Make your first call with the [quick start](quick-start.md).
+- Presenting it? Follow the [demo script](demo-script.md).
 - Want to know what you can say? See [using the app](using-the-app.md).
 - Reviewing the design? Read [how a call works](call-flow.md), then [the control layer](control-layer.md).
-- Building on it? Go to the [API reference](api.md).
+- Building on it? Go to the [API reference](api.md) or [extend it](extending.md).
+- An unfamiliar word? Check the [glossary](glossary.md).

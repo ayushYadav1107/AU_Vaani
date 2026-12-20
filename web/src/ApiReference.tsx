@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Play } from "lucide-react";
 import { btn, cx, Segmented } from "./ui";
-import { md, slug } from "./Docs";
+import { highlight, md, slug } from "./Docs";
 
 type Param = { name: string; in: string; required?: boolean; schema: { type?: string; default?: unknown } };
 type Field = { name: string; type: string; required: boolean; description: string };
@@ -109,15 +109,15 @@ function Operation({ e, callId, setCallId }: { e: Endpoint; callId: string; setC
           </div>
           {out && ("error" in out ? <p role="alert" className="mt-3 text-[13.5px] text-bad">{out.error}</p> : (
             <div aria-live="polite" className="mt-4"><p className="mb-1.5 text-[13px]"><span className={cx("font-semibold", out.status < 400 ? "text-ok" : "text-bad")}>{out.status}</span><span className="tnum text-fg-3"> in {out.ms} ms</span></p>
-              <div className="codeblock !my-0"><button data-copy>Copy</button><pre data-response tabIndex={0} className="max-h-80">{out.text}</pre></div></div>
+              <div className="codeblock !my-0"><button data-copy>Copy</button><pre data-response tabIndex={0} className="max-h-80" dangerouslySetInnerHTML={{ __html: highlight(out.text, "json") }} /></div></div>
           ))}
         </div>
         <div className="min-w-0">
           <Segmented label="Code sample" value={lang} onChange={setLang} options={[["curl", "curl"], ["python", "Python"], ["js", "JavaScript"]]} />
-          <div className="codeblock !mt-2 !mb-4"><button data-copy>Copy</button><pre tabIndex={0}>{sample(lang, e, url, e.body ? body : null)}</pre></div>
+          <div className="codeblock !mt-2 !mb-4"><button data-copy>Copy</button><pre tabIndex={0} dangerouslySetInnerHTML={{ __html: highlight(sample(lang, e, url, e.body ? body : null), lang === "js" ? "javascript" : lang === "curl" ? "bash" : lang) }} /></div>
           {e.responses.length > 1 ? <Segmented label="Example response" value={view} onChange={setView} options={e.responses.map((r, n) => [String(n), `${r.code} example`])} /> : <p className="text-[13px] text-fg-2">{e.responses[0].code} example</p>}
           <p className="mt-2 text-[13.5px] text-fg-2">{e.responses[+view].description}</p>
-          <div className="codeblock !mt-2 !mb-0"><button data-copy>Copy</button><pre tabIndex={0} className="max-h-72">{pretty(e.responses[+view].example)}</pre></div>
+          <div className="codeblock !mt-2 !mb-0"><button data-copy>Copy</button><pre tabIndex={0} className="max-h-72" dangerouslySetInnerHTML={{ __html: highlight(pretty(e.responses[+view].example), "json") }} /></div>
         </div>
       </div>
     </article>

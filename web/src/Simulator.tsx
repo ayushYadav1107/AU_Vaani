@@ -3,7 +3,7 @@
 // Element ids (#callBtn, #textIn, #sendBtn, #keys, #transcript, #callerHint, #ttsToggle ...) are used by docs/*.py.
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ArrowUp, Check, CornerDownLeft, Delete, FileText, Grid3x3, Headphones, MessageCircleQuestion, Mic, Phone, PhoneOff, Search, Square } from "lucide-react";
-import { api, Avatar, btn, cx, initials, Kbd, LANG, Prop, Section, Shell, Status, type Ev, type Tone } from "./ui";
+import { api, Avatar, btn, cx, initials, Kbd, intentName, LANG, Prop, Section, Shell, Status, type Ev, type Tone } from "./ui";
 import Ask from "./Ask";
 import Tour from "./Tour";
 import { completeMissions, doneMissions, GROUPS, MISSIONS, PROMPTS, suggest, type Lang } from "./prompts";
@@ -32,27 +32,23 @@ function flow(r: Turn): Step[] {
   const ev = r.events, has = (kind: string, status?: string) => ev.find((e) => e.kind === kind && (!status || e.status === status));
   const heard = has("dtmf") ? "Keypad digits" : has("caller") ? LANG[r.lang] || r.lang : "Call started";
   const nlu = ev.filter((e) => e.kind === "nlu").at(-1);
-  const understood = has("dtmf") ? "Skipped on purpose" : nlu ? `${INTENT[nlu.label.split(" ")[0]] ?? nlu.label.split(" ")[0]}` : answer(has("dialog")?.label);
+  const understood = has("dtmf") ? "Skipped on purpose" : nlu ? `${intentName(nlu.label)}` : answer(has("dialog")?.label);
   const blocked = has("control", "blocked"), tools = ev.filter((e) => e.kind === "tool"), kb = has("kb", "ok");
   const control: [string, Tone] = blocked ? ["Refused", "bad"] : has("action", "ok") ? ["Done and checked", "ok"] : r.state.auth_step ? ["Held: verify first", "warn"]
     : r.state.pending === "confirm" ? ["Held: needs a yes", "warn"] : has("auth", "ok") ? ["Verified", "ok"] : tools.length ? ["Allowed", "ok"] : ["Nothing to check", "neutral"];
   const source = kb ? kb.detail.file : has("action") ? "Bank: card updated" : tools.length ? `Bank: ${tools.length} lookup${tools.length > 1 ? "s" : ""}` : has("kb") ? "Not in the files" : "None needed";
   return [
     { name: "Heard", value: heard, tone: "neutral" }, { name: "Understood", value: understood, tone: "neutral" }, { name: "Control layer", value: control[0], tone: control[1] },
-    { name: "Source", value: source, tone: "neutral" }, { name: r.transfer ? "Transferred" : "Replied", value: `${Math.round(r.latency_ms)} ms`, tone: r.transfer ? "warn" : "neutral" },
+    { name: "Source", value: source, tone: "neutral" }, { name: r.transfer ? "Transferred" : "Replied", value: `${Math.max(1, Math.round(r.latency_ms))} ms`, tone: r.transfer ? "warn" : "neutral" },
   ];
 }
-const INTENT: Record<string, string> = {
-  balance: "Balance", kb: "Product question", fd: "Fixed deposit", loan_emi: "Loan EMI", credit_card: "Credit card dues", txn_history: "Transactions", summary: "Summary",
-  card_block: "Block a card", card_controls: "Card controls", dispute: "Dispute", human_agent: "Wants a person", unknown: "Not sure", affirm: "Yes", deny: "No", greet: "Greeting", goodbye: "Goodbye", LLM: "Understood by AI",
-};
 
-const STATES = ["Unverified", "Verified", "Action proposed", "Confirmed", "Executed", "Outcome verified"];
+const STATES = ["Call connected", "Caller verified", "Action proposed", "Caller said yes", "Bank made the change", "Change checked"];
 
 const KIND: Record<string, [string, string]> = {
-  nlu: ["NLU", "text-brand"], dialog: ["DLG", "text-fg-3"], auth: ["AUTH", "text-info"], control: ["CTRL", "text-bad"],
-  tool: ["API", "text-ok"], confirm: ["CONF", "text-warn"], action: ["ACT", "text-ok"], kb: ["KB", "text-info"],
-  escalation: ["XFER", "text-warn"], dtmf: ["KEY", "text-fg-3"], redaction: ["PII", "text-bad"], lang: ["LANG", "text-brand"], system: ["SYS", "text-fg-3"],
+  nlu: ["Understood", "text-brand"], dialog: ["Dialogue", "text-fg-3"], auth: ["Identity", "text-info"], control: ["Control", "text-bad"],
+  tool: ["Bank read", "text-ok"], confirm: ["Permission", "text-warn"], action: ["Bank action", "text-ok"], kb: ["Files", "text-info"],
+  escalation: ["Transfer", "text-warn"], dtmf: ["Keypad", "text-fg-3"], redaction: ["Masked", "text-bad"], lang: ["Language", "text-brand"], system: ["Call", "text-fg-3"],
 };
 
 const clock = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -136,6 +132,7 @@ export default function Simulator() {
   const [intent, setIntent] = useState("–");
   const [latency, setLatency] = useState("–");
   const [palette, setPalette] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [steps, setSteps] = useState<Step[]>([]);
   const [lastCall, setLastCall] = useState<string | null>(null);
   const [left, setLeft] = useState<"callers" | "try">("callers");
@@ -151,6 +148,7 @@ export default function Simulator() {
   const ttsRef = useRef(true); ttsRef.current = tts;
   const recRef = useRef<any>(null);
   const listeningRef = useRef(false);
+  const busyRef = useRef(false);
   // Voice turn latency, measured in the browser: speech recognised (final result) → Vaani's reply audio starts.
   // Includes network + backend + speech-synthesis start-up; excludes the recogniser's own end-of-speech wait.
   const voiceT0 = useRef<number | null>(null);
@@ -172,9 +170,10 @@ export default function Simulator() {
   // ---------------------------------------------------------------- setup
   useEffect(() => {
     api("/api/health")
-      .then((h) => { setHealth({ ok: true, text: `${h.data_source.split(" (")[0]} · KB ${h.kb_sections} sections · LLM ${h.llm ? "on" : "off"}` }); setOutage(h.bank_outage); })
+      .then((h) => { setHealth({ ok: true, text: `Online, ${h.llm ? "rules + LLM" : "rules only"}, ${h.kb_sections} help topics` }); setOutage(h.bank_outage); })
       .catch(() => setHealth({ ok: false, text: "Backend not reachable" }));
-    api<Caller[]>("/api/demo/callers").then(setCallers);
+    api<Caller[]>("/api/demo/callers").then(setCallers).catch(() => {});
+    document.title = "Live call · AU Vaani";
   }, []);
 
   // Arriving from a question on the home page: start the call and say it.
@@ -183,7 +182,7 @@ export default function Simulator() {
     const say = new URLSearchParams(location.search).get("say");
     if (!callers.length || !say || autoRan.current) return;
     autoRan.current = true;
-    history.replaceState(null, "", "/call");
+    setTimeout(() => history.replaceState(null, "", "/call"), 600);  // so a reload doesn't ask again; after the page fade, which it would cancel
     ask(say);
   }, [callers]);
 
@@ -208,12 +207,26 @@ export default function Simulator() {
     await sendText(say);
   }
 
+  /** One request at a time, with a visible wait and a plain explanation if the server can't be reached. Returns false on failure. */
+  async function run(work: () => Promise<void>) {
+    if (busyRef.current) return false;
+    busyRef.current = true; setBusy(true);
+    try { await work(); return true; } catch (e) {
+      const gone = String(e).includes("Unknown call");
+      setItems((x) => [...x, { kind: "sys", text: gone ? "The server restarted, so this call is gone. Start a new one." : "No answer from the server. Check that it is running, then try again." }]);
+      if (gone) { stopMic(); callRef.current = null; setCallId(null); }
+      return false;
+    } finally { busyRef.current = false; setBusy(false); }
+  }
+
   async function startCall(quiet = false) {
     setItems([]); setEvents([]); setKp(""); setKpOpen(false); setIntent("–"); setLatency("–"); setSt(null); setSteps([]); setLastCall(null);
-    const r = await api<Turn & { call_id: string }>("/api/call/start", { caller_number: caller ? caller.mobile : "9000000000" });
-    callRef.current = r.call_id; setCallId(r.call_id);
-    setItems([{ kind: "sys", text: `Incoming call from ${caller ? "••••••" + caller.mobile.slice(-4) : "an unregistered number"}` }]);
-    handle(r, quiet);
+    await run(async () => {
+      const r = await api<Turn & { call_id: string }>("/api/call/start", { caller_number: caller ? caller.mobile : "9000000000" });
+      callRef.current = r.call_id; setCallId(r.call_id);
+      setItems([{ kind: "sys", text: `Incoming call from ${caller ? "••••••" + caller.mobile.slice(-4) : "an unregistered number"}` }]);
+      handle(r, quiet);
+    });
   }
 
   async function endCall(byVaani = false) {
@@ -221,7 +234,7 @@ export default function Simulator() {
     const id = callRef.current;
     if (id && !byVaani) {  // Vaani's own goodbye is left to finish speaking
       speechSynthesis.cancel();
-      await api(`/api/call/${id}/end`, {});
+      await api(`/api/call/${id}/end`, {}).catch(() => {});  // hanging up always works for the caller
       setItems((x) => [...x, { kind: "sys", text: "Caller hung up" }]);
     }
     if (id) setLastCall(id);
@@ -230,18 +243,21 @@ export default function Simulator() {
 
   async function sendText(t: string) {
     const id = callRef.current;
-    if (!id || !t.trim()) return;
+    if (!id || !t.trim() || busyRef.current) return;
     setText("");
-    if (speechSynthesis.speaking) await bargeIn();
-    handle(await api<Turn>(`/api/call/${id}/say`, { text: t }));
+    const ok = await run(async () => {
+      if (speechSynthesis.speaking) await bargeIn();
+      handle(await api<Turn>(`/api/call/${id}/say`, { text: t }));
+    });
+    if (!ok && callRef.current) setText(t);  // give the words back so nothing has to be retyped
   }
 
   async function sendDigits(d: string) {
     const id = callRef.current;
-    if (!id) return;
+    if (!id || busyRef.current) return;
     speechSynthesis.cancel();
     setItems((x) => [...x, { kind: "sys", text: `Keypad entry ${"•".repeat(d.length)}` }]);
-    handle(await api<Turn>(`/api/call/${id}/keypad`, { digits: d }));
+    await run(async () => handle(await api<Turn>(`/api/call/${id}/keypad`, { digits: d })));
   }
 
   function keypress(k: string) {
@@ -274,7 +290,7 @@ export default function Simulator() {
     if (r.ended) newItems.push({ kind: "sys", text: r.transfer ? "Call transferred" : "Call ended by Vaani" });
     setItems((x) => [...x, ...newItems]);
     setEvents((x) => [...x, ...newEvents]);
-    setLatency(`${r.latency_ms} ms backend`);
+    setLatency(`${Math.max(1, Math.round(r.latency_ms))} ms backend`);
     setSt(r.state);
     if (!r.state.auth_step) setKpOpen(false);
     setSteps(flow(r));
@@ -476,6 +492,7 @@ export default function Simulator() {
                 </div>
               )}
               {items.map((it, i) => <TranscriptItem key={i} it={it} caller={caller} speaking={speaking && i === lastBot} />)}
+              {busy && items.length > 0 && <div className="thinking flex items-center gap-3 py-2.5" role="status"><Avatar label="V" dark /><span className="flex gap-1"><i /><i /><i /></span><span className="sr-only">Vaani is replying</span></div>}
               {!inCall && lastCall && items.length > 0 && (
                 <div className="mt-3 flex animate-in flex-wrap items-center gap-2 rounded-xl bg-brand-2 px-4 py-3.5">
                   <p className="mr-auto text-[14px] text-fg"><span className="font-medium">Call finished.</span> {turns} turn{turns === 1 ? "" : "s"}, {blocks ? `${blocks} request${blocks === 1 ? "" : "s"} refused` : "nothing refused"}.</p>
@@ -573,7 +590,8 @@ export default function Simulator() {
                 const done = i <= stage && stage >= 0;
                 const current = i === stage;
                 return (
-                  <li key={label} className={cx("flex h-7 items-center gap-2.5 text-[13px] transition-colors duration-300", done ? "text-fg" : "text-fg-3")}>
+                  <li key={label} className={cx("relative flex h-7 items-center gap-2.5 text-[13px] transition-colors duration-300", done ? "text-fg" : "text-fg-3")}>
+                    {i > 0 && <span aria-hidden className={cx("absolute -top-1.5 left-[7.5px] h-3 w-px transition-colors duration-300", done ? "bg-brand" : "bg-line-2")} />}
                     <span className={cx("grid size-4 place-items-center rounded-full transition-all duration-300",
                       done ? (i === 5 ? "bg-ok text-white" : "bg-brand text-white") : "border border-line-2")}>
                       {done && <Check className="size-2.5" strokeWidth={3.5} />}
@@ -590,7 +608,7 @@ export default function Simulator() {
             <Prop label="Caller" id="factCaller">{st?.customer ? `${st.customer}` : st?.auth_step ? "Verifying…" : "Not verified"}</Prop>
             <Prop label="Identity"><Status tone={auth[0]} id="authPill">{auth[1]}</Status></Prop>
             <Prop label="Language" id="langPill">{st ? LANG[st.language] || st.language : "–"}</Prop>
-            <Prop label="Intent" id="factIntent" mono>{intent}</Prop>
+            <Prop label="Intent" id="factIntent">{intent === "–" ? intent : intentName(intent)}</Prop>
             <Prop label="Latency" id="factLatency" mono>{latency}</Prop>
             <Prop label="Blocked" id="factBlocks" mono><span className={blocks ? "text-bad" : ""}>{blocks}</span></Prop>
           </Section>
@@ -621,14 +639,14 @@ function EventRow({ ev }: { ev: Ev }) {
   const detail = summarise(ev);
   const blocked = ev.status === "blocked";
   return (
-    <li className={cx("ev grid animate-in grid-cols-[36px_38px_1fr] gap-2 border-l-2 py-1.5 pr-4 pl-[14px] text-[12.5px] transition-colors hover:bg-subtle", ev.status,
+    <li className={cx("ev grid animate-in grid-cols-[34px_72px_1fr] gap-2 border-l-2 py-1.5 pr-4 pl-[14px] text-[12.5px] transition-colors hover:bg-subtle", ev.status,
       blocked ? "border-bad bg-bad/[0.04]" : "border-transparent")}>
       <time className="tnum pt-px font-mono text-[11px] text-fg-3">{(ev.t_ms / 1000).toFixed(1)}s</time>
-      <span className={cx("pt-px font-mono text-[11px] font-medium", color)}>{abbr}</span>
+      <span className={cx("text-[12px] leading-snug font-medium", color)}>{abbr}</span>
       <div className="min-w-0">
         <p className={cx("leading-snug", blocked ? "font-medium text-bad" : "text-fg")}>
           {ev.kind === "action" && ev.status === "ok" && <Check className="mr-1 inline size-3 -translate-y-px text-ok" strokeWidth={3} />}
-          {blocked && "Blocked: "}{ev.label}
+          {blocked && "Blocked: "}{ev.kind === "nlu" && ev.detail?.confidence != null ? `${intentName(ev.label)}, ${Math.round(ev.detail.confidence * 100)}% sure` : ev.label}
         </p>
         {detail && <p className="mt-0.5 font-mono text-[11px] leading-snug break-words text-fg-3">{detail}</p>}
       </div>
@@ -656,7 +674,7 @@ function TranscriptItem({ it, caller, speaking }: { it: Item; caller: Caller | n
     );
   }
   const bot = it.who === "bot";
-  const meta = [LANG[it.lang] || it.lang, it.nlu ? `${it.nlu.source === "llm" ? "LLM" : "rules"} ${it.nlu.confidence.toFixed(2)}` : "", it.ms != null ? `${it.ms} ms` : "", it.meta || ""].filter(Boolean);
+  const meta = [LANG[it.lang] || it.lang, it.nlu ? `${it.nlu.source === "llm" ? "LLM" : "rules"} ${Math.round(it.nlu.confidence * 100)}%` : "", it.ms != null ? `${Math.max(1, Math.round(it.ms))} ms` : "", it.meta || ""].filter(Boolean);
   return (
     <div className={cx("msg group flex animate-in gap-3 rounded-lg py-2.5", it.who)}>
       {bot ? <Avatar label="V" dark /> : <Avatar label={caller ? initials(caller.name) : "?"} />}
@@ -665,7 +683,7 @@ function TranscriptItem({ it, caller, speaking }: { it: Item; caller: Caller | n
           <span className="text-[13px] font-medium text-fg">{bot ? "Vaani" : caller?.name ?? "Caller"}</span>
           <span className="tnum text-fg-3">{it.at}</span>
           {speaking && <span className="flex h-2.5 items-end gap-[2px] self-center">{[0, 1, 2].map((i) => <i key={i} className="block w-[2px] animate-pulse rounded-full bg-fg-3" style={{ height: `${50 + i * 25}%`, animationDelay: `${i * 0.15}s` }} />)}</span>}
-          <span className="meta ml-auto truncate font-mono text-[11px] text-fg-3 opacity-70 transition-opacity group-hover:opacity-100"
+          <span className="meta ml-auto truncate font-mono text-[11px] text-fg-3"
             title={it.nlu ? `understood via ${it.nlu.source === "llm" ? "LLM" : "rules"} · confidence ${it.nlu.confidence.toFixed(2)}` : undefined}>
             {meta.map((m, i) => <Fragment key={i}>{i > 0 && " · "}{m}</Fragment>)}
           </span>

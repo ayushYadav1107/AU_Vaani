@@ -45,4 +45,5 @@ The full passage goes here. It is used for search and as a fallback.
 
 `kb/rates.csv` has four columns: `product`, `variant`, `rate_pct_pa` and `source`. While `source` contains the word ILLUSTRATIVE, Vaani adds that the figure is only an example.
 
+> [!NOTE]
 > The files in this repository are samples, not official AU Bank information. Replace them before using Vaani for anything real.

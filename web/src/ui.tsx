@@ -11,6 +11,13 @@ export async function api<T = any>(path: string, body?: unknown): Promise<T> {
 }
 
 export type Ev = { kind: string; label: string; status: string; detail: Record<string, any>; t_ms: number };
+export const INTENT: Record<string, string> = {
+  balance: "Balance", kb: "Product question", fd: "Fixed deposit", loan_emi: "Loan EMI", credit_card: "Credit card dues", txn_history: "Recent transactions",
+  summary: "Account summary", card_block: "Block a card", card_controls: "Card controls", dispute: "Dispute or fraud", human_agent: "Wants a person", unknown: "Not understood",
+  affirm: "Yes", deny: "No", greet: "Greeting", goodbye: "Goodbye", LLM: "Understood by the LLM",
+};
+/** "card_block / details · confidence 0.90" -> "Block a card" */
+export const intentName = (label: string) => { const key = label.split(" ")[0]; return INTENT[key] ?? key; };
 export const LANG: Record<string, string> = { en: "English", hi: "Hindi", hinglish: "Hinglish" };
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 export const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
@@ -109,22 +116,22 @@ const NAV = [
 /** The same bar on every page, so a new visitor always knows where they are and how to get back. */
 export function Nav({ active }: { active: string }) {
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-ink-line bg-ink px-3 text-on-ink sm:gap-6 sm:px-5">
+    <header className="site-nav sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-ink-line bg-ink px-3 text-on-ink sm:gap-6 sm:px-5">
       <a href="/" className="flex items-center gap-2.5 rounded-md" aria-label="AU Vaani home">
         <Logo /><span className="hidden trim font-display text-[18px] font-semibold sm:block">AU Vaani</span>
       </a>
       <nav id="mainnav" aria-label="Main" className="flex h-full items-stretch">
         {NAV.map(({ href, label, icon: Icon }) => (
           <a key={href} href={href} aria-label={label} aria-current={active === href ? "page" : undefined}
-            className={cx("relative flex items-center gap-2 px-3 text-[14px] transition-colors",
-              active === href ? "font-medium text-white after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t after:bg-ember" : "text-on-ink-2 hover:text-white")}>
-            <Icon className="size-4" strokeWidth={1.8} /><span className="hidden md:inline">{label}</span>
+            className={cx("relative flex flex-col items-center justify-center gap-1 px-2 text-[11px] leading-none transition-colors md:flex-row md:gap-2 md:px-3 md:text-[14px]",
+              active === href ? "font-medium text-white after:absolute after:inset-x-2 md:after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t after:bg-ember" : "text-on-ink-2 hover:text-white")}>
+            <Icon className="size-4" strokeWidth={1.8} /><span>{label}</span>
           </a>
         ))}
       </nav>
       <div className="ml-auto flex items-center gap-4">
         <span className="hidden text-[12.5px] text-on-ink-2 lg:inline">Prototype. Simulated bank, synthetic customers.</span>
-        {active !== "/call" && <a href="/call" className={btn.call}><Phone className="size-4" />Start a call</a>}
+        {active !== "/call" && <a href="/call" className={btn.call}><Phone className="size-4" /><span className="sr-only sm:not-sr-only">Start a call</span></a>}
       </div>
     </header>
   );

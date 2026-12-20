@@ -4,7 +4,7 @@ Every call is recorded as a list of events: what was heard, what was understood,
 
 ## What is stored
 
-Two tables in one SQLite file, `data/audit.db`.
+Two tables in one SQLite file, `data/audit.db`. [Data and storage](data-storage.md) covers everything else that is kept, and when to move to another database.
 
 ```mermaid
 erDiagram
@@ -62,6 +62,8 @@ flowchart LR
 Balances spoken by Vaani are kept, because an auditor needs to know what the caller was told. A real deployment would add encryption, access control and a retention period. None of these exist yet.
 
 ## How to read an audit trail
+
+On the dashboard, **Conversation** shows the words, the keypad and anything refused. **Every decision** shows all events.
 
 | Kind | What it records |
 |---|---|

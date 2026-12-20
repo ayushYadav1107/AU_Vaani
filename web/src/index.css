@@ -15,7 +15,7 @@
   --color-line-2: #d2cbe0;
   --color-fg: #1b1226;
   --color-fg-2: #52475f;
-  --color-fg-3: #736985;
+  --color-fg-3: #6c627e;
 
   --color-ink: #1c0f30;        /* dark bands: navigation, hero, code */
   --color-ink-2: #2a1a45;
@@ -89,6 +89,17 @@
 .prose :not(pre) > code { font-family: var(--font-mono); font-size: 0.87em; background: var(--color-muted); color: var(--color-fg); border-radius: 4px; padding: 1.5px 5px; overflow-wrap: break-word; }
 .prose blockquote { margin: 18px 0; border-radius: 10px; background: var(--color-brand-2); padding: 12px 18px; color: var(--color-fg); }
 .prose blockquote p { margin: 4px 0; }
+.prose blockquote .kind { font-weight: 600; font-size: 13.5px; color: var(--color-brand); }
+.prose blockquote.warning { background: #fff0e4; }
+.prose blockquote.warning .kind { color: var(--color-warn); }
+.prose blockquote.tip { background: #e8f5ee; }
+.prose blockquote.tip .kind { color: var(--color-ok); }
+.prose .anchor { margin-left: 8px; font-weight: 400; text-decoration: none; color: var(--color-line-2); opacity: 0; transition: opacity 0.15s; }
+.prose .anchor::before { content: "#"; }
+.prose :is(h2, h3):hover .anchor, .prose .anchor:focus-visible { opacity: 1; }
+.prose a.say { color: var(--color-fg); text-decoration-color: var(--color-brand); text-decoration-style: dotted; }
+.prose a.say:hover { color: var(--color-brand); text-decoration-style: solid; }
+.tk-str { color: #a5e3bf; } .tk-key { color: #d3b8ff; } .tk-com { color: #a397bd; } .tk-word { color: #ffb27a; } .tk-num { color: #93cdfb; }
 .prose .table { margin: 18px 0; overflow-x: auto; border: 1px solid var(--color-line); border-radius: 10px; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
 .prose th { background: var(--color-subtle); text-align: left; font-weight: 600; color: var(--color-fg); }
@@ -108,7 +119,20 @@ dialog.zoom { margin: auto; width: 94vw; height: 92vh; max-width: none; max-heig
 dialog.zoom svg { width: 100%; height: calc(92vh - 60px); max-width: none !important; }
 dialog::backdrop { background: rgba(28, 15, 48, 0.6); }
 
+/* Pages cross-fade instead of flashing white; the navigation bar stays put. Browsers without support just navigate. */
+@view-transition { navigation: auto; }
+.site-nav { view-transition-name: site-nav; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.18s; }
+
+/* Waiting for a reply: appears only if it takes longer than a blink. */
+.thinking { animation: fade-in 0.2s 0.18s var(--ease-out) both; }
+.thinking i { display: block; width: 5px; height: 5px; border-radius: 9999px; background: var(--color-brand); animation: bob 1s infinite ease-in-out; }
+.thinking i:nth-child(2) { animation-delay: 0.14s; }
+.thinking i:nth-child(3) { animation-delay: 0.28s; }
+@keyframes bob { 0%, 60%, 100% { transform: none; opacity: 0.4; } 30% { transform: translateY(-4px); opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

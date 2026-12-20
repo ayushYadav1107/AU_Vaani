@@ -1,5 +1,7 @@
 # Quick start
 
+The shortest way to a running app. For every step with its expected output, see [reproduce this project](reproduce.md).
+
 You need **Python 3.10 or newer** and **Node.js 22.12 or newer**. Use **Chrome or Edge** if you want to speak; other browsers can type.
 
 ## Run it on Windows

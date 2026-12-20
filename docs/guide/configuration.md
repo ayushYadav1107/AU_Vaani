@@ -17,6 +17,7 @@ Everything works without any configuration. To change something, copy `.env.exam
 | `BANK_LATENCY_MIN_MS`, `BANK_LATENCY_MAX_MS` | 30, 90 | Delay added to each simulated bank call |
 | `AUDIT_DB` | `data/audit.db` | Where the audit log is kept |
 
+> [!WARNING]
 > Keep API keys in `.env`, which Git ignores, or in your host's environment settings. Never put them in code, commits, screenshots or slides.
 
 ## Hosting on Render
@@ -33,6 +34,7 @@ flowchart LR
   end
   user([Visitor]) -->|HTTPS| api
   api -.->|optional| llm[LLM provider]
+  style svc fill:#efe7fb,stroke:#8f74b8,color:#1b1226
 ```
 
 1. Push the repository to GitHub.

@@ -38,7 +38,7 @@ function Replay() {
       </div>
       <ol className="px-5 py-3 sm:px-6">
         {REPLAY.map((r, i) => (
-          <li key={i} aria-hidden={i >= n} className={cx("grid grid-cols-[1.15fr_1fr] items-center gap-x-5 py-2 transition-all duration-500 ease-out", i >= n && "translate-y-2 opacity-0")}>
+          <li key={i} aria-hidden={i >= n} className={cx("grid grid-cols-[1.15fr_1fr] items-center gap-x-5 py-2 transition-all duration-500 ease-out", i >= n && "translate-y-1 opacity-[0.13] grayscale")}>
             <p className={cx("w-fit rounded-xl px-3.5 py-2 text-[14.5px] leading-snug",
               r.who === "caller" ? "bg-on-ink text-fg" : r.who === "vaani" ? "bg-brand text-white" : "flex items-center gap-2.5 bg-transparent font-mono text-on-ink ring-1 ring-ink-line")}>
               {r.who === "keypad" && <Grid3x3 className="size-4 text-on-ink-2" />}{r.text}
@@ -81,6 +81,9 @@ const GUIDES: [string, string, string][] = [
   ["/docs/api", "API reference", "Every endpoint, with a button to send a real request"],
   ["/docs/integration", "Build with the API", "A complete call in Python and JavaScript"],
   ["/docs/testing", "Tests and results", "What was measured, how, and what wasn't"],
+  ["/docs/data-storage", "Data and storage", "What is kept, where, and which database fits"],
+  ["/docs/design-decisions", "Design decisions", "What was chosen, what wasn't, and the cost"],
+  ["/docs/extending", "Extending Vaani", "Teach her a new question in five steps"],
   ["/docs/quick-start", "Run it yourself", "From download to first call in a few minutes"],
 ];
 

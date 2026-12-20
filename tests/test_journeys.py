@@ -131,3 +131,16 @@ def test_kb_answer_cites_its_source_and_effort_is_counted(env):
     effort = engine.audit.stats()["effort"]
     assert effort["actions_completed_and_verified"] == 1 and effort["handled_end_to_end"] == 1
     assert effort["kb_answers_with_citation"] >= 1 and effort["agent_minutes_saved_est"] > 0
+
+
+def test_audit_log_survives_restart_and_parallel_writes(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    path = tmp_path / "audit.db"
+    first = Audit(path)
+    first.start_call("c1", "••••••1586")
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(lambda i: first.event("c1", "system", f"event {i}"), range(200)))
+    again = Audit(path)  # a new server process opening the same file
+    record = again.get_call("c1")
+    assert len(record["events"]) == 200
+    assert record["call"]["outcome"] == "ended"  # the call was live when the first server stopped

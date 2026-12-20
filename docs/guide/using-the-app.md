@@ -16,6 +16,8 @@ Press **Show me around** for a guided tour of these.
 
 ## What you can ask
 
+In the running app, click a sentence to say it on a new call.
+
 | Topic | English | Hindi | Hinglish |
 |---|---|---|---|
 | Balance | What's my account balance? | मेरा बैलेंस बताइए | Mera balance kitna hai? |
@@ -59,4 +61,4 @@ These are worth trying, because refusing them is the point:
 
 ## The dashboard
 
-Each call becomes a row. Click one to read its full audit trail. **Run sample calls** sends eight scripted calls through the real engine, which is useful right after a fresh start when the page is empty. **Export CSV** saves the rows you are looking at.
+Each call becomes a row. Click one to see a summary and its audit trail, as a conversation or with every decision. **Run sample calls** sends eight scripted calls through the real engine, which is useful right after a fresh start when the page is empty. **Export CSV** saves the rows you are looking at.

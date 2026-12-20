@@ -3,7 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .env
-data/audit.db
+data/audit.db*
 data/*.xlsx
 web/node_modules/
 web/dist/

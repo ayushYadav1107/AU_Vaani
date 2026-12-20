@@ -1,7 +1,7 @@
 // Audit & analytics: every call leaves a masked, explainable record.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronRight, Download, PlayCircle, Search, X } from "lucide-react";
-import { api, btn, cx, LANG, Shell, Status, type Tone } from "./ui";
+import { api, btn, cx, INTENT, intentName, LANG, Segmented, Shell, Status, type Tone } from "./ui";
 import { CallsOverTime, ReplyTime } from "./charts";
 import { runSampleCalls, SAMPLE_COUNT } from "./sample";
 import { completeMissions } from "./prompts";
@@ -11,22 +11,23 @@ const REASON: Record<string, string> = {
   low_confidence: "Low confidence twice", auth_failed: "Authentication failed", service_unavailable: "Bank service down",
   action_failed: "Action not confirmed", accepted_offer: "Accepted specialist offer",
 };
-const INTENT: Record<string, string> = {
-  balance: "Balance", kb: "Product or policy question", fd: "Fixed deposit", loan_emi: "Loan EMI", credit_card: "Credit card dues",
-  txn_history: "Recent transactions", summary: "Relationship summary", card_block: "Block a card", card_controls: "Card controls",
-  dispute: "Dispute or fraud", human_agent: "Asked for a person", unknown: "Not understood",
-};
 const OUTCOME: Record<string, [string, Tone]> = { resolved: ["Resolved", "ok"], transferred: ["Transferred", "warn"], ended: ["Ended", "neutral"], in_progress: ["In progress", "info"] };
 const KIND: Record<string, string> = {
   caller: "Caller", bot: "Vaani", nlu: "NLU", dialog: "Dialogue", auth: "Auth", control: "Control", tool: "Bank API", confirm: "Confirm",
   action: "Action", kb: "Knowledge", escalation: "Transfer", dtmf: "Keypad", redaction: "Redaction", lang: "Language", system: "System",
 };
+/** "14:25" today, "19 Dec, 14:25" on other days */
+function when(ts: number) {
+  const d = new Date(ts * 1000), time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  return d.toDateString() === new Date().toDateString() ? time : `${d.toLocaleDateString([], { day: "numeric", month: "short" })}, ${time}`;
+}
+const duration = (c: any) => { const s = Math.round((c.ended_at ?? c.started_at) - c.started_at); return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`; };
 const SMALL_TALK = ["affirm", "deny", "greet", "goodbye"];
 const FILTERS = ["All", "Resolved", "Transferred"] as const;
 
 function provenance(e: any) {  // how each decision was made, so the trail is explainable
   const d = e.detail || {};
-  if (e.kind === "nlu" && d.source) return d.source === "llm" ? `via LLM (${d.model}) · confidence ${d.confidence}` : `via rules · confidence ${d.confidence}`;
+  if (e.kind === "nlu" && d.source) return d.source === "llm" ? `via LLM (${d.model})` : `via rules`;
   if (e.kind === "kb" && d.file) return `${d.file} › ${d.section} · ${d.mode}${d.bm25 != null ? ` · BM25 ${d.bm25}` : ""}`;
   return "";
 }
@@ -40,6 +41,7 @@ export default function Dashboard() {
   const [detail, setDetail] = useState<any>(null);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const [q, setQ] = useState("");
+  const [view, setView] = useState<"talk" | "all">("talk");
   const [sample, setSample] = useState<string | null>(null);
   const refreshRef = useRef<() => void>(() => {});
 
@@ -47,6 +49,7 @@ export default function Dashboard() {
     const refresh = () => Promise.all([api("/api/stats"), api("/api/calls")])
       .then(([st, c]) => { setS(st); setCalls(c); setOk(true); setUpdated(new Date().toLocaleTimeString()); })
       .catch(() => setOk(false));
+    document.title = "Dashboard · AU Vaani";
     refreshRef.current = refresh;
     refresh();
     setSelected(new URLSearchParams(location.search).get("call"));
@@ -61,6 +64,8 @@ export default function Dashboard() {
     return () => removeEventListener("keydown", onKey);
   }, []);
 
+  // The conversation view keeps the words, the keypad, anything refused and the hand-over.
+  const inView = (ev: any) => view === "all" || ["caller", "bot", "dtmf", "escalation", "action"].includes(ev.kind) || ev.status === "blocked";
   const e = s?.effort, a = e?.assumptions;
   const intents: Record<string, number> = s ? Object.fromEntries(Object.entries<number>(s.intents).filter(([k]) => !SMALL_TALK.includes(k))) : {};
   const describe = (c: any) => {
@@ -102,8 +107,8 @@ export default function Dashboard() {
           )}
 
           {/* metrics */}
-          <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-line md:grid-cols-3 xl:grid-cols-6 [&>*]:-mt-px [&>*]:-ml-px [&>*]:border-t [&>*]:border-l [&>*]:border-line">
-            <Metric label="Resolved by Vaani" value={s?.total_calls ? `${s.containment_pct}%` : "–"} sub={s ? `of ${s.total_calls} completed calls` : ""} />
+          <div aria-busy={!s} className="grid grid-cols-2 overflow-hidden rounded-lg border border-line aria-busy:animate-pulse md:grid-cols-3 xl:grid-cols-6 [&>*]:-mt-px [&>*]:-ml-px [&>*]:border-t [&>*]:border-l [&>*]:border-line">
+            <Metric label="Resolved by Vaani" value={s?.total_calls ? `${s.containment_pct}%` : "–"} sub={s ? `of ${s.total_calls} finished call${s.total_calls === 1 ? "" : "s"}` : ""} />
             <Metric label="Calls completed" value={s?.total_calls ?? "–"} />
             <Metric label="Warm transfers" value={s?.transferred ?? "–"} />
             <Metric label="Blocked by control layer" value={s?.control_blocks ?? "–"} tone={s?.control_blocks ? "text-bad" : ""} />
@@ -172,7 +177,7 @@ export default function Dashboard() {
                 return (
                   <tr key={c.call_id} data-id={c.call_id} onClick={() => setSelected(c.call_id)} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter") setSelected(c.call_id); }}
                     className={cx("row group cursor-pointer border-t border-line align-top transition-colors hover:bg-subtle", c.call_id === selected && "bg-subtle")}>
-                    <td className="tnum py-3 pr-4 font-mono text-[12px] whitespace-nowrap text-fg-3">{new Date(c.started_at * 1000).toLocaleTimeString()}</td>
+                    <td className="tnum py-3 pr-4 font-mono text-[12px] whitespace-nowrap text-fg-3">{when(c.started_at)}</td>
                     <td className="tnum py-3 pr-4 font-mono text-[12px] whitespace-nowrap">{c.caller_masked}</td>
                     <td className="py-3 pr-4 whitespace-nowrap">{c.customer_ref || <span className="text-fg-3">Not verified</span>}</td>
                     <td className="py-3 pr-4 text-fg-2">{langs || "–"}</td>
@@ -193,8 +198,8 @@ export default function Dashboard() {
 
       {/* audit trail drawer */}
       <div onClick={() => setSelected(null)} className={cx("fixed inset-0 z-40 bg-fg/[0.06] transition-opacity duration-200", selected ? "opacity-100" : "pointer-events-none opacity-0")} />
-      <aside aria-hidden={!selected}
-        className={cx("fixed top-0 right-0 bottom-0 z-50 flex w-full max-w-[480px] flex-col border-l border-line bg-bg transition-transform duration-300 ease-out",
+      <aside aria-hidden={!selected} inert={!selected} aria-label="Audit trail"
+        className={cx("fixed top-0 right-0 bottom-0 z-50 flex w-full max-w-[520px] flex-col border-l border-line bg-bg transition-transform duration-300 ease-out",
           selected ? "translate-x-0 shadow-pop" : "translate-x-full")}>
         <div className="flex h-12 shrink-0 items-center gap-3 border-b border-line px-5">
           <span className="text-[13px] font-medium">Audit trail</span>
@@ -204,9 +209,21 @@ export default function Dashboard() {
         <div id="detail" className="scroll-thin flex-1 overflow-auto px-5 py-4">
           {detail && (!selected || selected === detail.call?.call_id) ? (
             <>
-              <p className="mb-4 text-[12px] text-fg-3">{detail.call.caller_masked} · {detail.events.length} events · every turn, tool call, confirmation and decision</p>
+              <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span className="font-display text-[19px] font-semibold">{detail.call.customer_ref || "Not verified"}</span>
+                <Status tone={(OUTCOME[detail.call.outcome] || ["", "neutral"])[1]}>{(OUTCOME[detail.call.outcome] || [detail.call.outcome])[0]}</Status>
+              </div>
+              <dl className="mb-5 grid grid-cols-3 gap-x-4 gap-y-3 rounded-lg bg-subtle px-4 py-3.5 text-[13px]">
+                {([["Called from", detail.call.caller_masked], ["Started", when(detail.call.started_at)], ["Length", duration(detail.call)], ["Turns", detail.call.turns ?? 0], ["Refused", detail.call.control_blocks ?? 0],
+                  ["Languages", JSON.parse(detail.call.languages || "[]").map((l: string) => LANG[l] || l).join(", ") || "–"]] as [string, ReactNode][]).map(([k, v]) => <div key={k}><dt className="text-[12px] text-fg-3">{k}</dt><dd className="tnum font-medium">{v}</dd></div>)}
+              </dl>
+              <TransferSummary json={detail.call.summary} />
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <Segmented label="What to show" value={view} onChange={setView} options={[["talk", "Conversation"], ["all", "Every decision"]]} />
+                <span className="tnum text-[12.5px] text-fg-3">{detail.events.filter(inView).length} of {detail.events.length} events</span>
+              </div>
               <ol>
-                {detail.events.map((ev: any, i: number) => {
+                {detail.events.filter(inView).map((ev: any, i: number) => {
                   const p = provenance(ev);
                   const blocked = ev.status === "blocked";
                   const said = ev.kind === "bot" || ev.kind === "caller";
@@ -215,7 +232,7 @@ export default function Dashboard() {
                       <time className="tnum pt-px font-mono text-[11px] text-fg-3">+{(ev.ts - detail.events[0].ts).toFixed(1)}s</time>
                       <span className={cx("pt-px text-[12px]", blocked ? "text-bad" : said ? "font-medium text-fg" : "text-fg-3")}>{KIND[ev.kind] || ev.kind}</span>
                       <div className="min-w-0">
-                        <p className={cx("leading-snug", blocked ? "font-medium text-bad" : said ? "text-fg" : "text-fg-2")}>{blocked && "Blocked: "}{ev.label}</p>
+                        <p className={cx("leading-snug", blocked ? "font-medium text-bad" : said ? "text-fg" : "text-fg-2")}>{blocked && "Blocked: "}{ev.kind === "nlu" && ev.detail?.confidence != null ? `${intentName(ev.label)}, ${Math.round(ev.detail.confidence * 100)}% sure` : ev.label}</p>
                         {p && <p className="mt-0.5 font-mono text-[11px] leading-snug text-fg-3">{p}</p>}
                       </div>
                     </li>
@@ -227,6 +244,19 @@ export default function Dashboard() {
         </div>
       </aside>
     </Shell>
+  );
+}
+
+/** What the agent was given when the call was handed over. */
+function TransferSummary({ json }: { json?: string | null }) {
+  const t = JSON.parse(json || "{}");
+  if (!t.who) return null;
+  return (
+    <dl className="mb-5 grid grid-cols-[92px_1fr] gap-x-3 gap-y-1.5 rounded-lg border border-line-2 px-4 py-3.5 text-[13px]">
+      <dt className="col-span-2 mb-0.5 font-medium">Summary given to the agent</dt>
+      <dt className="text-fg-3">Who</dt><dd>{t.who}</dd><dt className="text-fg-3">Needs</dt><dd>{t.need}</dd>
+      <dt className="text-fg-3">Already done</dt><dd>{(t.done ?? []).map((d: string) => <div key={d}>{d}</div>)}</dd><dt className="text-fg-3">Why</dt><dd>{t.why_transferred}</dd>
+    </dl>
   );
 }
 

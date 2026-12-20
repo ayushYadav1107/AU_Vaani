@@ -61,4 +61,5 @@ sequenceDiagram
 
 A failure in the simulated bank is not an HTTP error. You get a normal reply in which Vaani explains the problem and transfers the call.
 
+> [!TIP]
 > On the running app, every endpoint is listed below with a **Send request** button that calls that server. Send *Start a call* first: its `call_id` is filled in for the others.

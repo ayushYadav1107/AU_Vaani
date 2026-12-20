@@ -26,6 +26,8 @@ flowchart LR
   g -->|anything else| x[Refused and logged]
   classDef guard fill:#5b2a9c,stroke:#5b2a9c,color:#ffffff
   class g guard
+  style talk fill:#efe7fb,stroke:#8f74b8,color:#1b1226
+  style data fill:#efe7fb,stroke:#8f74b8,color:#1b1226
 ```
 
 ## Verifying the caller
@@ -53,6 +55,7 @@ sequenceDiagram
   end
 ```
 
+> [!NOTE]
 > Four digits and a phone number are a stand-in for the bank's approved way of verifying callers. They are fine for a demo with made-up customers, and not enough for production.
 
 ## Doing something

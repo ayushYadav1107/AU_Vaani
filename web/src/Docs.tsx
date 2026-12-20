@@ -5,32 +5,68 @@ import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import { Marked } from "marked";
 import ApiReference, { type Endpoint, loadEndpoints } from "./ApiReference";
 import { cx, Nav } from "./ui";
+import { callLink, PROMPTS } from "./prompts";
 
 const files = import.meta.glob<string>("../../docs/guide/*.md", { query: "?raw", import: "default", eager: true });
 const TEXT: Record<string, string> = Object.fromEntries(Object.entries(files).map(([p, t]) => [p.split("/").pop()!.replace(".md", ""), t.replace(/\r\n/g, "\n")]));
 const SECTIONS: [string, string[]][] = [
-  ["Start here", ["overview", "quick-start", "using-the-app", "troubleshooting"]],
-  ["How it works", ["call-flow", "control-layer", "understanding", "knowledge-base", "audit-privacy"]],
-  ["Build with it", ["api", "integration", "configuration", "testing"]],
+  ["Start here", ["overview", "for-judges", "quick-start", "reproduce", "using-the-app", "demo-script", "glossary", "troubleshooting"]],
+  ["How it works", ["call-flow", "control-layer", "understanding", "knowledge-base", "audit-privacy", "data-storage", "design-decisions"]],
+  ["Build with it", ["api", "integration", "extending", "configuration", "testing"]],
 ];
 const ORDER = SECTIONS.flatMap(([, p]) => p).filter((p) => TEXT[p]);
 const title = (p: string) => TEXT[p].match(/^# (.+)$/m)![1];
 
 export const slug = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^\p{L}\p{N}\s-]/gu, "").trim().replace(/\s+/g, "-");
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const pageHref = (href: string) => href.replace(/^([\w-]+)\.md/, "/docs/$1");
+const PHRASES = new Set(PROMPTS.flatMap((p) => Object.values(p.say)));
+
+/** Small syntax colouring for the languages used in these docs. Every piece of text is escaped. */
+const WORDS: Record<string, string> = {
+  python: "import|from|def|for|in|if|return|and|not|as|with|assert|print|None|True|False", javascript: "const|let|await|async|if|throw|new|return|import|from",
+  json: "true|false|null", bash: "curl|cd|pip|python|npm|node|git",
+};
+export function highlight(text: string, lang = "") {
+  const words = WORDS[lang];
+  if (!words) return esc(text);
+  const comment = lang === "javascript" ? "\\/\\/[^\\n]*" : lang === "json" ? "(?!)" : "(?<=^|\\s)#[^\\n]*";
+  const rx = new RegExp(`("(?:\\\\.|[^"\\\\\\n])*"|'(?:\\\\.|[^'\\\\\\n])*'|\`[^\`]*\`)(\\s*:)?|(${comment})|\\b(${words})\\b|\\b(\\d+(?:\\.\\d+)?)\\b`, "gm");
+  let out = "", at = 0;
+  for (const m of text.matchAll(rx)) {
+    const [all, str, colon, com, word, num] = m;
+    const kind = str ? (colon && lang === "json" ? "key" : "str") : com ? "com" : word ? "word" : num ? "num" : "";
+    out += esc(text.slice(at, m.index)) + `<span class="tk-${kind}">${esc(str ?? all)}</span>` + esc(str ? colon ?? "" : "");
+    at = m.index + all.length;
+  }
+  return out + esc(text.slice(at));
+}
+// Guide pages open in the app; other files of the repository (../../kb/README.md, ../screenshots/...) open on GitHub.
+const REPO = "https://github.com/ayushYadav1107/AUreka/blob/main/";
+const pageHref = (href: string) => (href.startsWith("../") ? new URL(href, REPO + "docs/guide/").href : href.replace(/^([\w-]+)\.md/, "/docs/$1"));
 
 // Only this repository's own Markdown is rendered here, never user input.
 export const md = new Marked({
   renderer: {
-    heading({ tokens, depth, text }) { return `<h${depth} id="${slug(text)}">${this.parser.parseInline(tokens)}</h${depth}>`; },
+    heading({ tokens, depth, text }) {
+      const link = depth === 1 ? "" : `<a class="anchor" href="#${slug(text)}" aria-label="Link to this section"></a>`;
+      return `<h${depth} id="${slug(text)}">${this.parser.parseInline(tokens)}${link}</h${depth}>`;
+    },
+    blockquote({ tokens }) {  // GitHub's "> [!NOTE]" boxes
+      const body = this.parser.parse(tokens), m = body.match(/^<p>\[!(NOTE|TIP|WARNING)\]\s*/);
+      if (!m) return `<blockquote>${body}</blockquote>`;
+      const name = m[1][0] + m[1].slice(1).toLowerCase();
+      return `<blockquote class="${name.toLowerCase()}"><p class="kind">${name}</p><p>${body.slice(m[0].length)}</blockquote>`;
+    },
     link({ href, tokens }) { return `<a href="${pageHref(href)}">${this.parser.parseInline(tokens)}</a>`; },
     code({ text, lang }) {
       if (lang === "mermaid") return `<div class="diagram" data-code="${encodeURIComponent(text)}"><div class="canvas">Drawing the diagram…</div><button data-zoom>Enlarge</button></div>`;
-      return `<div class="codeblock"><button data-copy>Copy</button><pre tabindex="0"><code>${esc(text)}</code></pre></div>`;
+      return `<div class="codeblock"><button data-copy>Copy</button><pre tabindex="0"><code>${highlight(text, lang)}</code></pre></div>`;
     },
     table(token) {
-      const cell = (c: any, tag: string) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`;
+      const cell = (c: any, tag: string) => {
+        const phrase = c.text.replace(/^"|"$/g, "");  // a sentence Vaani knows becomes a link that says it
+        return `<${tag}>${PHRASES.has(phrase) ? `<a class="say" title="Say this on a new call" href="${esc(callLink(phrase))}">${esc(phrase)}</a>` : this.parser.parseInline(c.tokens)}</${tag}>`;
+      };
       const head = token.header.some((c) => c.text) ? `<thead><tr>${token.header.map((c) => cell(c, "th")).join("")}</tr></thead>` : "";
       return `<div class="table"><table>${head}<tbody>${token.rows.map((r) => `<tr>${r.map((c) => cell(c, "td")).join("")}</tr>`).join("")}</tbody></table></div>`;
     },
@@ -53,7 +89,7 @@ async function drawDiagrams(root: HTMLElement) {
         actorBkg: "#ffffff", actorBorder: "#8f74b8", actorTextColor: "#1b1226", signalColor: "#52475f", signalTextColor: "#1b1226", labelBoxBkgColor: "#efe7fb", labelBoxBorderColor: "#8f74b8",
         activationBkgColor: "#efe7fb", sequenceNumberColor: "#ffffff", pie1: "#6b35a8", pie2: "#e0611a", pieOpacity: "1", pieSectionTextColor: "#ffffff", pieStrokeColor: "#ffffff", pieOuterStrokeWidth: "0px",
       },
-      flowchart: { useMaxWidth: true, curve: "basis", nodeSpacing: 30, rankSpacing: 36, wrappingWidth: 180 }, sequence: { useMaxWidth: true, mirrorActors: false, actorMargin: 20, width: 118 }, state: { useMaxWidth: true }, er: { useMaxWidth: true },
+      flowchart: { useMaxWidth: true, curve: "basis", nodeSpacing: 30, rankSpacing: 30, padding: 10, wrappingWidth: 180 }, sequence: { useMaxWidth: true, mirrorActors: false, actorMargin: 20, width: 118 }, state: { useMaxWidth: true }, er: { useMaxWidth: true },
     });
     return m;
   });
@@ -63,10 +99,10 @@ async function drawDiagrams(root: HTMLElement) {
     try {
       const { svg } = await mermaid.render(`diagram-${++seq}`, decodeURIComponent(n.dataset.code!));
       canvas.innerHTML = svg;
-      const el = canvas.querySelector("svg")!;  // shrink to fit, but never below 85%: scroll sideways instead of unreadable text
+      const el = canvas.querySelector("svg")!;  // shrink to fit, but never below 78%: scroll sideways instead of unreadable text
       const natural = el.viewBox.baseVal.width;
-      el.style.minWidth = `${Math.round(natural * 0.85)}px`;
-      if (natural * 0.85 > canvas.clientWidth - 40) canvas.style.justifyContent = "flex-start";
+      el.style.minWidth = `${Math.round(natural * 0.78)}px`;
+      if (natural * 0.78 > canvas.clientWidth - 40) canvas.style.justifyContent = "flex-start";
     } catch (e) {
       console.error(e);
       canvas.innerHTML = `<pre>${esc(decodeURIComponent(n.dataset.code!))}</pre>`;
@@ -102,7 +138,7 @@ export default function Docs() {
   const zoom = useRef<HTMLDialogElement>(null);
   const searchBox = useRef<HTMLInputElement>(null);
   const html = useMemo(() => md.parse(TEXT[page]) as string, [page]);
-  const toc = useMemo(() => [...html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, "") }))
+  const toc = useMemo(() => [...html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&") }))
     .concat(page === "api" ? endpoints.map((e) => ({ id: slug(e.summary), text: e.summary })) : []), [html, page, endpoints]);
 
   useEffect(() => { loadEndpoints().then(setEndpoints).catch(() => {}); }, []);
