@@ -1,8 +1,8 @@
 // What a caller can say. The phrases live in prompts.json so tests/test_prompts.py can check that the engine
-// understands every one of them, in all four languages.
+// understands every one of them, in all five languages.
 import data from "./prompts.json";
 
-export type Lang = "en" | "hi" | "hinglish" | "gu";
+export type Lang = "en" | "hi" | "hinglish" | "gu" | "raj";
 type Say = Record<Lang, string>;
 export type Prompt = { id: string; group: string; title: string; verify: boolean; shows: string; say: Say; intent?: string; flag?: string };
 export const GROUPS = data.groups;
@@ -12,7 +12,7 @@ export const TOPIC: Record<string, { text: string; soft: string; solid: string }
   safety: { text: "text-safety", soft: "bg-safety-2", solid: "bg-safety" },
 };
 export const PROMPTS = data.prompts as Prompt[];
-export const LANGS: [Lang, string][] = [["en", "English"], ["hi", "हिन्दी"], ["hinglish", "Hinglish"], ["gu", "ગુજરાતી"]];
+export const LANGS: [Lang, string][] = [["en", "English"], ["hi", "हिन्दी"], ["hinglish", "Hinglish"], ["gu", "ગુજરાતી"], ["raj", "राजस्थानी"]];
 const REPLIES = data.replies as Record<string, Say[]>;
 const byId = (id: string) => PROMPTS.find((p) => p.id === id)!;
 
@@ -24,6 +24,9 @@ const NEXT: Record<string, string[]> = {
   balance: ["txns", "fd"], txn_history: ["dispute", "balance"], fd: ["rate", "emi"], loan_emi: ["ccbill", "fd"], credit_card: ["controls", "emi"],
   summary: ["emi", "block"], card_block: ["human", "balance"], card_controls: ["block", "txns"], kb: ["documents", "balance"], unknown: ["balance", "zero"],
 };
+
+/** "Say that again" and "slower": possible at any moment of a call. */
+export const habits = (lang: Lang) => REPLIES.habits.map((r) => r[lang]);
 
 /** What makes sense to say next, given what Vaani is waiting for. */
 export function suggest(st: { auth_step?: string | null; pending?: string | null; slot?: string | null; offer?: string | null } | null, lang: Lang, intent: string): Suggestion[] {

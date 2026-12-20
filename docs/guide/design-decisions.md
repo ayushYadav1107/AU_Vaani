@@ -26,7 +26,7 @@ The choices that shaped the project, what else was considered, and what each one
 | Unusual phrasing | Asks again, or asks the model | Better |
 | Works without internet | Yes | No |
 
-**Cost:** the rules need upkeep, and they miss phrasings a model would catch. On new sentences they understood 32 of 42.
+**Cost:** the rules need upkeep, and they miss phrasings a model would catch. On new sentences they understood 32 of 42. With a free LLM behind them it was [42 of 42](../../benchmark/README.md#what-a-free-llm-adds), while the LLM alone got 40 and was sure of itself both times it was wrong. Putting the bank's rules in a prompt instead of code was [tested too](../../benchmark/README.md#the-same-attack-on-two-bots).
 
 ## Keypad for identity, never speech
 

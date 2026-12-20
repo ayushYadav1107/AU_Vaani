@@ -21,7 +21,7 @@ A browser's speech recogniser listens in one language only. Set to Hindi, it wri
 ```mermaid
 flowchart LR
   mic([I lost my<br/>debit card]) --> en[English recogniser]
-  mic --> hi[Hindi recogniser]
+  mic --> hi[Hindi recogniser,<br/>also for Rajasthani]
   mic --> gu[Gujarati recogniser]
   en -->|I lost my debit card| pick{{Which one<br/>makes sense?}}
   hi -->|ई लॉस्ट माय डेबिट कार्ड| pick
@@ -67,6 +67,14 @@ The first two new figures are the median of five fresh starts each, the last one
 
 Edge has a Gujarati voice, Chrome usually doesn't. Gujarati and Devanagari letters are arranged in the same order in Unicode, so the sentence can be rewritten letter by letter and read aloud by the Hindi voice. It sounds like Gujarati with a Hindi accent. The screen always shows Gujarati script.
 
+## Rajasthani without recognition or a voice
+
+No browser offers Rajasthani. It is written in Devanagari like Hindi, so the Hindi recogniser writes it down and the Hindi voice reads the replies. Two limits follow. The recogniser may turn a Rajasthani word into the nearest Hindi one, which Vaani usually still understands, and the voice has a Hindi accent. Say "speak in Rajasthani" to make sure she answers in it.
+
+## Speaking speed
+
+"Slower, please" lowers the speed to 80%, then 60%. "Faster" raises it by the same step, up to 120%. It lasts for the call.
+
 ## What was tested
 
 | Tested in Chrome with computer-generated English speech as the microphone | Result |
@@ -75,7 +83,7 @@ Edge has a Gujarati voice, Chrome usually doesn't. Gujarati and Devanagari lette
 | Interrupting Vaani while she speaks | She stopped and heard the sentence, 6 of 6 times |
 | Several turns after a single click | Worked |
 
-Hindi and Gujarati speech, accents, noise and echo from loudspeakers haven't been measured. The choice between languages is also covered by 13 written cases in `tests/test_speech.py`.
+Hindi, Rajasthani and Gujarati speech, accents, noise and echo from loudspeakers haven't been measured. The choice between languages is also covered by 13 written cases in `tests/test_speech.py`.
 
 ## Privacy
 

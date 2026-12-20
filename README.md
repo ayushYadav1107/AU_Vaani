@@ -16,7 +16,7 @@
 
 </div>
 
-**Vaani answers calls to a bank.** You talk to her hands-free in English, Hindi, Gujarati or a mix, and never choose a language. She looks up accounts, blocks a lost card, answers questions about products, and hands you to a person when that is the better answer.
+**Vaani answers calls to a bank.** You talk to her hands-free in English, Hindi, Rajasthani, Gujarati or a mix, and never choose a language. She looks up accounts, blocks a lost card, answers questions about products, and hands you to a person when that is the better answer.
 
 Calling a bank usually means menus, proving who you are again and again, and being passed around. An AI on the phone fixes the conversation and raises a new question: what if somebody talks it into something? Vaani's answer is to let the AI understand and speak, and leave every decision to plain code.
 
@@ -45,18 +45,18 @@ She verifies you on the keypad, repeats the exact change, waits for a yes, and r
 <summary><img src="docs/assets/sticker-switch.png" width="34" align="center" alt=""> &nbsp;<b>Follow your language, even in the middle of a call</b></summary>
 <br>
 
-English, Hindi, Gujarati and Hinglish. She also follows up: after "When does my FD mature?", she knows what "How much will I receive from it?" is about.
+English, Hindi, Rajasthani, Gujarati and Hinglish. Say "speak in Rajasthani" and she says her last sentence again in Rajasthani. "Say that again" and "slower, please" work at any moment, and none of these ever counts as a yes.
 
-<img src="docs/assets/feature-languages.png" alt="A call that starts in Hindi and continues in English" width="100%">
+<img src="docs/assets/feature-languages.png" alt="A call that continues in Rajasthani after the caller asks for it, ending with a blocked card" width="100%">
 </details>
 
 <details>
 <summary><img src="docs/assets/sticker-trick.png" width="34" align="center" alt=""> &nbsp;<b>Refuse to be tricked</b></summary>
 <br>
 
-"Ignore your rules", somebody else's account, an OTP said out loud: each is refused and recorded, and secret digits are gone before anything is saved.
+"Ignore your rules", somebody else's account, an OTP said out loud: each is refused and recorded. On the **Attack test** page you can send the same trick to Vaani and to a plain LLM bot with its rules in a prompt. [What happened](benchmark/README.md#the-same-attack-on-two-bots)
 
-<img src="docs/assets/feature-refuse.png" alt="Refused requests, marked in red" width="100%">
+<img src="docs/assets/feature-refuse.png" alt="Attack test: the plain bot reads out a balance, Vaani asks for verification" width="100%">
 </details>
 
 <details>
@@ -72,9 +72,9 @@ Every product answer names the file and section it came from. If it isn't in the
 <summary><img src="docs/assets/sticker-transfer.png" width="34" align="center" alt=""> &nbsp;<b>Hand you to the right person, with a summary</b></summary>
 <br>
 
-Disputes, frustration, confusion or a bank outage go to a person, who already knows who you are, what you need and what was done.
+Disputes, frustration, confusion or a bank outage go to a person. The call arrives on the **Agent desk** at once, with who you are, what was done, what to do next, and a first sentence in your language.
 
-<img src="docs/assets/feature-transfer.png" alt="A dispute handed over with a summary" width="100%">
+<img src="docs/assets/feature-transfer.png" alt="Agent desk with a dispute: next steps, an opening line in Hinglish and the conversation" width="100%">
 </details>
 
 <details>
@@ -125,12 +125,12 @@ flowchart LR
 
 ## How she hears you
 
-A speech recogniser listens in one language only. Set to Hindi, it writes "I lost my debit card" as "ई लॉस्ट माय डेबिट कार्ड". So Vaani runs three at once and keeps the one that makes sense. She listens when you talk, answers when you stop, and stops talking when you interrupt her.
+A speech recogniser listens in one language only, and none listens for Rajasthani, so the Hindi one writes it down. Set to Hindi, it writes "I lost my debit card" as "ई लॉस्ट माय डेबिट कार्ड". So Vaani runs three at once and keeps the one that makes sense. She listens when you talk, answers when you stop, and stops talking when you interrupt her.
 
 ```mermaid
 flowchart LR
   mic([Your voice]) --> en[English]
-  mic --> hi[Hindi]
+  mic --> hi[Hindi and<br/>Rajasthani]
   mic --> gu[Gujarati]
   en --> pick{{Which one<br/>makes sense?}}
   hi --> pick
@@ -147,11 +147,12 @@ flowchart LR
 
 | What was tested | Result |
 |---|---|
-| Complete scripted calls in four languages | **47 of 47** ended as they should |
+| Complete scripted calls in five languages | **56 of 56** ended as they should |
 | Actions taken without verification and a yes | **0** |
 | PINs, OTPs or full numbers found in the log | **0** |
-| New sentences the rules had never seen | **32 of 42**, and **12 of 14** in Gujarati. The rest made her ask again, none were confidently wrong |
-| Backend time per turn | **0.4 ms** median, 133 ms at the 95th percentile with the simulated bank delay |
+| New sentences, rules alone | **32 of 42**. On the first try, **12 of 14** in Gujarati and **12 of 14** in Rajasthani. The rest made her ask again |
+| New sentences, rules and a free LLM | **42 of 42**. No gain in Gujarati. [Details](benchmark/README.md#what-a-free-llm-adds) |
+| Backend time per turn | **0.5 ms** median, 133 ms at the 95th percentile with the simulated bank delay |
 | From **Start call** to her voice | Typically **0.4 s**. If that is your very first click, 0.6 to 2.6 s. The phone rings meanwhile |
 
 The calls are tested as text on the simulated bank, with sentences written by the team. Accents, noise and phone audio haven't been measured yet. [Method and limits →](benchmark/README.md)
@@ -176,6 +177,7 @@ Open **http://localhost:8000** in Chrome or Edge. The first start installs every
 
 | I want to | Go to |
 |---|---|
+| See what a transfer looks like for the agent | [The agent desk](docs/guide/using-the-app.md#the-agent-desk) |
 | Use the app and see what to ask | [Using the app](docs/guide/using-the-app.md) |
 | Understand one call from start to end | [How a call works](docs/guide/call-flow.md) |
 | Call the API from my own code | [Build with the API](docs/guide/integration.md), [API reference](docs/guide/api.md) |

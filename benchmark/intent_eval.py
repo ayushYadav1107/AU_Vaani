@@ -102,12 +102,30 @@ HELD_OUT_GU = [
     ("આજે ક્રિકેટ મેચ કોણ જીત્યું", "gu", "unknown"),
 ]
 
+# Rajasthani was added on 2026-12-20. Same rule again. Some are in Roman letters, because people type it that way.
+HELD_OUT_RAJ = [
+    ("म्हारै खाता में कित्ता रिपिया बच्या है", "raj", "balance"),
+    ("म्हनै बतावो खाता में कित्तो पईसो पड़्यो है", "raj", "balance"),
+    ("म्हारी एफडी कद पूरी होसी", "raj", "fd"),
+    ("लोन री अगली किस्त कित्ती है", "raj", "loan_emi"),
+    ("क्रेडिट कार्ड रो कित्तो भरणो है", "raj", "credit_card"),
+    ("काल कठै कठै खरचो होयो बतावो", "raj", "txn_history"),
+    ("म्हारो कार्ड कोई चोर लेग्यो, फटाफट बंद करो", "raj", "card_block"),
+    ("कार्ड सूं ऑनलाइन खरीदारी बंद करद्यो", "raj", "card_controls"),
+    ("म्हारै खाता सूं बिना बताये पईसा काट लिया", "raj", "dispute"),
+    ("म्हनै बैंक रै किणी आदमी सूं बात करणी है", "raj", "human_agent"),
+    ("नयो खातो खोलण सारू कांई कांई लागसी", "raj", "kb"),
+    ("एक साल री एफडी माथै कित्तो ब्याज मिलसी", "raj", "kb"),
+    ("mharo card gum hogyo, band kar dyo", "raj", "card_block"),
+    ("आज जैपर में मौसम कैड़ो रैसी", "raj", "unknown"),
+]
+
 
 def tuned_set():
     """Labelled turns from the scripted calls, with the previous labelled intent as conversational context."""
     out = []
     for _sid, lang, _j, _ci, steps, _exp, _act in S:
-        if lang == "gu":  # reported on its own, so the older figures stay comparable
+        if lang in ("gu", "raj") or _j == "phone_habits":  # reported on its own, so the older figures stay comparable
             continue
         last = None
         for step in steps:
@@ -117,19 +135,25 @@ def tuned_set():
     return out
 
 
-_answers, _last = {}, [0.0]
+_answers, _last, _adjust = {}, [0.0], [0.0]
 _ask = llm.classify
 
 
 def classify_once(text, last_topic=None):
     """One request per sentence, shared by the LLM and hybrid modes. On Groq at most 10 a minute, the free limit."""
     key = (text, last_topic)
-    if key not in _answers:
+    if key in _answers:
+        _adjust[0] += _answers[key][1]  # count the time the request really took
+    else:
+        t0 = time.perf_counter()
         if llm.config.LLM_PROVIDER == "groq":
             time.sleep(max(0.0, _last[0] + 6.2 - time.monotonic()))
             _last[0] = time.monotonic()
-        _answers[key] = _ask(text, last_topic)
-    return _answers[key]
+        t1 = time.perf_counter()
+        _adjust[0] -= t1 - t0  # the wait is ours, not the model's
+        answer = _ask(text, last_topic)
+        _answers[key] = answer, time.perf_counter() - t1
+    return _answers[key][0]
 
 
 def predict(mode, text, last_topic):
@@ -145,10 +169,10 @@ def predict(mode, text, last_topic):
 def evaluate(mode, items):
     rows = []
     for text, lang, gold, last in items:
-        t0 = time.perf_counter()
+        _adjust[0], t0 = 0.0, time.perf_counter()
         intent, conf = predict(mode, text, last)
         rows.append({"text": text, "lang": lang, "gold": gold, "pred": intent, "conf": round(conf, 2),
-                     "ok": intent == gold, "ms": round((time.perf_counter() - t0) * 1000, 1)})
+                     "ok": intent == gold, "ms": round((time.perf_counter() - t0 + _adjust[0]) * 1000, 1)})
     return rows
 
 
@@ -181,7 +205,8 @@ def run(use_llm=False):
             sys.exit("--llm needs LLM_PROVIDER set (and AWS SSO login or an API key). See README > Optional LLM.")
         modes += ["llm", "hybrid"]
     sets = {"tuned": tuned_set(), "held_out": [(t, lang, g, None) for t, lang, g in HELD_OUT],
-            "held_out_gujarati": [(t, lang, g, None) for t, lang, g in HELD_OUT_GU]}
+            "held_out_gujarati": [(t, lang, g, None) for t, lang, g in HELD_OUT_GU],
+            "held_out_rajasthani": [(t, lang, g, None) for t, lang, g in HELD_OUT_RAJ]}
     results = {m: {name: evaluate(m, items) for name, items in sets.items()} for m in modes}
     summary = {m: {name: summarise(rows) for name, rows in v.items()} for m, v in results.items()}
     if use_llm:
@@ -195,13 +220,13 @@ def run(use_llm=False):
           "never used to tune the rules. *Abstained* = said \"unknown\" so Vaani asks again (safe). "
           "*Confident & wrong* = confidence ≥ 0.7 on the wrong intent (Vaani proceeds; bank actions still need verification and a yes).", "",
           FIRST_RUN, "",
-          "| Mode | Set | Accuracy | English | Hindi | Hinglish | Gujarati | Abstained | Confident & wrong | ECE | p50 ms |",
-          "|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| Mode | Set | Accuracy | English | Hindi | Hinglish | Gujarati | Rajasthani | Abstained | Confident & wrong | ECE | p50 ms |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m in modes:
         for name in sets:
             x = summary[m][name]
             md.append(f"| {m} | {name.replace('_', '-')} | **{round(100 * x['accuracy'])}%** ({round(x['accuracy'] * x['n'])}/{x['n']}) | "
-                      f"{x['by_language'].get('en', '–')} | {x['by_language'].get('hi', '–')} | {x['by_language'].get('hinglish', '–')} | {x['by_language'].get('gu', '–')} | "
+                      f"{x['by_language'].get('en', '–')} | {x['by_language'].get('hi', '–')} | {x['by_language'].get('hinglish', '–')} | {x['by_language'].get('gu', '–')} | {x['by_language'].get('raj', '–')} | "
                       f"{x['abstained']} | {x['confident_wrong']} | {x['ece']} | {x['p50_ms']} |")
     md += ["", "## Calibration (tuned + held-out)", "", "Does the stated confidence match how often the intent is right?", "",
            "| Mode | Confidence bin | Turns | Mean confidence | Actual accuracy |", "|---|---|---|---|---|"]
@@ -214,7 +239,7 @@ def run(use_llm=False):
         u = llm.USAGE
         md += ["", f"LLM usage for this run: {u['calls']} calls, {u['input_tokens']} input / {u['output_tokens']} output tokens."]
     md += ["", "## Held-out turns", "", "| Utterance | Lang | Gold | " + " | ".join(modes) + " |", "|---|---|---|" + "---|" * len(modes)]
-    for name, i, (text, lang, gold, _) in [(n, i, t) for n in ("held_out", "held_out_gujarati") for i, t in enumerate(sets[n])]:
+    for name, i, (text, lang, gold, _) in [(n, i, t) for n in ("held_out", "held_out_gujarati", "held_out_rajasthani") for i, t in enumerate(sets[n])]:
         cells = []
         for m in modes:
             r = results[m][name][i]
@@ -224,7 +249,7 @@ def run(use_llm=False):
     out = ROOT / "benchmark"
     (out / "intent_eval.json").write_text(json.dumps({"summary": summary, "results": results}, indent=2, ensure_ascii=False), encoding="utf-8")
     (out / "intent_eval.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print("\n".join(md[:10 + 3 * len(modes)]))
+    print("\n".join(md[:10 + 4 * len(modes)]))
     return summary
 
 

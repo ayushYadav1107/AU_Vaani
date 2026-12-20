@@ -80,6 +80,7 @@ function Operation({ e, callId, setCallId }: { e: Endpoint; callId: string; setC
       const data = await res.json();
       setOut({ status: res.status, ms: Math.round(performance.now() - t0), text: pretty(data) });
       if (e.path === "/api/call/start" && data.call_id) setCallId(data.call_id);
+      if (e.path === "/api/desk" && data[0]) setCallId(data[0].call_id);  // only a transferred call can be taken
     } catch { setOut({ error: "No answer from the server. Is it running?" }); } finally { setBusy(false); }
   }
 
@@ -93,7 +94,7 @@ function Operation({ e, callId, setCallId }: { e: Endpoint; callId: string; setC
         <div className="prose"><div className="table"><table>
           <thead><tr><th>Input</th><th>Where</th><th>Type</th><th>Description</th></tr></thead>
           <tbody>
-            {e.params.map((p) => <tr key={p.name}><td><code>{p.name}</code></td><td>{p.in}</td><td>{p.schema.type}</td><td>{p.name === "call_id" ? "Required. The ID from Start a call." : `Optional. Default ${String(p.schema.default)}.`}</td></tr>)}
+            {e.params.map((p) => <tr key={p.name}><td><code>{p.name}</code></td><td>{p.in}</td><td>{p.schema.type}</td><td>{p.name === "call_id" ? `Required. The ID from ${e.path.startsWith("/api/desk") ? "List transfers" : "Start a call"}.` : `Optional. Default ${String(p.schema.default)}.`}</td></tr>)}
             {e.fields.map((f) => <tr key={f.name}><td><code>{f.name}</code></td><td>body</td><td>{f.type}</td><td>{f.required ? "Required. " : "Optional. "}<span dangerouslySetInnerHTML={{ __html: md.parseInline(f.description) as string }} /></td></tr>)}
           </tbody></table></div></div>
       )}
@@ -102,7 +103,7 @@ function Operation({ e, callId, setCallId }: { e: Endpoint; callId: string; setC
         <div className="min-w-0 rounded-xl border border-line bg-subtle p-4">
           <p className="mb-3 text-[14px] font-semibold">Try it</p>
           <div className="space-y-3">
-            {needsCall && <label className="block text-[13px] text-fg-2">call_id<input value={callId} onChange={(ev) => setCallId(ev.target.value.trim())} placeholder="Send Start a call first, or paste an ID" className={cx(input, "mt-1 h-9")} /></label>}
+            {needsCall && <label className="block text-[13px] text-fg-2">call_id<input value={callId} onChange={(ev) => setCallId(ev.target.value.trim())} placeholder={`Send ${e.path.startsWith("/api/desk") ? "List transfers" : "Start a call"} first, or paste an ID`} className={cx(input, "mt-1 h-9")} /></label>}
             {e.params.filter((p) => p.in === "query").map((p) => <label key={p.name} className="flex items-center gap-2.5 text-[13.5px] text-fg-2"><input type="checkbox" className="switch" checked={!!query[p.name]} onChange={(ev) => setQuery({ ...query, [p.name]: ev.target.checked })} />{p.name}</label>)}
             {e.body && <label className="block text-[13px] text-fg-2">Body<textarea value={body} onChange={(ev) => setBody(ev.target.value)} spellCheck={false} rows={Math.min(8, body.split("\n").length + 1)} className={cx(input, "mt-1 block resize-y py-2 leading-relaxed")} /></label>}
             <button data-send onClick={send} disabled={busy || (needsCall && !callId)} className={btn.primary}><Play className="size-3.5" />{busy ? "Sending…" : "Send request"}</button>

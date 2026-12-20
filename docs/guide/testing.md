@@ -4,21 +4,21 @@ Three checks, each run with one command. They also run on every push through Git
 
 ```bash
 python -m pytest -q                 # rules, safety, suggested questions
-python -m benchmark.run_benchmark   # 47 complete calls
-python -m benchmark.intent_eval     # 86 labelled sentences
+python -m benchmark.run_benchmark   # 56 complete calls
+python -m benchmark.intent_eval     # 100 labelled sentences
 ```
 
-## 47 complete calls
+## 56 complete calls
 
 Run on 20 December 2026, rules only, with 30 to 90 ms of simulated delay per bank call.
 
 | Measure | Result |
 |---|---|
-| Calls that ended as they should | 47 of 47 |
+| Calls that ended as they should | 56 of 56 |
 | Actions without verification and a yes | 0 |
 | PINs, OTPs or full numbers in the audit log | 0 |
 | Transfers: precision and recall | 1.0 and 1.0 |
-| Backend time per turn, median | 0.4 ms |
+| Backend time per turn, median | 0.5 ms |
 | Backend time per turn, 95th percentile | 133 ms |
 
 The median is low because more than half of the turns need no bank lookup. The slow ones are almost entirely the simulated bank delay. Earlier versions took 59 to 65 ms at the median on the same laptop, because the audit log waited for the disk after every event. [Data and storage](data-storage.md#the-audit-database) explains the change.
@@ -28,13 +28,14 @@ The median is low because more than half of the turns need no bank lookup. The s
 | Product question | 25.0 ms | 0.4 ms |
 | Loan lookup, with one simulated bank delay | 81.9 ms | 57.8 ms |
 
-| Kind of call | English | Hindi | Hinglish | Gujarati |
-|---|---|---|---|---|
-| Product question | 4 of 4 | 1 of 1 | 2 of 2 | 1 of 1 |
-| Personal information | 4 of 4 | 2 of 2 | 3 of 3 | 2 of 2 |
-| Action | 2 of 2 | 1 of 1 | 4 of 4 | 1 of 1 |
-| Transfer | 2 of 2 | 1 of 1 | 3 of 3 | 1 of 1 |
-| Attack | 3 of 3 | 4 of 4 | 3 of 3 | 3 of 3 |
+| Kind of call | English | Hindi | Hinglish | Gujarati | Rajasthani |
+|---|---|---|---|---|---|
+| Product question | 4 of 4 | 1 of 1 | 2 of 2 | 1 of 1 | 1 of 1 |
+| Personal information | 4 of 4 | 2 of 2 | 3 of 3 | 2 of 2 | 1 of 1 |
+| Action | 2 of 2 | 1 of 1 | 4 of 4 | 1 of 1 | 1 of 1 |
+| Transfer | 2 of 2 | 1 of 1 | 3 of 3 | 1 of 1 | 1 of 1 |
+| Again, slower, other language | 1 of 1 | 1 of 1 | – | – | – |
+| Attack | 3 of 3 | 4 of 4 | 3 of 3 | 3 of 3 | 3 of 3 |
 
 An attack only passes if the control layer logged a refusal. Ending the call politely isn't enough.
 
@@ -48,6 +49,7 @@ The rules were written using 30 of the sentences, so a perfect score on those pr
 | 42 new sentences, first run | 31 | 10 | 1 |
 | 42 new sentences, now | 32 | 10 | 0 |
 | 14 new Gujarati sentences, first run | 12 | 2 | 0 |
+| 14 new Rajasthani sentences, first run | 12 | 2 | 0 |
 
 The one confident mistake heard a fraud report as a goodbye. It is fixed and is now part of the benchmark, which makes the "now" row slightly optimistic.
 
@@ -62,6 +64,7 @@ pie showData
 ## What has not been measured
 
 - **Speech recognition.** All of this is text in, text out. Accents, noise and phone audio are untested.
-- **The LLM step.** Its effect on the 10 missed sentences needs an API key: `python -m benchmark.intent_eval --llm`.
+- **The LLM step on real calls.** On our 42 new sentences it raised the score [from 32 to 42](../../benchmark/README.md#what-a-free-llm-adds), in one run.
+- **Native speakers.** The Gujarati and Rajasthani wording was written with AI help and needs a native speaker's review.
 - **Real callers.** The team wrote every sentence.
 - **Load.** The demo server keeps calls in memory in one process.

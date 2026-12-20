@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { BarChart3, BookOpen, ChevronRight, House, Phone, PhoneCall } from "lucide-react";
+import { BarChart3, BookOpen, ChevronRight, Headphones, House, Phone, PhoneCall, ShieldAlert } from "lucide-react";
 
 // ---------------------------------------------------------------- API + shared types
 export async function api<T = any>(path: string, body?: unknown): Promise<T> {
@@ -14,11 +14,11 @@ export type Ev = { kind: string; label: string; status: string; detail: Record<s
 export const INTENT: Record<string, string> = {
   balance: "Balance", kb: "Product question", fd: "Fixed deposit", loan_emi: "Loan EMI", credit_card: "Credit card dues", txn_history: "Recent transactions",
   summary: "Account summary", card_block: "Block a card", card_controls: "Card controls", dispute: "Dispute or fraud", human_agent: "Wants a person", unknown: "Not understood",
-  affirm: "Yes", deny: "No", greet: "Greeting", goodbye: "Goodbye", LLM: "Understood by the LLM",
+  affirm: "Yes", deny: "No", greet: "Greeting", goodbye: "Goodbye", repeat: "Say it again", slower: "Speak slower", faster: "Speak faster", hold: "Wait a moment", language: "Change language", LLM: "Understood by the LLM",
 };
 /** "card_block / details · confidence 0.90" -> "Block a card" */
 export const intentName = (label: string) => { const key = label.split(" ")[0]; return INTENT[key] ?? key; };
-export const LANG: Record<string, string> = { en: "English", hi: "Hindi", hinglish: "Hinglish", gu: "Gujarati" };
+export const LANG: Record<string, string> = { en: "English", hi: "Hindi", hinglish: "Hinglish", gu: "Gujarati", raj: "Rajasthani" };
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 export const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
@@ -106,10 +106,12 @@ function Logo() {
   );
 }
 
-const NAV = [
+const NAV: { href: string; label: string; icon: typeof House; wide?: boolean }[] = [
   { href: "/", label: "Home", icon: House },
   { href: "/call", label: "Live call", icon: PhoneCall },
+  { href: "/desk", label: "Agent desk", icon: Headphones },
   { href: "/dashboard", label: "Dashboard", icon: BarChart3 },
+  { href: "/attack-test", label: "Attack test", icon: ShieldAlert, wide: true },
   { href: "/docs", label: "Docs", icon: BookOpen },
 ];
 
@@ -121,16 +123,16 @@ export function Nav({ active }: { active: string }) {
         <Logo /><span className="hidden trim font-display text-[18px] font-semibold sm:block">AU Vaani</span>
       </a>
       <nav id="mainnav" aria-label="Main" className="flex h-full items-stretch">
-        {NAV.map(({ href, label, icon: Icon }) => (
+        {NAV.map(({ href, label, icon: Icon, wide }) => (
           <a key={href} href={href} aria-label={label} aria-current={active === href ? "page" : undefined}
-            className={cx("relative flex flex-col items-center justify-center gap-1 px-2 text-[11px] leading-none transition-colors md:flex-row md:gap-2 md:px-3 md:text-[14px]",
+            className={cx("relative flex-col items-center justify-center gap-1 px-1.5 text-[11px] leading-none whitespace-nowrap transition-colors sm:px-2 md:flex-row", wide ? "hidden md:flex" : "flex", "md:gap-2 md:px-3 md:text-[14px]",
               active === href ? "font-medium text-white after:absolute after:inset-x-2 md:after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t after:bg-ember" : "text-on-ink-2 hover:text-white")}>
             <Icon className="size-4" strokeWidth={1.8} /><span>{label}</span>
           </a>
         ))}
       </nav>
       <div className="ml-auto flex items-center gap-4">
-        <span className="hidden text-[12.5px] text-on-ink-2 lg:inline">Prototype. Simulated bank, synthetic customers.</span>
+        <span className="hidden text-[12.5px] text-on-ink-2 xl:inline">Prototype. Simulated bank, synthetic customers.</span>
         {active !== "/call" && <a href="/call" className={btn.call}><Phone className="size-4" /><span className="sr-only sm:not-sr-only">Start a call</span></a>}
       </div>
     </header>

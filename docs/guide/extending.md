@@ -103,7 +103,7 @@ Anything that changes something takes more steps, because each one is a safeguar
 
 ## Adding a language
 
-Gujarati was added this way. [`backend/gujarati.py`](../../backend/gujarati.py) holds its replies and words in one file and is a good template.
+Gujarati and Rajasthani were added this way. [`backend/gujarati.py`](../../backend/gujarati.py) is the template for a language with its own script, [`backend/rajasthani.py`](../../backend/rajasthani.py) for one that shares a script and is told apart by its words.
 
 1. **Replies:** add the language's code to every entry in `backend/responses.py`. Missing entries fall back to English, so you can go step by step.
 2. **Detection:** teach `detect_language` in `backend/nlu.py` to recognise it. A language with its own script is easiest.

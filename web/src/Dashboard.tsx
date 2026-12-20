@@ -15,7 +15,7 @@ const REASON: Record<string, string> = {
 const OUTCOME: Record<string, [string, Tone]> = { resolved: ["Resolved", "ok"], transferred: ["Transferred", "warn"], ended: ["Ended", "neutral"], in_progress: ["In progress", "info"] };
 const KIND: Record<string, string> = {
   caller: "Caller", bot: "Vaani", nlu: "NLU", dialog: "Dialogue", auth: "Auth", control: "Control", tool: "Bank API", confirm: "Confirm",
-  action: "Action", kb: "Knowledge", escalation: "Transfer", dtmf: "Keypad", redaction: "Redaction", lang: "Language", system: "System",
+  action: "Action", kb: "Knowledge", escalation: "Transfer", dtmf: "Keypad", redaction: "Redaction", lang: "Language", system: "System", desk: "Agent",
 };
 /** "14:25" today, "19 Dec, 14:25" on other days */
 function when(ts: number) {
@@ -82,7 +82,7 @@ export default function Dashboard() {
   }, []);
 
   // The conversation view keeps the words, the keypad, anything refused and the hand-over.
-  const inView = (ev: any) => view === "all" || ["caller", "bot", "dtmf", "escalation", "action"].includes(ev.kind) || ev.status === "blocked";
+  const inView = (ev: any) => view === "all" || ["caller", "bot", "dtmf", "escalation", "action", "desk"].includes(ev.kind) || ev.status === "blocked";
   const e = s?.effort, a = e?.assumptions;
   const [title, detailLine] = s ? headline(s) : ["Loading…", ""];
   const mood: Mood = !s || sample ? "thinking" : s.live.length ? "listening" : s.total_calls ? "idle" : "asleep";

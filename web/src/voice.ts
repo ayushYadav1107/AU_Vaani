@@ -45,6 +45,7 @@ export class Voice {
   private ringing: { stop: () => void } | null = null;
   private utter = 0;
   interruptible = true;
+  pace = 1;                // speaking speed the caller asked for
 
   constructor(h: Handlers) { this.h = h; }
   set handlers(h: Handlers) { this.h = h; }
@@ -68,7 +69,7 @@ export class Voice {
     const id = ++this.utter;
     const { say, voice, tag } = spoken(text, lang);
     const u = new SpeechSynthesisUtterance(say);
-    u.voice = voice; u.lang = tag; u.rate = 1.04;
+    u.voice = voice; u.lang = tag; u.rate = 1.04 * this.pace;
     let begun = false, over = false;
     const finish = () => {
       if (over || id !== this.utter) return;
@@ -82,7 +83,7 @@ export class Voice {
     };
     u.onend = u.onerror = finish;
     const keep = setInterval(() => { if (speechSynthesis.speaking) { speechSynthesis.pause(); speechSynthesis.resume(); } }, 10_000);  // Chrome's online voices stop after about 15 s otherwise
-    const limit = setTimeout(finish, 9_000 + say.length * 110);  // some voices never report the end
+    const limit = setTimeout(finish, 9_000 + (say.length * 110) / this.pace);  // some voices never report the end
     speechSynthesis.speak(u);
   }
 
@@ -224,8 +225,8 @@ function pickVoice(tag: string): SpeechSynthesisVoice | null {
   return [...pool].sort((a, b) => score(a) - score(b))[0] ?? null;
 }
 
-const RUPEES: Record<string, string> = { hi: "रुपये ", gu: "રૂપિયા " };
-/** Which voice, and what to give it. Few browsers have a Gujarati voice. The two scripts are laid out in the same order in
+const RUPEES: Record<string, string> = { hi: "रुपये ", gu: "રૂપિયા ", raj: "रिपिया " };
+/** Which voice, and what to give it. No browser has a Rajasthani voice; it is written in Devanagari, so the Hindi one reads it. Few browsers have a Gujarati voice. The two scripts are laid out in the same order in
  *  Unicode, so Gujarati can be written in Devanagari letter by letter and read by the Hindi voice. */
 export function spoken(text: string, lang: string) {
   const t = text.replace(/₹/g, RUPEES[lang] ?? "rupees ");

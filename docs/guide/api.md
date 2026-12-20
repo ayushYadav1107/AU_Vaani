@@ -39,11 +39,13 @@ sequenceDiagram
 |---|---|---|
 | `call_id` | string | Use it in every later request |
 | `reply` | string | What Vaani says |
-| `lang` | `en`, `hi`, `hinglish` | Language of the reply. Choose the voice with it |
+| `lang` | `en`, `hi`, `hinglish`, `gu`, `raj` | Language of the reply. Choose the voice with it |
 | `state.auth` | `unverified`, `verified`, `locked` | Whether the caller has proved who they are |
 | `state.auth_step` | `mobile`, `cif` or null | Digits she is waiting for on the keypad |
 | `state.pending` | `auth`, `slot`, `confirm` or null | What she is waiting for |
 | `state.slot` | `account`, `card_kind`, `block_type`, `channels`, `onoff` or null | Which detail she asked about |
+| `state.pace` | number | Speaking speed the caller asked for. 1 is normal |
+| `state.language_asked` | language or null | Set when the caller asked for a language |
 | `state.action_stage` | `proposed`, `confirmed`, `executed`, `verified` or null | Progress of an action |
 | `state.done` | list | What has been completed so far, in words, with reference numbers |
 | `events` | list | Every decision in this turn, in order |

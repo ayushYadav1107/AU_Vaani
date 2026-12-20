@@ -8,6 +8,7 @@ A section may carry ready-to-speak lines, which Vaani prefers over reading raw t
     > hinglish: ...
     > hi: ...
     > gu: ...
+    > raj: ...
 Rates come from kb/rates.csv (product, variant, rate_pct_pa, source).
 """
 import csv
@@ -18,6 +19,7 @@ from dataclasses import dataclass, field
 
 from .config import KB_DIR
 from .gujarati import SYNONYMS as GUJARATI
+from .rajasthani import SYNONYMS as RAJASTHANI
 
 STOP = {"the", "a", "an", "is", "are", "of", "to", "for", "and", "or", "in", "on", "with", "what", "which", "how", "do",
         "does", "can", "i", "me", "my", "you", "your", "it", "this", "that", "be", "kya", "hai", "hain", "ka", "ki", "ke",
@@ -36,6 +38,7 @@ SYNONYMS = {
     "eligible": ["eligibility", "eligible"], "sip": ["sip", "mutual", "fund"], "insurance": ["insurance"],
 }
 SYNONYMS.update(GUJARATI)
+SYNONYMS.update(RAJASTHANI)
 TOKEN = re.compile(r"[a-z0-9]+|[ऀ-ॿ]+|[઀-૿]+")
 
 
@@ -99,7 +102,7 @@ class KnowledgeBase:
             heading, _, body = part.partition("\n")
             spoken, keywords, lines = {}, "", []
             for line in body.splitlines():
-                m = re.match(r"^>\s*(en|hinglish|hi|gu):\s*(.+)$", line.strip())
+                m = re.match(r"^>\s*(en|hinglish|hi|gu|raj):\s*(.+)$", line.strip())
                 if m:
                     spoken[m.group(1)] = m.group(2).strip()
                 elif line.lower().startswith("keywords:"):

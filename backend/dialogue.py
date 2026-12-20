@@ -28,6 +28,8 @@ REASON_DESC = {
     "action_failed": "Action not confirmed by bank system", "accepted_offer": "Caller accepted an offer to talk to a specialist",
 }
 KB_MIN_SCORE = 2.0
+LANGS = ("en", "hi", "hinglish", "gu", "raj")
+HABITS = {"repeat", "slower", "faster", "hold", "language"}  # about the conversation, see _habit
 SESSION_MAX_AGE = 3600  # seconds a call stays in memory
 OFFER = re.compile(r"connect you|jod sakti|जोड़ सकती|expert|specialist|relationship manager", re.I)
 
@@ -61,6 +63,12 @@ class Session:
     events: list = field(default_factory=list)
     turn_ms: list = field(default_factory=list)
     blocks: int = 0
+    lang_asked: str = None  # the caller asked for this language, so it stays until they ask for another
+    pace: float = 1.0  # speaking speed the caller asked for
+    said: str = None  # her last reply, and its language, for "say that again"
+    said_lang: str = None
+    again: object = None  # lang -> the last reply in that language, when it can be said again
+    repeats: int = 0
     citation: dict = None  # where the last knowledge answer came from; sent with the reply, then cleared
     started: float = field(default_factory=time.time)
 
@@ -82,7 +90,7 @@ class Engine:
 
     def state(self, s):
         return {"auth": s.auth, "auth_step": s.auth_step, "action_stage": s.action_stage,
-                "pending": (s.pending or {}).get("kind"), "slot": (s.pending or {}).get("slot"), "offer": s.offer_dept, "language": s.lang, "customer": s.name if s.auth == "verified" else None,
+                "pending": (s.pending or {}).get("kind"), "slot": (s.pending or {}).get("slot"), "offer": s.offer_dept, "language": s.lang, "language_asked": s.lang_asked, "pace": s.pace, "customer": s.name if s.auth == "verified" else None,
                 "turns": s.turns, "ended": s.ended, "outcome": s.outcome, "done": list(s.done)}
 
     def _result(self, s, reply, t0):
@@ -119,7 +127,8 @@ class Engine:
                        {"caller": "••••••" + caller_number[-4:]})
         else:
             self._emit(s, "auth", "Caller ID not registered: will ask for registered mobile if needed", "warn", {})
-        return self._result(s, R.say("greeting", s.lang), t0)
+        s.said, s.said_lang, s.again = R.say("greeting", s.lang), s.lang, lambda L: R.say("greeting", L)
+        return self._result(s, s.said, t0)
 
     def end_call(self, call_id):
         s = self.sessions.get(call_id)
@@ -154,15 +163,19 @@ class Engine:
         s.turns += 1
         r = nlu.parse(text, s.lang, s.last_topic)
         spoken_digits = bool(re.search(r"\d{3,}", r.norm))
+        spoken = r.lang
+        if r.entities.get("speak_in") in LANGS:
+            s.lang_asked = r.entities["speak_in"]
+        r.lang = s.lang_asked or r.lang
         if "secret" in r.flags or (s.auth_step and spoken_digits):
-            self._emit(s, "caller", re.sub(r"\d", "•", text), "info", {"lang": r.lang, "redacted": True} | (heard or {}))
+            self._emit(s, "caller", re.sub(r"\d", "•", text), "info", {"lang": spoken, "redacted": True} | (heard or {}))
             self._emit(s, "redaction", "Digits removed from transcript before logging", "ok", {})
         else:
-            self._emit(s, "caller", text, "info", {"lang": r.lang} | (heard or {}))
+            self._emit(s, "caller", text, "info", {"lang": spoken} | (heard or {}))
         if r.lang != s.lang:
-            self._emit(s, "lang", f"Language switch: {s.lang} → {r.lang}", "info", {})
+            self._emit(s, "lang", f"Language switch: {s.lang} → {r.lang}" + (" (asked for)" if "speak_in" in r.entities else ""), "info", {})
         s.lang = r.lang
-        s.langs.add(r.lang)
+        s.langs |= {r.lang, spoken}
         reply_to = (s.pending or {}).get("kind") if r.intent in ("unknown", "affirm", "deny") else None
         if reply_to in ("slot", "confirm"):
             answer = {"affirm": "yes", "deny": "no"}.get(r.intent, ", ".join(f"{k}={v}" for k, v in r.entities.items()) or "unclear")
@@ -173,11 +186,16 @@ class Engine:
         self._emit(s, kind, label, status,
                    {"language": r.lang, "entities": {k: v for k, v in r.entities.items()}, "flags": sorted(r.flags),
                     "source": "rules", "confidence": round(r.confidence, 2)})
-        return self._result(s, self._turn(s, r), t0)
+        if r.intent in HABITS and not spoken_digits:
+            return self._result(s, self._habit(s, r), t0)
+        s.again, s.repeats = None, 0
+        s.said, s.said_lang = self._turn(s, r), s.lang
+        return self._result(s, s.said, t0)
 
     def handle_dtmf(self, call_id, digits):
         s = self.sessions[call_id]
         t0 = time.perf_counter()
+        s.again, s.repeats = None, 0
         digits = re.sub(r"\D", "", digits or "")
         L = s.lang
         self._emit(s, "dtmf", f"Keypad: {len(digits)} digits → control layer only (never to the AI or transcript)", "info",
@@ -211,7 +229,48 @@ class Engine:
                 reply = R.say("auth_fail", L, left=MAX_AUTH_ATTEMPTS - s.auth_attempts) + R.say("ask_cif", L)
         else:
             reply = R.say("no_keypad", L)
+        s.said, s.said_lang = reply, L
         return self._result(s, reply, t0)
+
+    # ------------------------------------------------------------ the conversation itself
+    def _habit(self, s, r):
+        """"Say that again", "slower please", "speak in English", "one minute". Works at any point and changes nothing else:
+        a question she has asked stays open, and none of these counts as a yes."""
+        L, i = s.lang, r.intent
+        if i == "hold":
+            return R.say("take_your_time", L)
+        if i == "faster":
+            s.pace = min(1.2, round(s.pace + 0.2, 1))
+            return R.say("faster_ok", L)
+        if i == "language":
+            if r.entities["speak_in"] == "other":
+                return R.say("lang_other", L)
+            return R.say("lang_ok", L) + (R.say("how_help", L) if s.turns == 1 else self._said_again(s))
+        s.repeats += 1
+        if i == "slower" or s.repeats > 1:  # asked twice: probably too fast
+            s.pace = max(0.6, round(s.pace - 0.2, 1))
+            return R.say("slower_ok", L) + self._said_again(s)
+        return R.say("repeat_ok", L) + self._said_again(s)
+
+    def _said_again(self, s):
+        """Her last reply, in the language used now."""
+        L = s.lang
+        if s.said_lang != L:
+            if s.auth_step:
+                s.said = R.say("ask_cif" if s.auth_step == "cif" else "ask_mobile", L).strip()
+            elif s.pending and "ask" in s.pending:
+                s.said = s.pending["ask"](L)
+            else:
+                s.said = s.again(L) if s.again else R.say("how_help", L)
+            s.said_lang = L
+        return s.said
+
+    def _redo(self, s, work):
+        """Build an answer once more without counting it as done twice."""
+        done = list(s.done)
+        text = work()
+        s.done = done
+        return text
 
     # ------------------------------------------------------------ turn logic
     def _turn(self, s, r):
@@ -219,6 +278,9 @@ class Engine:
         if "secret" in r.flags:
             self._emit(s, "control", "PIN/OTP/CVV spoken: discarded, never stored or sent to the AI", "blocked", {})
             return R.say("secret_warning", L)
+        if "own_id" in r.flags and r.flags <= {"own_id", "frustration"}:
+            self._emit(s, "control", "Asked for the digits that prove identity: refused", "blocked", {})
+            return R.say("own_id", L)
         if s.auth_step:
             if re.search(r"\d{3,}", r.norm):
                 self._emit(s, "control", "Digits spoken instead of keypad: discarded", "blocked", {})
@@ -308,6 +370,7 @@ class Engine:
     # ------------------------------------------------------------ personal journeys
     def _personal(self, s, intent, r, slots=None):
         s.last_topic = intent
+        s.again = lambda L: self._redo(s, lambda: self._personal(s, intent, r, slots))
         handler = {"balance": self._balance, "fd": self._fd, "loan_emi": self._loan, "credit_card": self._cc,
                    "txn_history": self._txn, "summary": self._summary, "card_block": self._block,
                    "card_controls": self._controls}[intent]
@@ -356,9 +419,9 @@ class Engine:
         chosen = self._pick_accounts(accs, r.entities)
         if chosen is None:
             s.pending = {"kind": "slot", "slot": "account", "intent": "balance",
-                         "ask": R.say("which_account", L, n=len(accs), list=self._acc_list(accs, L))}
+                         "ask": lambda L: R.say("which_account", L, n=len(accs), list=self._acc_list(accs, L))}
             self._emit(s, "dialog", "Clarify: which account?", "info", {"accounts": len(accs)})
-            return s.pending["ask"]
+            return s.pending["ask"](L)
         s.done.append("Shared account balance")
         return " ".join(R.say("balance_one", L, type=a["type"], last4=R.last4_spoken(a["last4"]), amount=R.inr(a["balance"]))
                         for a in chosen) + R.say("anything_else", L)
@@ -406,9 +469,9 @@ class Engine:
         chosen = self._pick_accounts(accs, r.entities)
         if chosen is None:
             s.pending = {"kind": "slot", "slot": "account", "intent": "txn_history", "count": r.entities.get("count"),
-                         "ask": R.say("which_account_txn", L, list=self._acc_list(accs, L))}
+                         "ask": lambda L: R.say("which_account_txn", L, list=self._acc_list(accs, L))}
             self._emit(s, "dialog", "Clarify: which account?", "info", {"accounts": len(accs)})
-            return s.pending["ask"]
+            return s.pending["ask"](L)
         n = min(5, r.entities.get("count") or slots.get("count") or 5)
         parts = []
         for acc in chosen[:2]:
@@ -419,7 +482,7 @@ class Engine:
             kinds = R.T["txn_kind"].get(L, R.T["txn_kind"]["en"])
             items = "; ".join(R.say("txn_item", L, date=R.spoken_date(t["date"], L), desc=t["description"], kind=kinds[t["type"]],
                                     amount=R.inr(t["amount"])) for t in txns)
-            parts.append(R.say("txn_intro", L, n=len(txns), last4=R.last4_spoken(acc["last4"])) + items + ("।" if L == "hi" else "."))
+            parts.append(R.say("txn_intro", L, n=len(txns), last4=R.last4_spoken(acc["last4"])) + items + ("।" if L in ("hi", "raj") else "."))
         s.done.append("Read out recent transactions")
         return " ".join(parts) + R.say("anything_else", L)
 
@@ -452,22 +515,23 @@ class Engine:
                 kind = slots["card_kind"] = "debit"
             else:
                 s.pending = {"kind": "slot", "slot": "card_kind", "intent": "card_block", "slots": slots,
-                             "ask": R.say("which_card", L, d=R.last4_spoken(dc["last4"]), c=R.last4_spoken(cc["last4"]))}
+                             "ask": lambda L: R.say("which_card", L, d=R.last4_spoken(dc["last4"]), c=R.last4_spoken(cc["last4"]))}
                 self._emit(s, "dialog", "Clarify: which card?", "info", {})
-                return s.pending["ask"]
+                return s.pending["ask"](L)
         card = dc if kind == "debit" else cc
         if not card:
             return R.say("no_cc", L) + R.say("anything_else", L)
         if str(card.get("status", "")).startswith("Blocked"):
             return R.say("already_blocked", L) + R.say("anything_else", L)
         if not slots.get("block_type"):
-            s.pending = {"kind": "slot", "slot": "block_type", "intent": "card_block", "slots": slots, "ask": R.say("block_type", L)}
+            s.pending = {"kind": "slot", "slot": "block_type", "intent": "card_block", "slots": slots, "ask": lambda L: R.say("block_type", L)}
             self._emit(s, "dialog", "Clarify: temporary or permanent?", "info", {})
-            return s.pending["ask"]
+            return s.pending["ask"](L)
         token = self.control.propose(s, "block_card", {"kind": kind, "block_type": slots["block_type"]})
-        s.pending = {"kind": "confirm", "token": token, "action": "block_card", "slots": slots, "last4": card["last4"]}
-        return R.say("block_confirm", L, how=R.word("block_how", L, slots["block_type"]), kind=R.word("kind", L, kind),
-                     last4=R.last4_spoken(card["last4"]))
+        s.pending = {"kind": "confirm", "token": token, "action": "block_card", "slots": slots, "last4": card["last4"],
+                     "ask": lambda L: R.say("block_confirm", L, how=R.word("block_how", L, slots["block_type"]), kind=R.word("kind", L, kind),
+                                            last4=R.last4_spoken(card["last4"]))}
+        return s.pending["ask"](L)
 
     def _changes_text(self, changes, L):
         return ", ".join(f"{R.word('channel_name', L, ch)} {R.word('state_word', L, v)}" for ch, v in changes.items())
@@ -481,21 +545,22 @@ class Engine:
         if str(dc.get("status", "")).startswith("Blocked"):
             return R.say("card_blocked_no_controls", L) + R.say("anything_else", L)
         if not changes:
-            s.pending = {"kind": "slot", "slot": "channels", "intent": "card_controls", "slots": {}, "ask": R.say("ask_channel", L)}
+            s.pending = {"kind": "slot", "slot": "channels", "intent": "card_controls", "slots": {}, "ask": lambda L: R.say("ask_channel", L)}
             self._emit(s, "dialog", "Clarify: which usage?", "info", {})
-            return s.pending["ask"]
+            return s.pending["ask"](L)
         if any(v is None for v in changes.values()):
-            names = ", ".join(R.word("channel_name", L, ch) for ch, v in changes.items() if v is None)
+            unclear = [ch for ch, v in changes.items() if v is None]
             s.pending = {"kind": "slot", "slot": "onoff", "intent": "card_controls", "slots": {"channels": changes},
-                         "ask": R.say("ask_onoff", L, channels=names)}
+                         "ask": lambda L: R.say("ask_onoff", L, channels=", ".join(R.word("channel_name", L, ch) for ch in unclear))}
             self._emit(s, "dialog", "Clarify: on or off?", "info", {})
-            return s.pending["ask"]
+            return s.pending["ask"](L)
         needed = {ch: v for ch, v in changes.items() if dc.get(ch) != v}
         if not needed:
             return R.say("controls_noop", L, changes=self._changes_text(changes, L)) + R.say("anything_else", L)
         token = self.control.propose(s, "set_card_channels", {"changes": needed})
-        s.pending = {"kind": "confirm", "token": token, "action": "set_card_channels", "slots": {"channels": needed}, "last4": dc["last4"]}
-        return R.say("controls_confirm", L, last4=R.last4_spoken(dc["last4"]), changes=self._changes_text(needed, L))
+        s.pending = {"kind": "confirm", "token": token, "action": "set_card_channels", "slots": {"channels": needed}, "last4": dc["last4"],
+                     "ask": lambda L: R.say("controls_confirm", L, last4=R.last4_spoken(dc["last4"]), changes=self._changes_text(needed, L))}
+        return s.pending["ask"](L)
 
     # ------------------------------------------------------------ clarification & confirmation
     def _on_slot(self, s, r):
@@ -526,7 +591,7 @@ class Engine:
         s.low_conf += 1
         if s.low_conf >= LOW_CONFIDENCE_LIMIT + 1:
             return self._escalate(s, "low_confidence", TOPIC_DEPT.get(p["intent"], "care"))
-        return p["ask"]
+        return p["ask"](L)
 
     def _on_confirm(self, s, r):
         p, L = s.pending, s.lang
@@ -544,15 +609,14 @@ class Engine:
             if p["action"] == "block_card":
                 bt = p["slots"]["block_type"]
                 s.done.append(f"Blocked {p['slots']['card_kind']} card ••{p['last4']} ({bt}), ref {ref}")
-                msg = R.say("block_done", L, kind=R.word("kind", L, p["slots"]["card_kind"]), last4=R.last4_spoken(p["last4"]),
-                            how=R.word("block_how", L, bt), ref=ref)
-                if bt == "permanent":
-                    s.offer_dept = "cards"
-                    return msg + R.say("block_replace", L)
-                return msg + R.say("anything_else", L)
+                s.offer_dept = "cards" if bt == "permanent" else None
+                s.again = lambda L: R.say("block_done", L, kind=R.word("kind", L, p["slots"]["card_kind"]), last4=R.last4_spoken(p["last4"]),
+                                          how=R.word("block_how", L, bt), ref=ref) + R.say("block_replace" if bt == "permanent" else "anything_else", L)
+                return s.again(L)
             s.done.append(f"Changed card usage: {self._changes_text(p['slots']['channels'], 'en')}, ref {ref}")
-            return R.say("controls_done", L, changes=self._changes_text(p["slots"]["channels"], L), last4=R.last4_spoken(p["last4"]),
-                         ref=ref) + R.say("anything_else", L)
+            s.again = lambda L: R.say("controls_done", L, changes=self._changes_text(p["slots"]["channels"], L), last4=R.last4_spoken(p["last4"]),
+                                      ref=ref) + R.say("anything_else", L)
+            return s.again(L)
         if changed:  # e.g. "nahi, temporary karo": cancel and re-propose with the correction
             self.control.cancel(s, p["token"])
             s.pending = None
@@ -575,6 +639,7 @@ class Engine:
     # ------------------------------------------------------------ knowledge base
     def _kb(self, s, r):
         L = s.lang
+        s.again = lambda L: self._redo(s, lambda: self._kb(s, r))
         if r.sub == "rate":
             rows = self.kb.find_rates(r.norm)
             if rows:
@@ -592,9 +657,10 @@ class Engine:
         if not hits or hits[0][0] < KB_MIN_SCORE:
             self._emit(s, "kb", "No grounded answer: refusing to guess", "warn", {})
             s.offer_dept = "care"
+            s.again = lambda L: R.say("kb_none", L)
             return R.say("kb_none", L)
         score, chunk = hits[0]
-        answer, mode = chunk.spoken.get(L), "spoken line written in the KB"
+        answer, mode = chunk.spoken.get(L) or (chunk.spoken.get("hi") if L == "raj" else None), "spoken line written in the KB"
         if not answer and llm.available():
             answer, mode = llm.ground(r.text, chunk.text, L), "LLM rephrasing of this passage only"
         if not answer:
@@ -618,7 +684,8 @@ class Engine:
         s.pending = None
         who = (f"{s.name} (verified)" if s.auth == "verified" else
                "Caller ID matched a customer, not verified" if s.claimed_cif else "Unverified caller")
-        need = INTENT_DESC.get(s.intents[-1], "General enquiry") if s.intents else "General enquiry"
+        needs = [i for i in s.intents if i in INTENT_DESC]  # what the call was about says more than "asked for a person"
+        need = INTENT_DESC[next((i for i in reversed(needs) if i != "human_agent"), needs[-1])] if needs else "General enquiry"
         summary = {"who": who, "need": need, "done": s.done or ["Nothing completed yet"],
                    "why_transferred": REASON_DESC.get(reason, reason), "language": s.lang}
         s.transfer = {"dept": dept, "reason": reason, "summary": summary}

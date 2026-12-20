@@ -19,13 +19,13 @@ def test_suggested_questions_are_understood_in_every_language():
 
 
 def test_suggested_replies_are_understood_in_every_language():
-    checks = {"affirm": lambda r: r.affirm and not r.deny, "deny": lambda r: r.deny, "goodbye": lambda r: r.intent == "goodbye",
+    checks = {"affirm": lambda r: r.affirm and not r.deny, "deny": lambda r: r.deny, "goodbye": lambda r: r.intent == "goodbye", "repeat": lambda r: r.intent == "repeat", "slower": lambda r: r.intent == "slower",
               "off": lambda r: bool(nlu.OFF.search(r.norm)), "on": lambda r: bool(nlu.ON.search(r.norm)) and not nlu.OFF.search(r.norm),
               "fd_amount": lambda r: (r.intent, r.sub) == ("fd", "amount")}
     bad = []
     for name, replies in DATA["replies"].items():
         for rep in replies:
-            for lang in ("en", "hi", "hinglish", "gu"):
+            for lang in ("en", "hi", "hinglish", "gu", "raj"):
                 r = nlu.parse(rep[lang], lang, "fd" if name == "fd_amount" else None)
                 if not checks.get(rep["expect"], lambda r: rep["expect"] in r.entities)(r) or r.lang != lang:
                     bad.append((name, lang, rep[lang], r.intent, r.entities, r.lang))

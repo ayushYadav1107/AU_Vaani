@@ -32,6 +32,7 @@ Safety flags are found by rules before any model is consulted. Digits are replac
 | `kb` | Product, rate or policy question | no |
 | `dispute` | Fraud, wrong debit, complaint | no, goes to a person |
 | `human_agent` | Wants a person | no |
+| `repeat`, `slower`, `faster`, `hold`, `language` | About the conversation: again, slower, another language | no |
 | `greet`, `goodbye`, `unknown` | Small talk and everything else | no |
 
 ## Languages
@@ -41,9 +42,10 @@ Safety flags are found by rules before any model is consulted. Digits are replac
 | Hindi | More than 30% of the letters are Devanagari | मेरा बैलेंस बताइए |
 | Hinglish | Hindi words in Latin letters, mixed with English | Mera balance kitna hai? |
 | Gujarati | More than 30% of the letters are Gujarati | મારું બેલેન્સ કેટલું છે? |
+| Rajasthani | Words Hindi doesn't have, such as "म्हारो", "कोनी", "कित्तो", in either script | म्हारी एफडी कद पाकसी? |
 | English | English words with few or no Hindi ones | What's my balance? |
 
-One- or two-word answers such as "yes" or "both" keep the language of the conversation, so it doesn't flip by accident.
+One- or two-word answers such as "yes" or "both" keep the language of the conversation, so it doesn't flip by accident. Asking for a language, as in "speak in English", fixes it until you ask for another.
 
 ## Follow-up questions
 

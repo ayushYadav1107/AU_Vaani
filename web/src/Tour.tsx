@@ -8,7 +8,7 @@ const STEPS = [
   { sel: "#composer", title: "Talk, type or use the keypad", body: "Click the microphone to speak (Chrome or Edge), or type. When Vaani needs to verify you, the keypad opens here. The digits she wants are shown under the caller list." },
   { sel: "#flow", title: "See how she reached the answer", body: "After every sentence this strip shows what she understood, whether the control layer allowed it, and which bank call or file the answer came from." },
   { sel: "#details", title: "Check the rules at work", body: "The steps fill in as you verify and confirm. Every decision is listed under Events, and anything she refused is marked in red." },
-  { sel: "#mainnav", title: "Find your way around", body: "The Dashboard keeps a record of each call you make. Docs explains how everything works, with diagrams and an API you can try." },
+  { sel: "#mainnav", title: "Find your way around", body: "When Vaani passes a call to a person, it arrives on the Agent desk. The Dashboard keeps a record of each call. Docs explains how everything works, with diagrams and an API you can try." },
 ];
 
 export default function Tour({ onClose }: { onClose: () => void }) {

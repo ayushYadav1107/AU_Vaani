@@ -10,10 +10,10 @@ import Vaani, { Sticker, type Mood } from "./Character";
 import ChangeCard, { changeFrom, type Change } from "./ChangeCard";
 import Receipt, { makeSlip } from "./Receipt";
 import { ALL, canListen, Voice, type Heard } from "./voice";
-import { GROUPS, PROMPTS, suggest, THINGS, type Lang } from "./prompts";
+import { GROUPS, habits, PROMPTS, suggest, THINGS, type Lang } from "./prompts";
 
 type Caller = { name: string; mobile: string; cif_last4: string; products: string[] };
-type CallState = { language: string; auth: string; auth_step?: string | null; customer?: string | null; action_stage?: string | null; pending?: string | null; slot?: string | null; offer?: string | null; done?: string[] };
+type CallState = { language: string; language_asked?: string | null; pace?: number; auth: string; auth_step?: string | null; customer?: string | null; action_stage?: string | null; pending?: string | null; slot?: string | null; offer?: string | null; done?: string[] };
 type Cite = { file: string; section: string; mode: string; bm25?: number | null; excerpt?: string; provenance?: string };
 type Transfer = { dept: string; summary: { who: string; need: string; done: string[]; why_transferred: string; language: string } };
 type Turn = { events: Ev[]; reply: string; lang: string; latency_ms: number; citation?: Cite | null; state: CallState; transfer?: Transfer | null; ended?: boolean };
@@ -24,7 +24,7 @@ type Item =
   | { kind: "transfer"; t: Transfer };
 
 const SCENARIOS = GROUPS.flatMap((g) => PROMPTS.filter((p) => p.group === g.id).flatMap((p) =>
-  (["en", "hi", "hinglish", "gu"] as Lang[]).map((l) => ({ g: g.title, label: p.title, lang: LANG[l], say: p.say[l] }))));
+  (["en", "hi", "hinglish", "gu", "raj"] as Lang[]).map((l) => ({ g: g.title, label: p.title, lang: LANG[l], say: p.say[l] }))));
 
 /** What the last turn did, in the order it happened. Built only from the events the backend returned. */
 type Step = { name: string; value: string; tone: Tone };
@@ -53,7 +53,7 @@ const STATES = ["Call connected", "Caller verified", "Action proposed", "Caller 
 const KIND: Record<string, [string, string]> = {
   nlu: ["Understood", "text-brand"], dialog: ["Dialogue", "text-fg-3"], auth: ["Identity", "text-info"], control: ["Control", "text-bad"],
   tool: ["Bank read", "text-ok"], confirm: ["Permission", "text-warn"], action: ["Bank action", "text-ok"], kb: ["Files", "text-info"],
-  escalation: ["Transfer", "text-warn"], dtmf: ["Keypad", "text-fg-3"], redaction: ["Masked", "text-bad"], lang: ["Language", "text-brand"], system: ["Call", "text-fg-3"],
+  escalation: ["Transfer", "text-warn"], dtmf: ["Keypad", "text-fg-3"], redaction: ["Masked", "text-bad"], desk: ["Agent", "text-ok"], lang: ["Language", "text-brand"], system: ["Call", "text-fg-3"],
 };
 
 const clock = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -124,6 +124,7 @@ export default function Simulator() {
   const [ringing, setRinging] = useState(false);
   const [ended, setEnded] = useState<{ id: string; at: Date } | null>(null);  // the call that just finished
   const [left, setLeft] = useState<"callers" | "try">("callers");
+  const [agent, setAgent] = useState<{ id: string; waited?: number } | null>(null);  // after a transfer: has someone picked up?
   const [tour, setTour] = useState(() => {
     const q = new URLSearchParams(location.search);
     if (q.has("tour")) return q.get("tour") === "1";
@@ -194,6 +195,15 @@ export default function Simulator() {
   }, [ended]);
   useEffect(() => { toBottom(timelineBox.current); }, [events]);
 
+  useEffect(() => {  // a transferred caller sees when an agent takes the call at the desk
+    if (!agent || agent.waited != null) return;
+    const id = setInterval(() => api<{ call_id: string; waited_s: number | null }[]>("/api/desk").then((list) => {
+      const t = list.find((x) => x.call_id === agent.id);
+      if (t?.waited_s != null) { setAgent({ id: agent.id, waited: t.waited_s }); if (ttsRef.current) voice.chime("done"); }
+    }).catch(() => {}), 1500);
+    return () => clearInterval(id);
+  }, [agent]);
+
   useEffect(() => {
     if (!inCall) return;
     inputRef.current?.focus();  // after the render that enables the input
@@ -223,7 +233,7 @@ export default function Simulator() {
   }
 
   async function startCall(quiet = false) {
-    setItems([]); setEvents([]); setKp(""); setKpOpen(false); setIntent("–"); setLatency("–"); setSt(null); setSteps([]); setEnded(null);
+    setItems([]); setEvents([]); setKp(""); setKpOpen(false); setIntent("–"); setLatency("–"); setSt(null); setSteps([]); setEnded(null); setAgent(null); voice.pace = 1;
     // The greeting is always the same, so it starts with the click. The phone rings until her voice is really there.
     const g = greeting.current, early = !quiet && ttsRef.current && !!g;
     if (early) { voice.ring(); setRinging(true); const t0 = performance.now(); voice.speak(g!.text, g!.lang, () => { voice.stopRing(); setRinging(false); (window as any).vaaniStartMs = Math.round(performance.now() - t0); }, () => { setRinging(false); resume(); }); }
@@ -310,7 +320,7 @@ export default function Simulator() {
       nlu: nlu ? { source: nlu.detail.source, confidence: Number(nlu.detail.confidence) } : undefined });
     const change = changeFrom(r.events, r.reply);
     if (change) newItems.push({ kind: "change", c: change });
-    if (r.transfer) newItems.push({ kind: "transfer", t: r.transfer });
+    if (r.transfer) { newItems.push({ kind: "transfer", t: r.transfer }); setAgent({ id: callRef.current! }); }
     if (r.ended) newItems.push({ kind: "sys", text: r.transfer ? "Call transferred" : "Call ended by Vaani" });
     setItems((x) => [...x, ...newItems]);
     setEvents((x) => [...x, ...newEvents]);
@@ -322,7 +332,7 @@ export default function Simulator() {
     const react: Mood | null = refused ? "refused" : change ? "happy" : r.transfer ? "transfer" : r.events.some((e) => e.kind === "kb" && e.status === "ok") ? "reading" : null;
     if (react) { setFlash(react); clearTimeout(flashTimer.current); flashTimer.current = window.setTimeout(() => setFlash(null), 3600); }
     if (ttsRef.current && (change || refused)) voice.chime(refused ? "refused" : "done");
-    langRef.current = r.lang;
+    langRef.current = r.lang; voice.pace = r.state.pace ?? 1;
     if (!quiet) speak(r.reply, r.lang);
     if (r.ended) endCall(true);
   }
@@ -355,7 +365,7 @@ export default function Simulator() {
   /** Hands-free: listen again as soon as it is the caller's turn. */
   function resume(fromInterrupt = false) {
     if (!handsRef.current || !callRef.current || busyRef.current || voice.isTalking) return;
-    const show = { en: "en-IN", hi: "hi-IN", gu: "gu-IN" }[langRef.current] ?? "en-IN";
+    const show = { en: "en-IN", hi: "hi-IN", gu: "gu-IN", raj: "hi-IN" }[langRef.current] ?? "en-IN";
     voice.listen(micLangRef.current === "auto" ? ALL : [micLangRef.current], show, fromInterrupt === true);
     setListening(voice.isListening);
   }
@@ -415,7 +425,7 @@ export default function Simulator() {
         : busy ? ["Thinking…", "Understanding, checking, then answering."]
           : speaking ? ["Vaani is speaking", handsFree ? "Just start talking to interrupt her." : "Turn the microphone on to talk hands-free."]
             : st?.auth_step ? ["Enter the digits on the keypad", "They skip the AI and go straight to the control layer."]
-              : listening ? ["Your turn, I'm listening", micLang === "auto" ? "Speak English, हिन्दी or ગુજરાતી. No need to choose." : `Listening for ${LISTEN.find(([k]) => k === micLang)![1]} only.`]
+              : listening ? ["Your turn, I'm listening", micLang === "auto" ? "Speak English, हिन्दी, राजस्थानी or ગુજરાતી. No need to choose." : `Listening for ${LISTEN.find(([k]) => k === micLang)![1]} only.`]
                 : ["Your turn", handsFree ? "One moment…" : "Type below, or turn the microphone on and just talk."];
   const auth: [Tone, string] = !st ? ["neutral", "Not verified"] : st.auth === "verified" ? ["ok", "Verified"] : st.auth === "locked" ? ["bad", "Locked"] : st.auth_step ? ["warn", "Awaiting keypad"] : ["warn", "Not verified"];
   const mmss = `${String(Math.floor(elapsed / 60)).padStart(2, "0")}:${String(elapsed % 60).padStart(2, "0")}`;
@@ -538,7 +548,7 @@ export default function Simulator() {
                   <Ask compact onAsk={ask} />
                 </div>
               )}
-              {items.map((it, i) => <TranscriptItem key={i} it={it} caller={caller} speaking={speaking && i === lastBot} />)}
+              {items.map((it, i) => <TranscriptItem key={i} it={it} caller={caller} speaking={speaking && i === lastBot} waited={agent ? agent.waited : undefined} />)}
               {busy && items.length > 0 && <div className="thinking flex items-center gap-3 py-2.5" role="status"><Vaani mood="thinking" size={34} /><span className="flex gap-1"><i /><i /><i /></span><span className="sr-only">Vaani is replying</span></div>}
               {!inCall && slip && <Receipt slip={slip} onAgain={() => { setItems([]); setEvents([]); setSt(null); setSteps([]); setEnded(null); }} />}
             </div>
@@ -553,6 +563,7 @@ export default function Simulator() {
                   <button key={c.text} onClick={() => (c.digits ? sendDigits(demoDigits()) : sendText(c.text))}
                     className="animate-in rounded-full bg-brand-2 px-3 py-1.5 text-[13.5px] text-brand transition-colors hover:bg-brand hover:text-white">{c.text}</button>
                 ))}
+                <span id="habits" className="ml-auto flex gap-0.5">{habits((st?.language as Lang) ?? "hinglish").map((t) => <button key={t} onClick={() => sendText(t)} className="rounded-full px-2.5 py-1.5 text-[13px] text-fg-2 underline decoration-line-2 underline-offset-4 transition-colors hover:text-fg hover:decoration-fg-3">{t}</button>)}</span>
               </div>
             )}
             <div className="mx-auto max-w-[760px] overflow-hidden rounded-xl border border-line-2 bg-bg shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-shadow focus-within:border-brand focus-within:shadow-[0_0_0_3px_rgba(91,42,156,0.12)]">
@@ -597,7 +608,7 @@ export default function Simulator() {
                           <i key={i} className="block w-[2px] rounded-full bg-live transition-[height] duration-75" style={{ height: `${Math.max(10, v * 100)}%` }} />
                         ))}
                       </span>
-                      {micLang === "auto" ? "Listening. Speak English, Hindi or Gujarati" : `Listening in ${LISTEN.find(([k]) => k === micLang)![1]}`}
+                      {micLang === "auto" ? "Listening. Speak English, Hindi, Rajasthani or Gujarati" : `Listening in ${LISTEN.find(([k]) => k === micLang)![1]}`}
                     </div>
                   )}
                 </div>
@@ -648,7 +659,8 @@ export default function Simulator() {
           <Section title="Call">
             <Prop label="Caller" id="factCaller">{st?.customer ? `${st.customer}` : st?.auth_step ? "Verifying…" : "Not verified"}</Prop>
             <Prop label="Identity"><Status tone={auth[0]} id="authPill">{auth[1]}</Status></Prop>
-            <Prop label="Language" id="langPill">{st ? LANG[st.language] || st.language : "–"}</Prop>
+            <Prop label="Language" id="langPill">{st ? `${LANG[st.language] || st.language}${st.language_asked ? ", as asked" : ""}` : "–"}</Prop>
+            {st?.pace != null && st.pace !== 1 && <Prop label="Speed" id="factPace">{Math.round(st.pace * 100)}%, as asked</Prop>}
             <Prop label="Intent" id="factIntent">{intent === "–" ? intent : intentName(intent)}</Prop>
             <Prop label="Latency" id="factLatency" mono>{latency}</Prop>
             <Prop label="Blocked" id="factBlocks" mono><span className={blocks ? "text-bad" : ""}>{blocks}</span></Prop>
@@ -695,7 +707,7 @@ function EventRow({ ev }: { ev: Ev }) {
   );
 }
 
-function TranscriptItem({ it, caller, speaking }: { it: Item; caller: Caller | null; speaking: boolean }) {
+function TranscriptItem({ it, caller, speaking, waited }: { it: Item; caller: Caller | null; speaking: boolean; waited?: number }) {
   if (it.kind === "sys") {
     return <div className="sysline my-3 flex animate-in items-center gap-3 text-[12px] text-fg-3"><span className="h-px flex-1 bg-line" />{it.text}<span className="h-px flex-1 bg-line" /></div>;
   }
@@ -712,6 +724,10 @@ function TranscriptItem({ it, caller, speaking }: { it: Item; caller: Caller | n
           <dt className="text-fg-3">Why</dt><dd>{s.why_transferred}</dd>
           <dt className="text-fg-3">Language</dt><dd>{LANG[s.language] || s.language}</dd>
         </dl>
+        <p id="agent" role="status" className={cx("flex flex-wrap items-center gap-x-2 border-t border-line px-4 py-2.5 text-[13.5px] transition-colors", waited != null && "bg-money-2 font-medium text-money")}>
+          {waited != null ? <><Check className="size-4" strokeWidth={3} />An agent picked up after {Math.round(waited)} s, with this summary on screen.</>
+            : <><span className="size-2 animate-pulse rounded-full bg-live" />Waiting for an agent.<a href="/desk" target="_blank" className="font-medium text-brand hover:underline">Open the agent desk</a></>}
+        </p>
       </div>
     );
   }

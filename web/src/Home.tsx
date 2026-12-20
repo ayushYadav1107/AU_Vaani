@@ -19,7 +19,7 @@ const REPLAY: { who: "caller" | "vaani" | "keypad"; text: string; rule: string; 
 
 // She acts out the replayed call next to it.
 const ACT: Mood[] = ["listening", "keypad", "thinking", "speaking", "listening", "happy"];
-const HELLO: [string, string, string][] = [["Hello!", "en", "bg-[#ffe7d3] text-[#b8500a]"], ["नमस्ते", "hi", "bg-[#ffe0ea] text-[#b4245a]"], ["કેમ છો?", "gu", "bg-[#d8f3f0] text-[#0b7a72]"]];
+const HELLO: [string, string, string][] = [["Hello!", "en", "bg-[#ffe7d3] text-[#b8500a]"], ["नमस्ते", "hi", "bg-[#ffe0ea] text-[#b4245a]"], ["खम्मा घणी", "raj", "bg-[#fff0c9] text-[#8a5200]"], ["કેમ છો?", "gu", "bg-[#d8f3f0] text-[#0b7a72]"]];
 
 function Replay({ onStep }: { onStep: (n: number) => void }) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -82,10 +82,10 @@ const SPLIT: [string, string, boolean][] = [  // [job, how, is it the AI's job?]
   ["Say that something is done", "Only after reading the result back from the bank.", false],
 ];
 const RESULTS: [string, string][] = [
-  ["47 of 47", "scripted calls finished correctly, in four languages"],
+  ["56 of 56", "scripted calls finished correctly, in five languages"],
   ["0", "actions taken without verification and a yes"],
   ["0", "PINs, OTPs or full numbers found in the audit log"],
-  ["32 of 42", "new phrasings understood by rules alone. The other 10 made her ask again, none were confidently wrong"],
+  ["42 of 42", "new phrasings understood by rules and a free LLM together. Rules alone understood 32 and asked again on the other 10"],
 ];
 const GUIDES: [string, string, string][] = [
   ["/docs/call-flow", "How a call works", "One sentence from microphone to reply, step by step"],
@@ -99,10 +99,10 @@ const GUIDES: [string, string, string][] = [
   ["/docs/quick-start", "Run it yourself", "From download to first call in a few minutes"],
 ];
 
-/** Real questions drifting by, in four languages. Each one starts a call. */
+/** Real questions drifting by, in five languages. Each one starts a call. */
 function Ticker() {
-  const langs: Lang[] = ["en", "gu", "hinglish", "hi"];
-  const items = PROMPTS.map((p, i) => ({ id: p.id, group: p.group, say: p.say[langs[i % 4]] }));
+  const langs: Lang[] = ["en", "gu", "hinglish", "raj", "hi"];
+  const items = PROMPTS.map((p, i) => ({ id: p.id, group: p.group, say: p.say[langs[i % langs.length]] }));
   return (
     <div className="overflow-hidden border-b border-line bg-bg py-4" aria-label="Examples of what you can ask">
       <div className="ticker gap-3 pr-3">
@@ -124,7 +124,7 @@ export default function Home() {
             <div>
               <h1 className="text-[clamp(42px,5.2vw,72px)] leading-[1.02] font-bold tracking-[-0.015em] text-white">Call your bank. Talk like you talk.</h1>
               <p className="mt-5 max-w-[520px] text-[17px] leading-relaxed text-on-ink-2">
-                This is Vaani. Speak English, हिन्दी, ગુજરાતી or a mix, hands-free. She looks up your accounts, blocks a lost card and answers questions. She checks who you are first, and asks before she acts.
+                This is Vaani. Speak English, हिन्दी, राजस्थानी, ગુજરાતી or a mix, hands-free. She looks up your accounts, blocks a lost card and answers questions. She checks who you are first, and asks before she acts.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href="/call" className={cx(btn.call, "h-12 px-6 text-[15.5px] active:scale-95")}><Phone className="size-4.5" />Start a call</a>
@@ -133,7 +133,7 @@ export default function Home() {
               <div className="mt-8 flex items-end gap-1">
                 <Vaani mood={ACT[act - 1]} size={178} follow />
                 <div className="mb-14 flex flex-col items-start gap-2">
-                  {HELLO.map(([t, l, c], i) => <span key={l} lang={l} style={{ animationDelay: `${500 + i * 350}ms`, marginLeft: i * 22 }} className={cx("bubble-in rounded-2xl rounded-bl-sm px-4 py-1.5 font-display text-[19px] font-semibold", c)}>{t}</span>)}
+                  {HELLO.map(([t, l, c], i) => <span key={l} lang={l} style={{ animationDelay: `${500 + i * 350}ms`, marginLeft: i * 18 }} className={cx("bubble-in rounded-2xl rounded-bl-sm px-4 py-1.5 font-display text-[19px] font-semibold", c)}>{t}</span>)}
                 </div>
               </div>
             </div>
@@ -190,6 +190,7 @@ export default function Home() {
               ))}
             </dl>
             <a href="/docs/control-layer" className="mt-8 inline-flex items-center gap-1.5 text-[15px] font-medium text-brand hover:underline">How the control layer works<ArrowRight className="size-4" /></a>
+            <a href="/attack-test" className="mt-3 flex w-fit items-center gap-1.5 text-[15px] font-medium text-safety hover:underline">Trick her and a plain LLM bot, side by side<ArrowRight className="size-4" /></a>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-[14.5px]">
@@ -236,7 +237,7 @@ export default function Home() {
       <footer className="bg-ink text-on-ink-2">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-8 text-[13.5px] sm:px-8">
           <p>AU Vaani is a prototype for the AUreka Hackathon. It is not connected to a real bank.</p>
-          <nav aria-label="Footer" className="flex gap-6"><a href="/call" className="hover:text-white">Live call</a><a href="/dashboard" className="hover:text-white">Dashboard</a><a href="/docs" className="hover:text-white">Docs</a><a href="/docs/api" className="hover:text-white">API</a></nav>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2"><a href="/call" className="hover:text-white">Live call</a><a href="/desk" className="hover:text-white">Agent desk</a><a href="/dashboard" className="hover:text-white">Dashboard</a><a href="/attack-test" className="hover:text-white">Attack test</a><a href="/docs" className="hover:text-white">Docs</a><a href="/docs/api" className="hover:text-white">API</a></nav>
         </div>
       </footer>
     </div>

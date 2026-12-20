@@ -36,6 +36,8 @@ keywords: zero balance, no minimum balance, basic savings
 > en: One short spoken answer in English.
 > hinglish: Wahi jawab Hinglish mein.
 > hi: वही जवाब हिंदी में।
+> gu: એ જ જવાબ ગુજરાતીમાં.
+> raj: बो ई जवाब राजस्थानी में।
 
 Longer text, used for search and as a fallback.
 ```

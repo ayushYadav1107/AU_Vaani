@@ -1,6 +1,6 @@
 # What AU Vaani is
 
-AU Vaani is a voice agent that answers calls to a bank. A caller speaks English, Hindi, Gujarati or a mix. Vaani works out what they need, checks who they are, answers or acts, and hands the call to a person when that is the better choice.
+AU Vaani is a voice agent that answers calls to a bank. A caller speaks English, Hindi, Rajasthani, Gujarati or a mix. Vaani works out what they need, checks who they are, answers or acts, and hands the call to a person when that is the better choice.
 
 It is a working prototype for the AUreka Hackathon, use case 3 (multilingual inbound voice agent). The bank behind it is simulated and every customer is made up.
 
@@ -20,6 +20,7 @@ flowchart TB
   dlg --> audit[(Audit log)]
   ctl --> audit
   audit --> dash[Dashboard]
+  audit -->|transfers| desk[Agent desk]
   classDef guard fill:#5b2a9c,stroke:#5b2a9c,color:#ffffff
   class ctl guard
 ```
@@ -28,13 +29,14 @@ The purple box is the idea the whole project rests on: **the AI can ask, but pla
 
 | Part | What it does | File |
 |---|---|---|
-| Web app | Microphone, keypad, transcript, dashboard, these docs | `web/` |
+| Web app | Microphone, keypad, transcript, agent desk, dashboard, these docs | `web/` |
 | Dialogue manager | Decides to answer, ask back, verify, confirm, act or transfer | `backend/dialogue.py` |
 | Language understanding | Finds the intent, details and language of a sentence | `backend/nlu.py`, `backend/llm.py` |
 | Knowledge base | Searches product files and the rate sheet | `backend/kb.py`, `kb/` |
 | Control layer | Verification, permission, confirmation, masking | `backend/control.py` |
 | Simulated bank | Accounts, cards, loans and deposits of synthetic customers | `backend/mock_bank.py` |
 | Audit log | Masked record of every call and decision | `backend/audit.py` |
+| Agent desk | Shows a transferred call to a person, with next steps | `backend/desk.py` |
 
 ## What a caller can do
 

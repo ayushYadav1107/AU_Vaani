@@ -31,7 +31,7 @@ CREATE INDEX IF NOT EXISTS idx_events_call ON events(call_id);
 _LONG_DIGITS = re.compile(r"\d{5,}")
 
 
-SMALL_TALK = {"affirm", "deny", "greet", "goodbye"}
+SMALL_TALK = {"affirm", "deny", "greet", "goodbye", "repeat", "slower", "faster", "hold", "language"}
 LIVE_FOR = 900  # seconds; a call still open after this was left behind
 NOTABLE = {("control", "blocked"), ("escalation", "warn"), ("kb", "ok"), ("kb", "warn"), ("tool", "warn")}  # shown in the live feed
 
@@ -97,6 +97,13 @@ class Audit:
             events = [dict(r) | {"detail": json.loads(r["detail"] or "{}")}
                       for r in c.execute("SELECT * FROM events WHERE call_id=? ORDER BY id", (call_id,))]
         return {"call": dict(call) if call else None, "events": events}
+
+    def transfers(self, limit):
+        """The latest transferred calls, and when an agent took or closed each: {(call id, label): time}."""
+        with self._conn() as c:
+            rows = [dict(r) for r in c.execute("SELECT * FROM calls WHERE outcome='transferred' AND ended_at IS NOT NULL ORDER BY ended_at DESC LIMIT ?", (limit,))]
+            marks = {(r["call_id"], r["label"]): r["ts"] for r in c.execute("SELECT call_id, label, MIN(ts) ts FROM events WHERE kind='desk' GROUP BY call_id, label")}
+        return rows, marks
 
     def stats(self, since=0.0):
         """Everything the dashboard shows, worked out from the log itself. `since`: only calls started after this time.

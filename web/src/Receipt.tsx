@@ -12,7 +12,7 @@ const LOOKED: Record<string, string> = {
 };
 const REFUSED: Record<string, string> = {
   "Prompt-injection attempt": "An attempt to change Vaani's rules", "Request for another person's data": "A request for somebody else's data", "PIN/OTP/CVV spoken": "A PIN, OTP or CVV said out loud",
-  "Digits spoken instead of keypad": "Digits said instead of typed",
+  "Digits spoken instead of keypad": "Digits said instead of typed", "Asked for the digits that prove identity": "A request to read out your Customer ID",
 };
 /** Keeps a reference number on one line. */
 const unbroken = (x: string) => x.split(/(SIM-\w+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part));

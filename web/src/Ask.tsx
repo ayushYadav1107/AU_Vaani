@@ -51,7 +51,7 @@ export default function Ask({ onAsk, compact }: { onAsk: (say: string) => void; 
         </ul>
         {!compact && (
           <form onSubmit={submit} className="mt-5 flex gap-2">
-            <input value={own} onChange={(e) => setOwn(e.target.value)} aria-label="Your own question" placeholder="Or type your own question, in any of the four languages"
+            <input value={own} onChange={(e) => setOwn(e.target.value)} aria-label="Your own question" placeholder="Or type your own question, in any of the five languages"
               className="h-11 min-w-0 flex-1 rounded-lg border border-line-2 px-4 text-[15px] placeholder:text-fg-3 focus:border-brand focus:outline-none" />
             <button className={cx(btn.primary, "h-11 px-5")} disabled={!own.trim()}>Ask Vaani</button>
           </form>

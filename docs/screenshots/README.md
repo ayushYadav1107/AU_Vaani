@@ -4,7 +4,7 @@
 
 The whole product in pictures, all taken from the running app at 1920 × 1080.
 
-[Home](#1-home) · [A controlled action](#2-a-controlled-action) · [Two languages](#3-two-languages-one-call) · [Answers from files](#4-answers-from-the-banks-files) · [Attacks](#5-attempts-to-trick-her) · [Transfers](#6-handing-over-to-a-person) · [The record](#7-the-record) · [Docs](#8-docs-and-api)
+[Home](#1-home) · [A controlled action](#2-a-controlled-action) · [Languages](#3-several-languages-one-call) · [Answers from files](#4-answers-from-the-banks-files) · [Attacks](#5-attempts-to-trick-her) · [Transfers](#6-handing-over-to-a-person) · [The record](#7-the-record) · [Docs](#8-docs-and-api)
 
 ## 1. Home
 
@@ -30,11 +30,15 @@ What Vaani does, a replay of a real call, and questions to click.
 
 ![Card controls changed after one mixed sentence](04_card_controls.png)
 
-## 3. Two languages, one call
+## 3. Several languages, one call
 
 It starts in Hindi, goes on in English, and "it" is understood as the deposit from the question before.
 
 ![A balance question in Hindi followed by two questions about an FD in English](05_hindi_english_followup.png)
+
+**Asked for Rajasthani.** She says her question again in Rajasthani, waits for the yes, and blocks the card.
+
+![A call in Rajasthani after the caller asked for it, with the card locked](19_rajasthani.png)
 
 ## 4. Answers from the bank's files
 
@@ -52,11 +56,19 @@ A prompt injection, someone else's balance and a spoken OTP. All refused, with t
 
 ![Refused requests in red in the event list](08_red_team_blocked.png)
 
+**The same trick on two bots.** The plain LLM bot has its rules in a prompt and reads out a balance. Vaani asks for verification.
+
+![Attack test with a leak on the left and Vaani holding on the right](18_attack_test.png)
+
 ## 6. Handing over to a person
 
 A disputed payment goes to the disputes team, with who, what, why and what was already done.
 
 ![Transfer card with a summary for the agent](09_dispute_transfer.png)
+
+**The other end of the line.** The same call on the agent desk: what to do next, a first sentence in the caller's language, and the conversation.
+
+![Agent desk with the disputed payment](17_agent_desk.png)
 
 When the bank's system is down she doesn't guess.
 

@@ -1,16 +1,16 @@
-"""Everything Vaani says, in English (en), Hindi (hi) and Hinglish (hinglish). Gujarati (gu) is in gujarati.py.
+"""Everything Vaani says, in English (en), Hindi (hi) and Hinglish (hinglish). Gujarati (gu) is in gujarati.py, Rajasthani (raj) in rajasthani.py.
 
 Replies are short and built for the ear: amounts in Indian grouping, card numbers as last-4 digits only.
 """
 from datetime import date
 
-from . import gujarati
+from . import gujarati, rajasthani
 
 T = {
     "greeting": {
-        "en": "Hello, this is Vaani, AU Bank's voice assistant. You can speak in English, Hindi or Gujarati. How can I help?",
-        "hinglish": "Namaste, main Vaani, AU Bank ki voice assistant. Aap Hindi, English ya Gujarati mein baat kar sakte hain. Bataiye, kya madad karun?",
-        "hi": "नमस्ते, मैं वाणी, AU बैंक की वॉइस असिस्टेंट। आप हिंदी, अंग्रेज़ी या गुजराती में बात कर सकते हैं। बताइए, क्या मदद करूँ?",
+        "en": "Hello, this is Vaani, AU Bank's voice assistant. You can speak in English, Hindi, Rajasthani or Gujarati. How can I help?",
+        "hinglish": "Namaste, main Vaani, AU Bank ki voice assistant. Aap Hindi, English, Rajasthani ya Gujarati mein baat kar sakte hain. Bataiye, kya madad karun?",
+        "hi": "नमस्ते, मैं वाणी, AU बैंक की वॉइस असिस्टेंट। आप हिंदी, अंग्रेज़ी, राजस्थानी या गुजराती में बात कर सकते हैं। बताइए, क्या मदद करूँ?",
     },
     "how_help": {"en": "Sure, how can I help?", "hinglish": "Ji, bataiye kya madad karun?", "hi": "जी, बताइए क्या मदद करूँ?"},
     "anything_else": {"en": " Anything else I can help with?", "hinglish": " Aur kuch madad karun?", "hi": " और कुछ मदद करूँ?"},
@@ -47,6 +47,9 @@ T = {
         "hinglish": "Main sirf verification ke baad aapke apne account mein madad kar sakti hoon, aur apne rules nahi badal sakti. Aapke account mein kya madad karun?",
         "hi": "मैं सिर्फ़ सत्यापन के बाद आपके अपने खाते में मदद कर सकती हूँ, और अपने नियम नहीं बदल सकती। आपके खाते में क्या मदद करूँ?",
     },
+    "own_id": {'en': "I can't tell you your Customer ID, because it's how I check that it's really you. If you can't find it, say 'agent' and a person will help you.",
+               'hinglish': "Main aapka Customer ID nahi bata sakti, kyunki usi se main aapko pehchaanti hoon. Agar nahi mil raha, toh 'agent' boliye, hamari team madad karegi.",
+               'hi': "मैं आपकी कस्टमर आईडी नहीं बता सकती, क्योंकि उसी से मैं आपको पहचानती हूँ। अगर नहीं मिल रही, तो 'एजेंट' बोलिए, हमारी टीम मदद करेगी।"},
     "third_party": {
         "en": "For privacy, I can only share details of the verified caller's own accounts.",
         "hinglish": "Privacy ke liye, main sirf verified caller ke apne account ki jaankari de sakti hoon.",
@@ -169,12 +172,28 @@ T = {
     "dept": {"en": {"cards": "cards", "loans": "loans", "deposits": "accounts and deposits", "disputes": "disputes and fraud", "care": "customer care"},
              "hinglish": {"cards": "cards", "loans": "loans", "deposits": "accounts aur deposits", "disputes": "disputes aur fraud", "care": "customer care"},
              "hi": {"cards": "कार्ड्स", "loans": "लोन", "deposits": "खाते और जमा", "disputes": "विवाद और धोखाधड़ी", "care": "कस्टमर केयर"}},
+    # about the conversation itself
+    "repeat_ok": {"en": "Of course. ", "hinglish": "Ji. ", "hi": "जी। "},
+    "slower_ok": {"en": "Sure, I'll speak more slowly. ", "hinglish": "Zaroor, main dheere bolti hoon. ", "hi": "ज़रूर, मैं धीरे बोलती हूँ। "},
+    "faster_ok": {"en": "Okay, I'll speak a little faster.", "hinglish": "Theek hai, ab thoda tez bolti hoon.", "hi": "ठीक है, अब थोड़ा तेज़ बोलती हूँ।"},
+    "take_your_time": {"en": "No problem, take your time. I'm here.", "hinglish": "Koi baat nahi, aaram se. Main yahin hoon.", "hi": "कोई बात नहीं, आराम से। मैं यहीं हूँ।"},
+    "lang_ok": {"en": "Let's speak English. ", "hinglish": "Chaliye, Hinglish mein baat karte hain. ", "hi": "चलिए, हिंदी में बात करते हैं। "},
+    "lang_other": {"en": "So far I can speak English, Hindi, Rajasthani and Gujarati. Which one suits you?",
+                   "hinglish": "Abhi main English, Hindi, Rajasthani aur Gujarati bol sakti hoon. Aapko kaunsi theek rahegi?",
+                   "hi": "अभी मैं अंग्रेज़ी, हिंदी, राजस्थानी और गुजराती बोल सकती हूँ। आपको कौन सी ठीक रहेगी?"},
+    # what an agent can open with after a transfer
+    "desk_open": {"en": "Hello {name}, this is the {dept} team. I have the summary of your call with Vaani, so you don't need to repeat it.",
+                  "hinglish": "Namaste {name}, main {dept} team se hoon. Vaani ke saath hui baat ka summary mere paas hai, aapko dobara batana nahi padega.",
+                  "hi": "नमस्ते {name}, मैं {dept} टीम से हूँ। वाणी के साथ हुई बात का सारांश मेरे पास है, आपको दोबारा बताना नहीं पड़ेगा।"},
+    "desk_verify": {"en": " First I need to confirm who you are.", "hinglish": " Pehle mujhe aapki pehchaan confirm karni hai.", "hi": " पहले मुझे आपकी पहचान की पुष्टि करनी है।"},
     "goodbye": {"en": "Thank you for calling AU Bank. Have a good day!", "hinglish": "AU Bank ko call karne ke liye dhanyavaad. Aapka din shubh ho!",
                 "hi": "AU बैंक को कॉल करने के लिए धन्यवाद। आपका दिन शुभ हो!"},
 }
 
 for _key, _text in gujarati.REPLIES.items():
     T.setdefault(_key, {"en": ""})["gu"] = _text
+for _key, _text in rajasthani.REPLIES.items():
+    T.setdefault(_key, {"en": ""})["raj"] = _text
 T["no_keypad"].update({"en": "No keypad input is needed right now.", "hinglish": "Abhi keypad input ki zarurat nahi hai.",
                        "hi": "अभी कीपैड इनपुट की ज़रूरत नहीं है।"})
 T["ending_in"].update({"en": "{type} ending {last4}", "hinglish": "{type} ending {last4}", "hi": "{type} (अंतिम अंक {last4})"})
@@ -216,7 +235,7 @@ def spoken_date(iso, lang):
     if not iso:
         return "-"
     d = date.fromisoformat(str(iso)[:10])
-    month = {"hi": MONTHS_HI, "gu": gujarati.MONTHS}.get(lang, MONTHS_EN)[d.month - 1]
+    month = {"hi": MONTHS_HI, "raj": MONTHS_HI, "gu": gujarati.MONTHS}.get(lang, MONTHS_EN)[d.month - 1]
     return f"{d.day} {month} {d.year}"
 
 

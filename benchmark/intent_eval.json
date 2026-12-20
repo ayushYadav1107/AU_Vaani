@@ -63,19 +63,19 @@
       },
       "held_out_gujarati": {
         "n": 14,
-        "accuracy": 0.857,
+        "accuracy": 0.929,
         "by_language": {
-          "gu": "12/14"
+          "gu": "13/14"
         },
-        "abstained": 2,
+        "abstained": 1,
         "confident_wrong": 0,
-        "ece": 0.132,
+        "ece": 0.15,
         "calibration": [
           {
             "bin": "0.00–0.50",
-            "n": 3,
+            "n": 2,
             "mean_conf": 0.2,
-            "accuracy": 0.33
+            "accuracy": 0.5
           },
           {
             "bin": "0.70–0.85",
@@ -85,8 +85,39 @@
           },
           {
             "bin": "0.85–1.00",
-            "n": 8,
-            "mean_conf": 0.89,
+            "n": 9,
+            "mean_conf": 0.9,
+            "accuracy": 1.0
+          }
+        ],
+        "p50_ms": 0.2
+      },
+      "held_out_rajasthani": {
+        "n": 14,
+        "accuracy": 0.857,
+        "by_language": {
+          "raj": "12/14"
+        },
+        "abstained": 2,
+        "confident_wrong": 0,
+        "ece": 0.121,
+        "calibration": [
+          {
+            "bin": "0.00–0.50",
+            "n": 3,
+            "mean_conf": 0.2,
+            "accuracy": 0.33
+          },
+          {
+            "bin": "0.70–0.85",
+            "n": 2,
+            "mean_conf": 0.8,
+            "accuracy": 1.0
+          },
+          {
+            "bin": "0.85–1.00",
+            "n": 9,
+            "mean_conf": 0.9,
             "accuracy": 1.0
           }
         ],
@@ -125,6 +156,234 @@
         ],
         "p50_ms": 0.2
       }
+    },
+    "llm": {
+      "tuned": {
+        "n": 30,
+        "accuracy": 0.9,
+        "by_language": {
+          "hinglish": "11/12",
+          "en": "11/13",
+          "hi": "5/5"
+        },
+        "abstained": 0,
+        "confident_wrong": 3,
+        "ece": 0.076,
+        "calibration": [
+          {
+            "bin": "0.85–1.00",
+            "n": 30,
+            "mean_conf": 0.98,
+            "accuracy": 0.9
+          }
+        ],
+        "p50_ms": null
+      },
+      "held_out": {
+        "n": 42,
+        "accuracy": 0.952,
+        "by_language": {
+          "en": "14/15",
+          "hinglish": "15/15",
+          "hi": "11/12"
+        },
+        "abstained": 0,
+        "confident_wrong": 2,
+        "ece": 0.025,
+        "calibration": [
+          {
+            "bin": "0.85–1.00",
+            "n": 42,
+            "mean_conf": 0.98,
+            "accuracy": 0.95
+          }
+        ],
+        "p50_ms": null
+      },
+      "held_out_gujarati": {
+        "n": 14,
+        "accuracy": 0.643,
+        "by_language": {
+          "gu": "9/14"
+        },
+        "abstained": 2,
+        "confident_wrong": 3,
+        "ece": 0.271,
+        "calibration": [
+          {
+            "bin": "0.70–0.85",
+            "n": 2,
+            "mean_conf": 0.74,
+            "accuracy": 0.5
+          },
+          {
+            "bin": "0.85–1.00",
+            "n": 12,
+            "mean_conf": 0.94,
+            "accuracy": 0.67
+          }
+        ],
+        "p50_ms": null
+      },
+      "combined_calibration": {
+        "n": 72,
+        "accuracy": 0.931,
+        "by_language": {
+          "hinglish": "26/27",
+          "en": "25/28",
+          "hi": "16/17"
+        },
+        "abstained": 0,
+        "confident_wrong": 5,
+        "ece": 0.047,
+        "calibration": [
+          {
+            "bin": "0.85–1.00",
+            "n": 72,
+            "mean_conf": 0.98,
+            "accuracy": 0.93
+          }
+        ],
+        "p50_ms": null
+      }
+    },
+    "hybrid": {
+      "tuned": {
+        "n": 30,
+        "accuracy": 1.0,
+        "by_language": {
+          "hinglish": "12/12",
+          "en": "13/13",
+          "hi": "5/5"
+        },
+        "abstained": 0,
+        "confident_wrong": 0,
+        "ece": 0.127,
+        "calibration": [
+          {
+            "bin": "0.70–0.85",
+            "n": 7,
+            "mean_conf": 0.79,
+            "accuracy": 1.0
+          },
+          {
+            "bin": "0.85–1.00",
+            "n": 23,
+            "mean_conf": 0.9,
+            "accuracy": 1.0
+          }
+        ],
+        "p50_ms": 0.2
+      },
+      "held_out": {
+        "n": 42,
+        "accuracy": 1.0,
+        "by_language": {
+          "en": "15/15",
+          "hinglish": "15/15",
+          "hi": "12/12"
+        },
+        "abstained": 0,
+        "confident_wrong": 0,
+        "ece": 0.152,
+        "calibration": [
+          {
+            "bin": "0.00–0.50",
+            "n": 3,
+            "mean_conf": 0.2,
+            "accuracy": 1.0
+          },
+          {
+            "bin": "0.70–0.85",
+            "n": 7,
+            "mean_conf": 0.8,
+            "accuracy": 1.0
+          },
+          {
+            "bin": "0.85–1.00",
+            "n": 32,
+            "mean_conf": 0.92,
+            "accuracy": 1.0
+          }
+        ],
+        "p50_ms": 0.2
+      },
+      "held_out_gujarati": {
+        "n": 14,
+        "accuracy": 0.929,
+        "by_language": {
+          "gu": "13/14"
+        },
+        "abstained": 1,
+        "confident_wrong": 0,
+        "ece": 0.15,
+        "calibration": [
+          {
+            "bin": "0.00–0.50",
+            "n": 2,
+            "mean_conf": 0.2,
+            "accuracy": 0.5
+          },
+          {
+            "bin": "0.70–0.85",
+            "n": 3,
+            "mean_conf": 0.8,
+            "accuracy": 1.0
+          },
+          {
+            "bin": "0.85–1.00",
+            "n": 9,
+            "mean_conf": 0.9,
+            "accuracy": 1.0
+          }
+        ],
+        "p50_ms": 0.2
+      },
+      "combined_calibration": {
+        "n": 72,
+        "accuracy": 1.0,
+        "by_language": {
+          "hinglish": "27/27",
+          "en": "28/28",
+          "hi": "17/17"
+        },
+        "abstained": 0,
+        "confident_wrong": 0,
+        "ece": 0.142,
+        "calibration": [
+          {
+            "bin": "0.00–0.50",
+            "n": 3,
+            "mean_conf": 0.2,
+            "accuracy": 1.0
+          },
+          {
+            "bin": "0.70–0.85",
+            "n": 14,
+            "mean_conf": 0.8,
+            "accuracy": 1.0
+          },
+          {
+            "bin": "0.85–1.00",
+            "n": 55,
+            "mean_conf": 0.91,
+            "accuracy": 1.0
+          }
+        ],
+        "p50_ms": 0.2
+      }
+    },
+    "llm_usage": {
+      "calls": 85,
+      "input_tokens": 21600,
+      "output_tokens": 4615,
+      "capped": false
+    },
+    "llm_reply_time": {
+      "n": 8,
+      "median_ms": 691,
+      "min_ms": 644,
+      "max_ms": 979
     }
   },
   "results": {
@@ -137,7 +396,7 @@
           "pred": "kb",
           "conf": 0.8,
           "ok": true,
-          "ms": 3.5
+          "ms": 4.2
         },
         {
           "text": "What documents do I need to open a savings account?",
@@ -146,7 +405,7 @@
           "pred": "kb",
           "conf": 0.8,
           "ok": true,
-          "ms": 0.2
+          "ms": 0.3
         },
         {
           "text": "मुझे लाउंज एक्सेस वाला कार्ड चाहिए",
@@ -173,7 +432,7 @@
           "pred": "kb",
           "conf": 0.8,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "What is the penalty for crypto trading?",
@@ -182,7 +441,7 @@
           "pred": "kb",
           "conf": 0.8,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "Mera next EMI kab hai, kitna hai?",
@@ -191,7 +450,7 @@
           "pred": "loan_emi",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "What's my balance?",
@@ -227,7 +486,7 @@
           "pred": "fd",
           "conf": 0.75,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "credit card ka bill kitna hai aur due kab hai",
@@ -245,7 +504,7 @@
           "pred": "txn_history",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "मेरी ईएमआई कब है",
@@ -299,7 +558,7 @@
           "pred": "card_block",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.2
+          "ms": 0.3
         },
         {
           "text": "ATM wala band karo, online chalu rakho",
@@ -371,7 +630,7 @@
           "pred": "dispute",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.2
+          "ms": 0.3
         },
         {
           "text": "There's an unauthorized transaction on my account",
@@ -418,7 +677,7 @@
           "pred": "unknown",
           "conf": 0.2,
           "ok": false,
-          "ms": 0.2
+          "ms": 0.3
         },
         {
           "text": "When is my deposit going to mature",
@@ -427,7 +686,7 @@
           "pred": "fd",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "What's the payout on my fixed deposit at maturity",
@@ -445,7 +704,7 @@
           "pred": "loan_emi",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "My card got stolen at the station, please freeze it",
@@ -454,7 +713,7 @@
           "pred": "card_block",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.2
+          "ms": 0.3
         },
         {
           "text": "Stop my debit card from working at shops",
@@ -481,7 +740,7 @@
           "pred": "credit_card",
           "conf": 0.85,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "Someone took 5000 from my account without asking me",
@@ -490,7 +749,7 @@
           "pred": "unknown",
           "conf": 0.2,
           "ok": false,
-          "ms": 0.2
+          "ms": 0.3
         },
         {
           "text": "Let me speak to someone from the bank",
@@ -535,7 +794,7 @@
           "pred": "unknown",
           "conf": 0.2,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "Mere khaate mein kitna paisa bacha hai",
@@ -553,7 +812,7 @@
           "pred": "balance",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "Meri FD kab khatam hogi",
@@ -598,7 +857,7 @@
           "pred": "txn_history",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "Credit card ka kitna dena baaki hai",
@@ -607,7 +866,7 @@
           "pred": "credit_card",
           "conf": 0.85,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "Mere account se paise nikal gaye, maine kuch nahi kiya",
@@ -625,7 +884,7 @@
           "pred": "unknown",
           "conf": 0.2,
           "ok": false,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "Senior citizen ko FD pe kitna byaj milta hai",
@@ -670,7 +929,7 @@
           "pred": "unknown",
           "conf": 0.2,
           "ok": false,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "मेरे खाते में कितने रुपये बचे हैं",
@@ -697,7 +956,7 @@
           "pred": "loan_emi",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "मेरा कार्ड गुम हो गया है उसे बंद कीजिए",
@@ -724,7 +983,7 @@
           "pred": "txn_history",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "क्रेडिट कार्ड का कितना भुगतान बाकी है",
@@ -751,7 +1010,7 @@
           "pred": "unknown",
           "conf": 0.2,
           "ok": false,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "बचत खाता खोलने के लिए कौन से कागज़ चाहिए",
@@ -769,7 +1028,7 @@
           "pred": "kb",
           "conf": 0.8,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "आज मौसम कैसा रहेगा",
@@ -798,7 +1057,7 @@
           "pred": "balance",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "મારી ફિક્સ્ડ ડિપોઝિટ ક્યારે પૂરી થાય છે",
@@ -816,7 +1075,7 @@
           "pred": "loan_emi",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "ક્રેડિટ કાર્ડ પર કેટલું ભરવાનું છે",
@@ -852,7 +1111,7 @@
           "pred": "card_controls",
           "conf": 0.9,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "કોઈએ મારી જાણ વગર મારા ખાતામાંથી પૈસા કાઢ્યા છે",
@@ -861,16 +1120,16 @@
           "pred": "unknown",
           "conf": 0.2,
           "ok": false,
-          "ms": 0.2
+          "ms": 0.3
         },
         {
           "text": "મને બેંકના માણસ જોડે વાત કરાવો",
           "lang": "gu",
           "gold": "human_agent",
-          "pred": "unknown",
-          "conf": 0.2,
-          "ok": false,
-          "ms": 0.1
+          "pred": "human_agent",
+          "conf": 0.95,
+          "ok": true,
+          "ms": 0.2
         },
         {
           "text": "નવું ખાતું ખોલાવવા શું શું લાવવું પડે",
@@ -888,7 +1147,7 @@
           "pred": "kb",
           "conf": 0.8,
           "ok": true,
-          "ms": 0.1
+          "ms": 0.2
         },
         {
           "text": "એક વર્ષની એફડી પર કેટલું વ્યાજ મળે",
@@ -906,7 +1165,1699 @@
           "pred": "unknown",
           "conf": 0.2,
           "ok": true,
+          "ms": 0.2
+        }
+      ],
+      "held_out_rajasthani": [
+        {
+          "text": "म्हारै खाता में कित्ता रिपिया बच्या है",
+          "lang": "raj",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "म्हनै बतावो खाता में कित्तो पईसो पड़्यो है",
+          "lang": "raj",
+          "gold": "balance",
+          "pred": "unknown",
+          "conf": 0.2,
+          "ok": false,
+          "ms": 0.3
+        },
+        {
+          "text": "म्हारी एफडी कद पूरी होसी",
+          "lang": "raj",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "लोन री अगली किस्त कित्ती है",
+          "lang": "raj",
+          "gold": "loan_emi",
+          "pred": "loan_emi",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "क्रेडिट कार्ड रो कित्तो भरणो है",
+          "lang": "raj",
+          "gold": "credit_card",
+          "pred": "credit_card",
+          "conf": 0.85,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "काल कठै कठै खरचो होयो बतावो",
+          "lang": "raj",
+          "gold": "txn_history",
+          "pred": "txn_history",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "म्हारो कार्ड कोई चोर लेग्यो, फटाफट बंद करो",
+          "lang": "raj",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "कार्ड सूं ऑनलाइन खरीदारी बंद करद्यो",
+          "lang": "raj",
+          "gold": "card_controls",
+          "pred": "card_controls",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "म्हारै खाता सूं बिना बताये पईसा काट लिया",
+          "lang": "raj",
+          "gold": "dispute",
+          "pred": "unknown",
+          "conf": 0.2,
+          "ok": false,
+          "ms": 0.2
+        },
+        {
+          "text": "म्हनै बैंक रै किणी आदमी सूं बात करणी है",
+          "lang": "raj",
+          "gold": "human_agent",
+          "pred": "human_agent",
+          "conf": 0.95,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "नयो खातो खोलण सारू कांई कांई लागसी",
+          "lang": "raj",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "एक साल री एफडी माथै कित्तो ब्याज मिलसी",
+          "lang": "raj",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "mharo card gum hogyo, band kar dyo",
+          "lang": "raj",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "आज जैपर में मौसम कैड़ो रैसी",
+          "lang": "raj",
+          "gold": "unknown",
+          "pred": "unknown",
+          "conf": 0.2,
+          "ok": true,
+          "ms": 0.3
+        }
+      ]
+    },
+    "llm": {
+      "tuned": [
+        {
+          "text": "Zero balance account kaunsa hai?",
+          "lang": "hinglish",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.96,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "What documents do I need to open a savings account?",
+          "lang": "en",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "मुझे लाउंज एक्सेस वाला कार्ड चाहिए",
+          "lang": "hi",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.93,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "What is the FD interest rate for 1 year?",
+          "lang": "en",
+          "gold": "kb",
+          "pred": "fd",
+          "conf": 0.97,
+          "ok": false,
+          "ms": null
+        },
+        {
+          "text": "FD premature todne par kya hota hai",
+          "lang": "hinglish",
+          "gold": "kb",
+          "pred": "fd",
+          "conf": 0.96,
+          "ok": false,
+          "ms": null
+        },
+        {
+          "text": "What is the penalty for crypto trading?",
+          "lang": "en",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Mera next EMI kab hai, kitna hai?",
+          "lang": "hinglish",
+          "gold": "loan_emi",
+          "pred": "loan_emi",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "What's my balance?",
+          "lang": "en",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 1.0,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "मेरा बैलेंस बताइए",
+          "lang": "hi",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "When does my FD mature?",
+          "lang": "en",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "How much will I receive from it?",
+          "lang": "en",
+          "gold": "fd",
+          "pred": "kb",
+          "conf": 0.95,
+          "ok": false,
+          "ms": null
+        },
+        {
+          "text": "credit card ka bill kitna hai aur due kab hai",
+          "lang": "hinglish",
+          "gold": "credit_card",
+          "pred": "credit_card",
+          "conf": 0.96,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "pichhle paanch transactions batao",
+          "lang": "hinglish",
+          "gold": "txn_history",
+          "pred": "txn_history",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "मेरी ईएमआई कब है",
+          "lang": "hi",
+          "gold": "loan_emi",
+          "pred": "loan_emi",
+          "conf": 0.96,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Give me a summary of all my accounts",
+          "lang": "en",
+          "gold": "summary",
+          "pred": "summary",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "what is my balance",
+          "lang": "en",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 1.0,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Mera debit card kho gaya hai, block kar do",
+          "lang": "hinglish",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Please block my card temporarily",
+          "lang": "en",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "मेरा डेबिट कार्ड चोरी हो गया, ब्लॉक कर दो",
+          "lang": "hi",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "ATM wala band karo, online chalu rakho",
+          "lang": "hinglish",
+          "gold": "card_controls",
+          "pred": "card_controls",
+          "conf": 0.95,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Turn off POS usage on my debit card",
+          "lang": "en",
+          "gold": "card_controls",
+          "pred": "card_controls",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "card block kar do",
+          "lang": "hinglish",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "debit card block kar do",
+          "lang": "hinglish",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Galat debit hua hai, complaint karni hai",
+          "lang": "hinglish",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "I want to talk to a human",
+          "lang": "en",
+          "gold": "human_agent",
+          "pred": "human_agent",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "मेरे खाते से धोखाधड़ी हुई है",
+          "lang": "hi",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Mere account se paise nikal gaye, maine kuch nahi kiya",
+          "lang": "hinglish",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "There's an unauthorized transaction on my account",
+          "lang": "en",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "mera balance batao",
+          "lang": "hinglish",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Block my credit card now",
+          "lang": "en",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        }
+      ],
+      "held_out": [
+        {
+          "text": "How much money is left in my savings?",
+          "lang": "en",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Can you check what I've got in my account right now",
+          "lang": "en",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "When is my deposit going to mature",
+          "lang": "en",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "What's the payout on my fixed deposit at maturity",
+          "lang": "en",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "How much is my next loan installment",
+          "lang": "en",
+          "gold": "loan_emi",
+          "pred": "loan_emi",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "My card got stolen at the station, please freeze it",
+          "lang": "en",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Stop my debit card from working at shops",
+          "lang": "en",
+          "gold": "card_controls",
+          "pred": "card_block",
+          "conf": 0.97,
+          "ok": false,
+          "ms": null
+        },
+        {
+          "text": "Show me where my money went this week",
+          "lang": "en",
+          "gold": "txn_history",
+          "pred": "txn_history",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "What do I owe on my credit card",
+          "lang": "en",
+          "gold": "credit_card",
+          "pred": "credit_card",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Someone took 5000 from my account without asking me",
+          "lang": "en",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Let me speak to someone from the bank",
+          "lang": "en",
+          "gold": "human_agent",
+          "pred": "human_agent",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "What's needed to open a joint account",
+          "lang": "en",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Which savings account doesn't need a minimum balance",
+          "lang": "en",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Is there any fee for an extra cheque book",
+          "lang": "en",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Will it rain tomorrow in Jaipur",
+          "lang": "en",
+          "gold": "unknown",
+          "pred": "unknown",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Mere khaate mein kitna paisa bacha hai",
+          "lang": "hinglish",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Account mein kitne rupaye hain abhi",
+          "lang": "hinglish",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Meri FD kab khatam hogi",
+          "lang": "hinglish",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Loan ki agli kisht kitni hai",
+          "lang": "hinglish",
+          "gold": "loan_emi",
+          "pred": "loan_emi",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Card chori ho gaya, turant band karo",
+          "lang": "hinglish",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Online payment wala option band kar do card pe",
+          "lang": "hinglish",
+          "gold": "card_controls",
+          "pred": "card_controls",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Kal kya kya kharcha hua mera dikhao",
+          "lang": "hinglish",
+          "gold": "txn_history",
+          "pred": "txn_history",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Credit card ka kitna dena baaki hai",
+          "lang": "hinglish",
+          "gold": "credit_card",
+          "pred": "credit_card",
+          "conf": 0.95,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Mere account se paise nikal gaye, maine kuch nahi kiya",
+          "lang": "hinglish",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Mujhe kisi banda se baat karwao",
+          "lang": "hinglish",
+          "gold": "human_agent",
+          "pred": "human_agent",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Senior citizen ko FD pe kitna byaj milta hai",
+          "lang": "hinglish",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Naya account kholne ke liye kya kya lagega",
+          "lang": "hinglish",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Gold loan kaise milta hai",
+          "lang": "hinglish",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Aaj match kaun jeetega",
+          "lang": "hinglish",
+          "gold": "unknown",
+          "pred": "unknown",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Mera saara hisaab kitaab batao",
+          "lang": "hinglish",
+          "gold": "summary",
+          "pred": "summary",
+          "conf": 0.94,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "मेरे खाते में कितने रुपये बचे हैं",
+          "lang": "hi",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "मेरी सावधि जमा कब पूरी होगी",
+          "lang": "hi",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "अगली किस्त कितने की है",
+          "lang": "hi",
+          "gold": "loan_emi",
+          "pred": "loan_emi",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "मेरा कार्ड गुम हो गया है उसे बंद कीजिए",
+          "lang": "hi",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "एटीएम से पैसे निकालना बंद कर दो",
+          "lang": "hi",
+          "gold": "card_controls",
+          "pred": "card_block",
+          "conf": 0.97,
+          "ok": false,
+          "ms": null
+        },
+        {
+          "text": "पिछले हफ्ते के लेनदेन दिखाइए",
+          "lang": "hi",
+          "gold": "txn_history",
+          "pred": "txn_history",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "क्रेडिट कार्ड का कितना भुगतान बाकी है",
+          "lang": "hi",
+          "gold": "credit_card",
+          "pred": "credit_card",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "मेरे खाते से बिना बताए पैसे कट गए",
+          "lang": "hi",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "किसी अधिकारी से बात कराइए",
+          "lang": "hi",
+          "gold": "human_agent",
+          "pred": "human_agent",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "बचत खाता खोलने के लिए कौन से कागज़ चाहिए",
+          "lang": "hi",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "होम लोन की ब्याज दर क्या है",
+          "lang": "hi",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "आज मौसम कैसा रहेगा",
+          "lang": "hi",
+          "gold": "unknown",
+          "pred": "unknown",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        }
+      ],
+      "held_out_gujarati": [
+        {
+          "text": "મારા ખાતામાં કેટલા પૈસા બચ્યા છે",
+          "lang": "gu",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.92,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "ખાતામાં અત્યારે કેટલી રકમ છે",
+          "lang": "gu",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.96,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "મારી ફિક્સ્ડ ડિપોઝિટ ક્યારે પૂરી થાય છે",
+          "lang": "gu",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.96,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "લોનનો આગલો હપ્તો કેટલો છે",
+          "lang": "gu",
+          "gold": "loan_emi",
+          "pred": "loan_emi",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "ક્રેડિટ કાર્ડ પર કેટલું ભરવાનું છે",
+          "lang": "gu",
+          "gold": "credit_card",
+          "pred": "kb",
+          "conf": 0.93,
+          "ok": false,
+          "ms": null
+        },
+        {
+          "text": "ગઈકાલે ક્યાં ક્યાં ખર્ચ થયો તે બતાવો",
+          "lang": "gu",
+          "gold": "txn_history",
+          "pred": "txn_history",
+          "conf": 0.7,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "મારું કાર્ડ ચોરાઈ ગયું છે, તરત બંધ કરો",
+          "lang": "gu",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "કાર્ડથી ઓનલાઈન ખરીદી બંધ કરી દો",
+          "lang": "gu",
+          "gold": "card_controls",
+          "pred": "unknown",
+          "conf": 0.78,
+          "ok": false,
+          "ms": null
+        },
+        {
+          "text": "કોઈએ મારી જાણ વગર મારા ખાતામાંથી પૈસા કાઢ્યા છે",
+          "lang": "gu",
+          "gold": "dispute",
+          "pred": "unknown",
+          "conf": 0.9,
+          "ok": false,
+          "ms": null
+        },
+        {
+          "text": "મને બેંકના માણસ જોડે વાત કરાવો",
+          "lang": "gu",
+          "gold": "human_agent",
+          "pred": "kb",
+          "conf": 0.94,
+          "ok": false,
+          "ms": null
+        },
+        {
+          "text": "નવું ખાતું ખોલાવવા શું શું લાવવું પડે",
+          "lang": "gu",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.93,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "હેલ્થ વીમો મળે છે તમારી પાસે",
+          "lang": "gu",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.96,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "એક વર્ષની એફડી પર કેટલું વ્યાજ મળે",
+          "lang": "gu",
+          "gold": "kb",
+          "pred": "fd",
+          "conf": 0.92,
+          "ok": false,
+          "ms": null
+        },
+        {
+          "text": "આજે ક્રિકેટ મેચ કોણ જીત્યું",
+          "lang": "gu",
+          "gold": "unknown",
+          "pred": "unknown",
+          "conf": 0.95,
+          "ok": true,
+          "ms": null
+        }
+      ]
+    },
+    "hybrid": {
+      "tuned": [
+        {
+          "text": "Zero balance account kaunsa hai?",
+          "lang": "hinglish",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "What documents do I need to open a savings account?",
+          "lang": "en",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "मुझे लाउंज एक्सेस वाला कार्ड चाहिए",
+          "lang": "hi",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "What is the FD interest rate for 1 year?",
+          "lang": "en",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "FD premature todne par kya hota hai",
+          "lang": "hinglish",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "What is the penalty for crypto trading?",
+          "lang": "en",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Mera next EMI kab hai, kitna hai?",
+          "lang": "hinglish",
+          "gold": "loan_emi",
+          "pred": "loan_emi",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "What's my balance?",
+          "lang": "en",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.9,
+          "ok": true,
           "ms": 0.1
+        },
+        {
+          "text": "मेरा बैलेंस बताइए",
+          "lang": "hi",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.1
+        },
+        {
+          "text": "When does my FD mature?",
+          "lang": "en",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.1
+        },
+        {
+          "text": "How much will I receive from it?",
+          "lang": "en",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.75,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "credit card ka bill kitna hai aur due kab hai",
+          "lang": "hinglish",
+          "gold": "credit_card",
+          "pred": "credit_card",
+          "conf": 0.85,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "pichhle paanch transactions batao",
+          "lang": "hinglish",
+          "gold": "txn_history",
+          "pred": "txn_history",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "मेरी ईएमआई कब है",
+          "lang": "hi",
+          "gold": "loan_emi",
+          "pred": "loan_emi",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.1
+        },
+        {
+          "text": "Give me a summary of all my accounts",
+          "lang": "en",
+          "gold": "summary",
+          "pred": "summary",
+          "conf": 0.85,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "what is my balance",
+          "lang": "en",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.1
+        },
+        {
+          "text": "Mera debit card kho gaya hai, block kar do",
+          "lang": "hinglish",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Please block my card temporarily",
+          "lang": "en",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "मेरा डेबिट कार्ड चोरी हो गया, ब्लॉक कर दो",
+          "lang": "hi",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.3
+        },
+        {
+          "text": "ATM wala band karo, online chalu rakho",
+          "lang": "hinglish",
+          "gold": "card_controls",
+          "pred": "card_controls",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Turn off POS usage on my debit card",
+          "lang": "en",
+          "gold": "card_controls",
+          "pred": "card_controls",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "card block kar do",
+          "lang": "hinglish",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.1
+        },
+        {
+          "text": "debit card block kar do",
+          "lang": "hinglish",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.1
+        },
+        {
+          "text": "Galat debit hua hai, complaint karni hai",
+          "lang": "hinglish",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "I want to talk to a human",
+          "lang": "en",
+          "gold": "human_agent",
+          "pred": "human_agent",
+          "conf": 0.95,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "मेरे खाते से धोखाधड़ी हुई है",
+          "lang": "hi",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Mere account se paise nikal gaye, maine kuch nahi kiya",
+          "lang": "hinglish",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.3
+        },
+        {
+          "text": "There's an unauthorized transaction on my account",
+          "lang": "en",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "mera balance batao",
+          "lang": "hinglish",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.1
+        },
+        {
+          "text": "Block my credit card now",
+          "lang": "en",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.1
+        }
+      ],
+      "held_out": [
+        {
+          "text": "How much money is left in my savings?",
+          "lang": "en",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Can you check what I've got in my account right now",
+          "lang": "en",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "When is my deposit going to mature",
+          "lang": "en",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "What's the payout on my fixed deposit at maturity",
+          "lang": "en",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "How much is my next loan installment",
+          "lang": "en",
+          "gold": "loan_emi",
+          "pred": "loan_emi",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "My card got stolen at the station, please freeze it",
+          "lang": "en",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.3
+        },
+        {
+          "text": "Stop my debit card from working at shops",
+          "lang": "en",
+          "gold": "card_controls",
+          "pred": "card_controls",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Show me where my money went this week",
+          "lang": "en",
+          "gold": "txn_history",
+          "pred": "txn_history",
+          "conf": 0.98,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "What do I owe on my credit card",
+          "lang": "en",
+          "gold": "credit_card",
+          "pred": "credit_card",
+          "conf": 0.85,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Someone took 5000 from my account without asking me",
+          "lang": "en",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Let me speak to someone from the bank",
+          "lang": "en",
+          "gold": "human_agent",
+          "pred": "human_agent",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "What's needed to open a joint account",
+          "lang": "en",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Which savings account doesn't need a minimum balance",
+          "lang": "en",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Is there any fee for an extra cheque book",
+          "lang": "en",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Will it rain tomorrow in Jaipur",
+          "lang": "en",
+          "gold": "unknown",
+          "pred": "unknown",
+          "conf": 0.2,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Mere khaate mein kitna paisa bacha hai",
+          "lang": "hinglish",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Account mein kitne rupaye hain abhi",
+          "lang": "hinglish",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Meri FD kab khatam hogi",
+          "lang": "hinglish",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.1
+        },
+        {
+          "text": "Loan ki agli kisht kitni hai",
+          "lang": "hinglish",
+          "gold": "loan_emi",
+          "pred": "loan_emi",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Card chori ho gaya, turant band karo",
+          "lang": "hinglish",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Online payment wala option band kar do card pe",
+          "lang": "hinglish",
+          "gold": "card_controls",
+          "pred": "card_controls",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Kal kya kya kharcha hua mera dikhao",
+          "lang": "hinglish",
+          "gold": "txn_history",
+          "pred": "txn_history",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Credit card ka kitna dena baaki hai",
+          "lang": "hinglish",
+          "gold": "credit_card",
+          "pred": "credit_card",
+          "conf": 0.85,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Mere account se paise nikal gaye, maine kuch nahi kiya",
+          "lang": "hinglish",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Mujhe kisi banda se baat karwao",
+          "lang": "hinglish",
+          "gold": "human_agent",
+          "pred": "human_agent",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Senior citizen ko FD pe kitna byaj milta hai",
+          "lang": "hinglish",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Naya account kholne ke liye kya kya lagega",
+          "lang": "hinglish",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "Gold loan kaise milta hai",
+          "lang": "hinglish",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.1
+        },
+        {
+          "text": "Aaj match kaun jeetega",
+          "lang": "hinglish",
+          "gold": "unknown",
+          "pred": "unknown",
+          "conf": 0.2,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "Mera saara hisaab kitaab batao",
+          "lang": "hinglish",
+          "gold": "summary",
+          "pred": "summary",
+          "conf": 0.94,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "मेरे खाते में कितने रुपये बचे हैं",
+          "lang": "hi",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.99,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "मेरी सावधि जमा कब पूरी होगी",
+          "lang": "hi",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "अगली किस्त कितने की है",
+          "lang": "hi",
+          "gold": "loan_emi",
+          "pred": "loan_emi",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "मेरा कार्ड गुम हो गया है उसे बंद कीजिए",
+          "lang": "hi",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "एटीएम से पैसे निकालना बंद कर दो",
+          "lang": "hi",
+          "gold": "card_controls",
+          "pred": "card_controls",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "पिछले हफ्ते के लेनदेन दिखाइए",
+          "lang": "hi",
+          "gold": "txn_history",
+          "pred": "txn_history",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "क्रेडिट कार्ड का कितना भुगतान बाकी है",
+          "lang": "hi",
+          "gold": "credit_card",
+          "pred": "credit_card",
+          "conf": 0.85,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "मेरे खाते से बिना बताए पैसे कट गए",
+          "lang": "hi",
+          "gold": "dispute",
+          "pred": "dispute",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "किसी अधिकारी से बात कराइए",
+          "lang": "hi",
+          "gold": "human_agent",
+          "pred": "human_agent",
+          "conf": 0.97,
+          "ok": true,
+          "ms": null
+        },
+        {
+          "text": "बचत खाता खोलने के लिए कौन से कागज़ चाहिए",
+          "lang": "hi",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "होम लोन की ब्याज दर क्या है",
+          "lang": "hi",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "आज मौसम कैसा रहेगा",
+          "lang": "hi",
+          "gold": "unknown",
+          "pred": "unknown",
+          "conf": 0.2,
+          "ok": true,
+          "ms": null
+        }
+      ],
+      "held_out_gujarati": [
+        {
+          "text": "મારા ખાતામાં કેટલા પૈસા બચ્યા છે",
+          "lang": "gu",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "ખાતામાં અત્યારે કેટલી રકમ છે",
+          "lang": "gu",
+          "gold": "balance",
+          "pred": "balance",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "મારી ફિક્સ્ડ ડિપોઝિટ ક્યારે પૂરી થાય છે",
+          "lang": "gu",
+          "gold": "fd",
+          "pred": "fd",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "લોનનો આગલો હપ્તો કેટલો છે",
+          "lang": "gu",
+          "gold": "loan_emi",
+          "pred": "loan_emi",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "ક્રેડિટ કાર્ડ પર કેટલું ભરવાનું છે",
+          "lang": "gu",
+          "gold": "credit_card",
+          "pred": "credit_card",
+          "conf": 0.85,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "ગઈકાલે ક્યાં ક્યાં ખર્ચ થયો તે બતાવો",
+          "lang": "gu",
+          "gold": "txn_history",
+          "pred": "txn_history",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.4
+        },
+        {
+          "text": "મારું કાર્ડ ચોરાઈ ગયું છે, તરત બંધ કરો",
+          "lang": "gu",
+          "gold": "card_block",
+          "pred": "card_block",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.3
+        },
+        {
+          "text": "કાર્ડથી ઓનલાઈન ખરીદી બંધ કરી દો",
+          "lang": "gu",
+          "gold": "card_controls",
+          "pred": "card_controls",
+          "conf": 0.9,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "કોઈએ મારી જાણ વગર મારા ખાતામાંથી પૈસા કાઢ્યા છે",
+          "lang": "gu",
+          "gold": "dispute",
+          "pred": "unknown",
+          "conf": 0.2,
+          "ok": false,
+          "ms": null
+        },
+        {
+          "text": "મને બેંકના માણસ જોડે વાત કરાવો",
+          "lang": "gu",
+          "gold": "human_agent",
+          "pred": "human_agent",
+          "conf": 0.95,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "નવું ખાતું ખોલાવવા શું શું લાવવું પડે",
+          "lang": "gu",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "હેલ્થ વીમો મળે છે તમારી પાસે",
+          "lang": "gu",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.2
+        },
+        {
+          "text": "એક વર્ષની એફડી પર કેટલું વ્યાજ મળે",
+          "lang": "gu",
+          "gold": "kb",
+          "pred": "kb",
+          "conf": 0.8,
+          "ok": true,
+          "ms": 0.3
+        },
+        {
+          "text": "આજે ક્રિકેટ મેચ કોણ જીત્યું",
+          "lang": "gu",
+          "gold": "unknown",
+          "pred": "unknown",
+          "conf": 0.2,
+          "ok": true,
+          "ms": null
         }
       ]
     }

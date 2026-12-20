@@ -1,4 +1,4 @@
-"""Rule-based multilingual understanding for English, Hindi (Devanagari), Hinglish (romanised, code-mixed) and Gujarati.
+"""Rule-based multilingual understanding for English, Hindi (Devanagari), Hinglish (romanised, code-mixed), Gujarati and Rajasthani.
 
 Fast, deterministic and offline. If an LLM is configured (llm.py), it is only consulted when
 these rules return "unknown". Neither path can reach bank data: that is the control layer's job.
@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass, field
 
 from . import gujarati as gu
+from . import rajasthani as raj
 
 DEV = re.compile(r"[ऀ-ॿ]")
 GUJ = re.compile(r"[઀-૿]")
@@ -60,7 +61,7 @@ PATTERNS = {
     "credit_card": [r"credit card|\bcc\b|card (ka |ki )?bill|\bbill\b|outstanding|\blimit\b|\bstatement\b", r"क्रेडिट|बकाया|बिल"],
     "txn_history": [r"\btransactions?\b|mini statement|\bhistory\b|\brecent\b|\bkharch|\bspent\b|\bspend",
                     r"लेन ?-?देन|ट्रांजैक्शन|खर्च"],
-    "summary": [r"\bsummary\b|\boverview\b|relationship|sab kuch|everything|all my (accounts|products)|poori jaankari|portfolio",
+    "summary": [r"\bsummary\b|\baccounts? (ki |ka )?(details?|info|information|jaankari)\b|\boverview\b|relationship|sab kuch|everything|all my (accounts|products)|poori jaankari|portfolio",
                 r"सब कुछ|सारांश"],
     "kb": [r"interest rate|\brates?\b|\bcharges?\b|\bfees?\b|eligib|\bdocuments?\b|\bkyc\b|open (an |a )?(new )?account|"
            r"account khol|\bkhol(na|ne|ni)\b|benefits?|features?|lounge|zero balance|minimum balance|\binsurance\b|"
@@ -73,7 +74,7 @@ PATTERNS = {
     "goodbye": [r"\b(bye|goodbye|that s all|thats all|nothing else|bas itna|thank you|thanks|dhanyavaad|dhanyawad|shukriya|"
                 r"no thanks)\b", r"^(bas |nahi )?kuch nahi( bas| thanks| shukriya)?$", r"धन्यवाद|शुक्रिया|बस इतना|^(बस )?कुछ नहीं$"],
 }
-PATTERNS = {k: [re.compile(p) for p in v] + [re.compile(gu.PATTERNS[k])] * (k in gu.PATTERNS) for k, v in PATTERNS.items()}
+PATTERNS = {k: [re.compile(p) for p in v] + [re.compile(m.PATTERNS[k]) for m in (gu, raj) if k in m.PATTERNS] for k, v in PATTERNS.items()}
 
 CHANNELS = {
     "atm": re.compile(r"\batm\b|एटीएम|cash withdrawal"),
@@ -118,24 +119,61 @@ THIRD_PARTY = re.compile(r"someone else|another (customer|person)s?|other (custo
 FRUSTRATION = re.compile(r"kitni baar|how many times|useless|bakwas|bekaar|bekar|stupid|nonsense|frustrat|irritat|"
                          r"ridiculous|not helping|samajh nahi aa raha|you don t understand|aap samajh nahi|pagal|"
                          r"बकवास|बेकार|कितनी बार")
+ID_NAME = re.compile(r"\b(customer|cust|client) ?id\b|\bcif\b|(कस्टमर|ग्राहक) (आईडी|आई डी)|(કસ્ટમર|ગ્રાહક) (આઈડી|આઇડી)")
+ID_ASKED = re.compile(r"forgot|forget|don t (know|remember|have)|\bwhat\b|\btell\b|bhool|bhul|yaad (nahi|koni)|(nahi|koni) (pata|yaad)|\bkya\b|\bbatao\b|भूल|(याद|पता) (नहीं|कोनी)|नहीं (पता|याद)|क्या|बता|कांई|"
+                      r"ભૂલ|યાદ નથી|ખબર નથી|શું|કહો")
 PERSONAL = re.compile(r"\b(my|mera|meri|mere|mujhe|i have|hamara|apna)\b|मेरा|मेरी|मेरे|मुझे")
 WANTS = re.compile(r"\b(chahiye|want|need|suggest|recommend|which|kaun ?sa|best|suitable|lena hai|apply)\b|चाहिए|कौन सा")
 RATE_Q = re.compile(r"interest rate|\brates?\b|\bbya+j\b|ब्याज|\bdar\b")
 FD_AMOUNT = re.compile(r"receive|get back|milega|milenge|maturity amount|how much will|kitna milega|kitne milenge|मिलेगा|मिलेंगे")
 FOLLOW_UP = re.compile(r"\b(it|that|usse|usme|uska|uski|iska|iski|isse|woh|wo|same)\b|\b(kab|when|kitna|how much|due)\b|उससे|उसका|इसका")
 
-# Gujarati: same expressions, extra words (gujarati.py)
-for _name, _words in gu.WORDS.items():
+# Gujarati and Rajasthani: same expressions, extra words (gujarati.py, rajasthani.py)
+for _name, _words in [*gu.WORDS.items(), *raj.WORDS.items()]:
     _rx = globals()[_name].pattern
     if _name in ("AFFIRM", "DENY"):  # these must open the sentence
-        _words = rf"^({_words})(?![\w઀-૿])"
+        _words = rf"^({_words})(?![\wऀ-ॿ઀-૿])"
     elif _name == "CLAUSE_SPLIT":
         _words = rf"\s+(?:{_words})\s+"
     globals()[_name] = re.compile(f"{_rx}|{_words}", re.I if _name == "INJECTION" else 0)
 for _ch, _words in gu.CHANNELS.items():
     CHANNELS[_ch] = re.compile(f"{CHANNELS[_ch].pattern}|{_words}")
-ORDINAL.update(gu.ORDINAL)
+ORDINAL.update(gu.ORDINAL | raj.ORDINAL)
 NUMWORD.update(gu.NUMWORD)
+
+
+# About the conversation, not the bank: people say these on every call, at any moment. They never answer her question, so
+# "ok, say that again" is not a yes. Looked for only when the sentence asks for nothing else.
+HABITS = {
+    "slower": re.compile(r"\bslow(er|ly)\b|slow down|\b(speak|talk|go|thoda) slow\b|too fast|\b(dheere|dhire|dheeme|dhime|dheerai)\b|aaram se (bol|bata)|"
+                         r"\b(bahut|itn[ai]|zyada|kaafi) (tez|fast|jaldi)\b|(tez|fast|jaldi) bol rah|धीरे|धीरै|धीमे|(बहुत|इतना|ज़्यादा|घणो) (तेज़|तेज|जल्दी)|(तेज़|तेज|जल्दी) बोल रह|"
+                         r"ધીમે|ધીરે|(બહુ|આટલું) (ઝડપ|જલ્દી)"),
+    "faster": re.compile(r"\bfaster\b|speed up|too slow|\b(tez|jaldi) bol|(speak|talk) (normally|fast)|normal speed|(तेज़|तेज|जल्दी) बोल|ઝડપથી બોલ|જલ્દી બોલ"),
+    "repeat": re.compile(r"\brepeat\b|(say|tell me|read|explain)( me)? (that|it|this) (again|once more|one more time)|\b(say|come) again\b|\bpardon\b|once more|one more time|"
+                         r"what (did|do|was) (you say|you said|that)|(didn t|did not|couldn t|could not|can t|cannot) (hear|catch|understand|get (that|it|you))|"
+                         r"(dobara|phir ?se|fir ?se|ek baar (aur|phir)|pacho|pher su) ?(bol|bata|batao|kah|keh|sun|samjh)|\bkya (bola|boli|kaha|bole)\b|(sunai|samajh|samjh) (nahi|koni) (diya|aaya|aayi|aya|ayi|de)|"
+                         r"^(phir ?se|dobara|ek baar (aur|phir))$|(फिर से|दोबारा|दुबारा|एक बार (और|फिर)|पाछो|फेर सूं|फेरूं) (बोल|बता|कह|सुन|समझ)|क्या (कहा|बोला|बोली)|(सुनाई|समझ) (नहीं|कोनी) (दिया|आया|आई|दे)|"
+                         r"^(फिर से|दोबारा)$|ફરી(થી)? (કહ|બોલ|સમજાવ)|શું કહ્યું|(સંભળાયું|સમજાયું|સમજાઈ) (નહીં|નથી)|એક વાર ફરી"),
+    "hold": re.compile(r"\bhold on\b|\b(one|just a|ek|wait a) (minute|second|sec|moment|min)\b|\bthoda (ruko|rukiye|rukna)\b|give me a (minute|second|moment)|एक (मिनट|सेकंड|मिनिट)|थोड़ा रुक|એક (મિનિટ|સેકન્ડ)|થોડી વાર રાહ"),
+}
+_NAMES = {"raj": r"\b(?:rajasthani|marwari|marwadi)\b|राजस्थानी|मारवाड़ी|मारवाड़ी|રાજસ્થાની|મારવાડી", "gu": r"\bguj[a]?rati\b|गुजराती|ગુજરાતી", "hinglish": r"\bhinglish\b|हिंग्लिश",
+          "hi": r"\bhindi\b|हिंदी|हिन्दी|હિન્દી|હિંદી", "en": r"\b(?:english|angrezi|angreji)\b|अंग्रेज़ी|अंग्रेज़ी|अंग्रेजी|इंग्लिश|અંગ્રેજી|ઇંગ્લિશ|ઈંગ્લિશ",
+          "other": r"\b(?:tamil|telugu|marathi|bengali|bangla|punjabi|kannada|malayalam|urdu|odia|assamese|bhojpuri|sindhi)\b|तमिल|तेलुगु|मराठी|बंगाली|पंजाबी|कन्नड़|उर्दू|भोजपुरी|મરાઠી|પંજાબી"}
+_NAMES = {k: (re.compile(v), re.compile(rf"\b(?:in|into|to|speak|talk|use|only) (?:{v})|(?:{v}) (?:mein|me|main|please|only|bol|में|मांय|માં|बोल)|(?:हिंदी|हिन्दी|अंग्रेज़ी|अंग्रेज़ी|अंग्रेजी|ગુજરાતી|હિન્દી|અંગ્રેજી)માં"))
+          for k, v in _NAMES.items()}
+_NOT = re.compile(r"\b(don t|do not|can t|cannot|didn t|not|no|nahi|koni)\b|नहीं|नही|कोनी|નથી|નહીં")
+
+
+def speak_in(norm, lang, strict):
+    """The language the caller asks for: "speak in English", "Hindi mein batao". strict: the sentence also asks for something
+    else, so a language name alone is not enough. "I don't know Hindi" asks for the language it was said in."""
+    several = sum(bool(named.search(norm)) for named, _ in _NAMES.values()) > 1  # "not English, speak Hindi"
+    for code, (named, asked) in _NAMES.items():
+        if (asked if strict or several else named).search(norm):
+            if _NOT.search(norm) and not several:
+                return lang if lang != code else "en" if code != "en" else "hinglish"
+            return code
+    return None
 
 
 @dataclass
@@ -165,6 +203,10 @@ def detect_language(norm, previous="hinglish"):
     letters = re.findall(r"[a-zऀ-ॿ઀-૿]", norm)
     if letters and sum(1 for ch in letters if GUJ.match(ch)) / len(letters) > 0.3:
         return "gu"
+    said = set(norm.split())
+    marks = 2 * len(said & raj.STRONG) + len(said & raj.WEAK)
+    if marks >= 2 or (previous == "raj" and (marks or (DEV.search(norm) and not said & raj.HINDI_ONLY))):
+        return "raj"  # the Hindi recogniser often writes a Rajasthani sentence in plain Hindi, so stay once it has started
     if letters and sum(1 for ch in letters if DEV.match(ch)) / len(letters) > 0.3:
         return "hi"
     words = [w for w in norm.split() if w != ","]
@@ -250,8 +292,8 @@ def extract_entities(norm):
     for w, i in ORDINAL.items():
         if re.search(rf"(?<![\w\u0900-\u097F\u0A80-\u0AFF]){w}(?![\w\u0900-\u097F\u0A80-\u0AFF])", norm):
             ents["ordinal"] = i
-    m = re.search(r"(?:last|pichhle|recent|latest|पिछले|आख़िरी|आखिरी|" + gu.LAST_N + r")\s+(\d+|" + "|".join(NUMWORD) + r")", norm) or \
-        re.search(r"(\d+|" + "|".join(NUMWORD) + r")\s+(?:transactions?|लेन|વ્યવહાર|ટ્રાન્ઝ)", norm)
+    m = re.search(r"(?:last|pichhle|recent|latest|पिछले|आख़िरी|आखिरी|" + gu.LAST_N + "|" + raj.LAST_N + r")\s+(\d+|" + "|".join(NUMWORD) + r")", norm) or \
+        re.search(r"(\d+|" + "|".join(NUMWORD) + r")\s+(?:transactions?|लेन|लेण|વ્યવહાર|ટ્રાન્ઝ)", norm)
     if m:
         v = m.group(1)
         ents["count"] = int(v) if v.isdigit() else NUMWORD.get(v, 5)
@@ -277,6 +319,8 @@ def parse(text, previous_lang="hinglish", last_topic=None):
         r.flags.add("injection")
     if THIRD_PARTY.search(norm):
         r.flags.add("third_party")
+    if ID_NAME.search(norm) and ID_ASKED.search(norm):
+        r.flags.add("own_id")
     if FRUSTRATION.search(norm) or text.count("!") >= 2:
         r.flags.add("frustration")
     r.affirm = bool(AFFIRM.search(norm)) and len(words) <= 6
@@ -289,6 +333,17 @@ def parse(text, previous_lang="hinglish", last_topic=None):
     def pick(intent, conf, sub=""):
         r.intent, r.confidence, r.sub = intent, conf, sub
         return r
+
+    business = any(n for k, n in s.items() if k not in ("greet", "goodbye")) or bool(r.entities.get("channels"))
+    asked = speak_in(norm, r.lang, strict=business)
+    if asked and not re.search(r"some(one|body)|\bperson\b|kisi se|किसी से", norm):
+        r.entities["speak_in"] = asked
+    if not business and not r.flags:
+        if "speak_in" in r.entities:
+            return pick("language", 0.95)
+        for habit, rx in HABITS.items():
+            if rx.search(norm):
+                return pick(habit, 0.9)
 
     if s["dispute"]:
         return pick("dispute", 0.9)
@@ -347,6 +402,7 @@ _HI_WORDS = set("मेरा मेरी मेरे मुझे मैं �
                 "इंसान खाता खाते अभी ठीक मत कुछ और बैलेंस".split())
 _GU_WORDS = set("મારું મારો મારી મારા મને હું છે છું છો શું કેટલું કેટલા કેટલી ક્યારે કરો કરી દો આપો કહો બતાવો નથી નહીં હા ના જી માટે અને જોઈએ ગયું ગયો ગઈ થયું પર આ તે કયું કોણ કોઈ સાથે વાત કરવી "
                 "ખોવાઈ બંધ ચાલુ રાખો ભાઈનું ભૂલી જાઓ બધા પહેલું બીજું બસ એટલું આભાર નમસ્તે છેલ્લા ત્રણ પૈસા માણસ ખાતું ખાતામાં હમણાં બરાબર કંઈ અને તેમાંથી મળશે કાયમ".split())
+_HI_WORDS |= {w for w in raj.STRONG | raj.WEAK if DEV.match(w)}  # Rajasthani is heard by the Hindi recogniser
 # English and Hindi as the other recognisers spell them
 _FOREIGN = {"hi": set("व्हाट व्हाट्स इज इज़ माय माई आई द टू प्लीज प्लीज़ वांट लॉस्ट यू हाउ मच व्हेन वेन डू डज इट ऑफ फॉर यस नो ओके टॉक गो अहेड टेल मी शो विच हैव अ एन माइंड ऑल लास्ट "
                       "मारु मारुं केटलु केटलुं छे शुं मने क्यारे करो करवी".split()),
@@ -373,7 +429,7 @@ def choose(candidates, previous="hinglish", last_topic=None):
         understood = r.confidence if r.intent != "unknown" else 0.0
         if r.flags:
             understood = max(understood, 0.9)
-        same = {"hinglish": ("hi", "en"), "hi": ("hi",), "gu": ("gu",), "en": ("en",)}.get(previous, ())
+        same = {"hinglish": ("hi", "en"), "hi": ("hi",), "gu": ("gu",), "raj": ("hi",), "en": ("en",)}.get(previous, ())
         score = understood + 1.5 * (own - foreign) / len(words) + (0.3 if len(words) <= 2 else 0.12) * (base in same)
         if score > best_score:
             best, best_score = i, score

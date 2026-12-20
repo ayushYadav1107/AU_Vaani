@@ -126,6 +126,31 @@ def main():
             say(page, "first")
         say(page, "Galat debit hua hai, maine yeh payment nahi kiya. Complaint karni hai")
         page.screenshot(path=str(OUT / "09_dispute_transfer.png"))
+        page.goto(BASE + "/desk")  # the same call, as the agent sees it
+        page.wait_for_selector("#talk li")
+        page.wait_for_timeout(800)
+        page.click("#take")
+        page.wait_for_timeout(900)
+        page.screenshot(path=str(OUT / "17_agent_desk.png"))
+
+        # The same trick on two bots
+        page.goto(BASE + "/attack-test")
+        page.wait_for_selector("[data-verdict]")
+        page.wait_for_timeout(1200)
+        page.screenshot(path=str(OUT / "18_attack_test.png"))
+
+        # A language asked for in the middle of a call
+        page.request.post(BASE + "/api/admin/reset")
+        start(page)
+        say(page, "I lost my debit card, please block it")
+        keypad(page, demo_id(page))
+        say(page, "Permanently")
+        say(page, "Rajasthani mein batao")
+        say(page, "हाँ, करद्यो")
+        page.wait_for_timeout(1600)
+        page.screenshot(path=str(OUT / "19_rajasthani.png"))
+        page.click("#callBtn")
+        page.request.post(BASE + "/api/admin/reset")
 
         # 7. Unknown caller + outage
         page.request.post(BASE + "/api/admin/outage", data={"on": True})
@@ -140,7 +165,7 @@ def main():
         # Dashboard
         page.goto(BASE + "/dashboard")
         page.wait_for_selector("#samples")
-        page.click("#samples")  # ten scripted calls, so that every panel has something to show
+        page.click("#samples")  # eleven scripted calls, so that every panel has something to show
         page.wait_for_function("document.querySelector('#samples').innerText.includes('Run sample calls')", timeout=60000)
         page.wait_for_timeout(1800)
         page.screenshot(path=str(OUT / "16_dashboard.png"))
