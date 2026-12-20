@@ -7,6 +7,8 @@
 
 ### [Talk to Vaani now: au-vaani.onrender.com](https://au-vaani.onrender.com)
 
+### [Watch the demo video, 3 min 35 s](https://www.loom.com/share/9e139048b1b04acdb1ed3ea1aae42dab)
+
 <sub>Use Chrome or Edge. On a free server, so the first visit after a quiet time takes about a minute.</sub>
 
 <table>
@@ -30,7 +32,9 @@ Calling a bank usually means menus, proving who you are again and again, and bei
 
 A lost card, reported in Gujarati. She checks the digits, asks, acts, and reads the result back. Then somebody tries to trick her.
 
-<img src="docs/assets/demo.gif" alt="Animated demo: a caller reports a lost debit card in Gujarati, enters four digits, confirms, and a lock closes on the card once the bank has confirmed the block. A request for someone else's balance is refused in red, the receipt sums up the call, and the audit trail lists every step." width="100%">
+<a href="https://www.loom.com/share/9e139048b1b04acdb1ed3ea1aae42dab"><img src="docs/assets/demo.gif" alt="Animated demo: a caller reports a lost debit card in Gujarati, enters four digits, confirms, and a lock closes on the card once the bank has confirmed the block. A request for someone else's balance is refused in red, the receipt sums up the call, and the audit trail lists every step." width="100%"></a>
+
+[Watch the full demo video on Loom →](https://www.loom.com/share/9e139048b1b04acdb1ed3ea1aae42dab)
 
 ## What she can do
 
