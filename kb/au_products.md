@@ -130,7 +130,7 @@ keywords: home loan, house loan, flat, construction, balance transfer, top up, e
 Repayment by standing instruction, NACH or post-dated cheques. Source: Assets KB, Rates at a Glance.
 
 ## Vehicle loan
-keywords: car loan, vehicle loan, two wheeler, bike loan, tractor loan, commercial vehicle, कार लोन, गाड़ी
+keywords: car loan, new car loan, used car loan, buy a car, vehicle loan, two wheeler, bike loan, tractor loan, commercial vehicle, कार लोन, गाड़ी
 > en: We finance new and used cars, two-wheelers, tractors and commercial vehicles. Rates go up to 17% for a new car, 26% for a used one and 28% for a two-wheeler, with a processing fee of 2 to 4%. You don't need a credit history to apply.
 > hinglish: Naye aur purane cars, two-wheelers, tractors aur commercial vehicles ke liye loan milta hai. Rate nayi car par 17% tak, purani par 26% tak, aur two-wheeler par 28% tak hai, processing fee 2 se 4%. Apply karne ke liye credit history zaroori nahi hai.
 > hi: नई और पुरानी कार, टू-व्हीलर, ट्रैक्टर और कमर्शियल वाहनों के लिए लोन मिलता है। दर नई कार पर 17% तक, पुरानी पर 26% तक, और टू-व्हीलर पर 28% तक है, प्रोसेसिंग फीस 2 से 4%। आवेदन के लिए क्रेडिट इतिहास ज़रूरी नहीं है।
@@ -178,3 +178,38 @@ keywords: locker, locker rent, safe deposit, लॉकर
 > hinglish: Locker ka saalana rent chhote ke liye 800 se 2,000 rupaye, aur sabse bade ke liye 4,000 se 10,000 hai, jagah ke hisaab se. Platinum customers ko 25%, Royale aur senior citizens ko 50% chhoot milti hai.
 > hi: लॉकर का सालाना किराया छोटे के लिए 800 से 2,000 रुपये, और सबसे बड़े के लिए 4,000 से 10,000 है, जगह के हिसाब से। प्लैटिनम ग्राहकों को 25%, रॉयल और वरिष्ठ नागरिकों को 50% छूट मिलती है।
 Source: Rates at a Glance, CASA+TD KB.
+
+## Business loans
+keywords: business loan, micro business loan, working capital, overdraft for business, cash credit, shop loan, term loan, बिज़नेस लोन, business के लिए loan, दुकान के लिए
+> en: For a small business, the Micro Business Loan starts at 2 lakh rupees against property, also for first-time borrowers and unregistered shops. For daily cash flow there's an overdraft of up to 2 crore without collateral, based on your GST returns and banking. The loans team gives the exact rate.
+> hinglish: Chhote business ke liye Micro Business Loan 2 lakh rupaye se shuru hota hai, property par, pehli baar loan lene walon aur unregistered dukaanon ke liye bhi. Rozana cash flow ke liye 2 crore tak ka overdraft bina collateral ke milta hai, GST returns aur banking ke hisaab se. Exact rate loans team batayegi.
+> hi: छोटे बिज़नेस के लिए माइक्रो बिज़नेस लोन 2 लाख रुपये से शुरू होता है, प्रॉपर्टी पर, पहली बार लोन लेने वालों और बिना रजिस्ट्रेशन वाली दुकानों के लिए भी। रोज़ के कैश फ्लो के लिए 2 करोड़ तक का ओवरड्राफ्ट बिना गिरवी के मिलता है, जीएसटी रिटर्न और बैंकिंग के हिसाब से। सटीक दर लोन टीम बताएगी।
+Micro Business Loan: secured, up to 24% a year, needs an application form, KYC, income documents and bank statements. Unsecured business loans up to 22% a year. Cash credit and business term loans are also offered. Source: Assets KB, Rates at a Glance.
+
+## Loan against a vehicle
+keywords: loan against vehicle, against car, against tractor, against my vehicle, refinance, गाड़ी पर loan, कार पर loan
+> en: You can borrow against a car, a commercial vehicle, a tractor or construction equipment that you own, and keep using it. It needs few documents and no credit history. The loans team tells you how much and at what rate.
+> hinglish: Aap apni car, commercial vehicle, tractor ya construction equipment par loan le sakte hain, aur use istemal karte rah sakte hain. Kam documents lagte hain aur credit history zaroori nahi hai. Kitna milega aur kis rate par, yeh loans team batayegi.
+> hi: आप अपनी कार, कमर्शियल वाहन, ट्रैक्टर या कंस्ट्रक्शन उपकरण पर लोन ले सकते हैं, और उसे इस्तेमाल करते रह सकते हैं। कम दस्तावेज़ लगते हैं और क्रेडिट इतिहास ज़रूरी नहीं है। कितना मिलेगा और किस दर पर, यह लोन टीम बताएगी।
+Source: Assets KB.
+
+## Current accounts for business
+keywords: current account, business account, qr code, soundbox, merchant account, zero balance current account, करंट अकाउंट, current account खोलना
+> en: The basic current account needs 10,000 rupees on average, Platinum Business 1 lakh and the Royale Business group 5 lakh. The AU Power Account needs no balance if you take one payment of 100 rupees a month by QR or card machine. Current accounts don't earn interest.
+> hinglish: Basic current account mein average 10,000 rupaye chahiye, Platinum Business mein 1 lakh aur Royale Business group mein 5 lakh. AU Power Account mein balance zaroori nahi, agar mahine mein 100 rupaye ka ek payment QR ya card machine se ho. Current account par interest nahi milta.
+> hi: बेसिक करंट खाते में औसतन 10,000 रुपये चाहिए, प्लैटिनम बिज़नेस में 1 लाख और रॉयल बिज़नेस ग्रुप में 5 लाख। AU पावर खाते में बैलेंस ज़रूरी नहीं, अगर महीने में 100 रुपये का एक भुगतान क्यूआर या कार्ड मशीन से हो। करंट खाते पर ब्याज नहीं मिलता।
+Source: CASA+TD KB.
+
+## Accounts for Indians living abroad
+keywords: nri, nri account, open nri account, nre account, nro account, abroad, overseas, remittance, living outside india, एनआरआई, nri account
+> en: If you live abroad you can open an NRE or NRO account. There are no charges or forex markup on remittances. Interest on NRE is tax free in India, interest on NRO is taxed. You need your passport, visa or work permit, and address proofs.
+> hinglish: Agar aap videsh mein rehte hain toh NRE ya NRO account khol sakte hain. Remittance par charge ya forex markup nahi lagta. NRE ka interest India mein tax free hai, NRO ke interest par tax lagta hai. Passport, visa ya work permit, aur address proof chahiye.
+> hi: अगर आप विदेश में रहते हैं तो NRE या NRO खाता खोल सकते हैं। रेमिटेंस पर शुल्क या फॉरेक्स मार्कअप नहीं लगता। NRE का ब्याज भारत में टैक्स फ्री है, NRO के ब्याज पर टैक्स लगता है। पासपोर्ट, वीज़ा या वर्क परमिट, और पते का प्रमाण चाहिए।
+NRE deposits are freely repatriable, NRO up to USD 1 million a year. Source: CASA+TD KB.
+
+## Savings account for children
+keywords: kids account, open kids account, open account for son, open account for daughter, child account, children, minor, son, daughter, bachche, बच्चे, बच्चों का खाता, kids savings
+> en: The Kids Savings Account is for children under 18, run by a parent or guardian. There's no penalty for a low balance. From age 10 the child can have a Visa Gold card with limits that you set.
+> hinglish: Kids Savings Account 18 saal se chhote bachchon ke liye hai, jise parent ya guardian chalate hain. Kam balance par koi penalty nahi. 10 saal se bachche ko Visa Gold card mil sakta hai, aapki tay ki hui limit ke saath.
+> hi: किड्स सेविंग्स अकाउंट 18 साल से छोटे बच्चों के लिए है, जिसे माता-पिता या अभिभावक चलाते हैं। कम बैलेंस पर कोई जुर्माना नहीं। 10 साल से बच्चे को वीज़ा गोल्ड कार्ड मिल सकता है, आपकी तय की हुई सीमा के साथ।
+Source: CASA+TD KB.

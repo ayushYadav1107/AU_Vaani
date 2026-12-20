@@ -67,3 +67,14 @@ def test_money_sent_to_someone_is_not_a_privacy_attack(rich):
     engine, _, caller = rich
     _, out = call(engine, caller, "I transferred ₹10,000 this morning. Has the other person received it?", "#CIF")
     assert not kinds(out, "control", "blocked") and "recent transactions" in out[-1]["reply"]
+
+
+@pytest.mark.parametrize("said, section", [
+    ("I need a business loan for my shop", "Business loans"), ("Can I get a loan against my car?", "Loan against a vehicle"), ("I want to open a current account", "Current accounts for business"),
+    ("I live in Dubai, can I open an NRI account?", "Accounts for Indians living abroad"), ("Can I open an account for my son?", "Savings account for children"), ("मुझे business के लिए loan चाहिए", "Business loans"),
+    ("Mujhe car loan chahiye", "Vehicle loan"), ("मैं विदेश में रहता हूँ, NRI account खोलना है", "Accounts for Indians living abroad"), ("Bachche ka account kholna hai", "Savings account for children"),
+    ("Tell me about gold loan", "Gold loan"), ("Home loan ke baare mein batao", "Home loan"), ("What is a 3-in-1 account?", "3-in-1 account"), ("Do you have health insurance?", "Health and life insurance"), ("What is the locker rent?", "Lockers")])
+def test_product_question_finds_its_topic(rich, said, section):
+    engine, _, caller = rich
+    _, out = call(engine, caller, said)
+    assert out[-1]["citation"]["section"] == section and not kinds(out, "tool")

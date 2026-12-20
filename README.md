@@ -188,6 +188,8 @@ Open **http://localhost:8000** in Chrome or Edge. The first start installs every
 | Call the API from my own code | [Build with the API](docs/guide/integration.md), [API reference](docs/guide/api.md) |
 | Teach her a new question or language | [Extending Vaani](docs/guide/extending.md) |
 | Know why it was built this way | [Design decisions](docs/guide/design-decisions.md) |
+| Know its limits, risks, cost and outside services | [Limits, risks and what we use](docs/guide/limits-and-disclosure.md) |
+| Read one call exactly as it was logged | [A sample audit trail](docs/guide/sample-audit-trail.md) |
 | See where data is kept | [Data and storage](docs/guide/data-storage.md) |
 | Read everything | [The guide](docs/guide/README.md), also in the app at `/docs` |
 

@@ -11,8 +11,8 @@ const files = import.meta.glob<string>("../../docs/guide/*.md", { query: "?raw",
 const TEXT: Record<string, string> = Object.fromEntries(Object.entries(files).map(([p, t]) => [p.split("/").pop()!.replace(".md", ""), t.replace(/\r\n/g, "\n")]));
 const SECTIONS: [string, string[]][] = [
   ["Start here", ["overview", "quick-start", "reproduce", "using-the-app", "glossary", "troubleshooting"]],
-  ["How it works", ["call-flow", "voice", "control-layer", "understanding", "knowledge-base", "audit-privacy", "data-storage", "design-decisions"]],
-  ["Build with it", ["api", "integration", "extending", "configuration", "testing"]],
+  ["How it works", ["call-flow", "voice", "control-layer", "understanding", "knowledge-base", "audit-privacy", "sample-audit-trail", "data-storage", "design-decisions"]],
+  ["Build with it", ["api", "integration", "extending", "configuration", "testing", "limits-and-disclosure"]],
 ];
 const ORDER = SECTIONS.flatMap(([, p]) => p).filter((p) => TEXT[p]);
 const title = (p: string) => TEXT[p].match(/^# (.+)$/m)![1];

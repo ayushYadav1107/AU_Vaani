@@ -183,6 +183,8 @@ DISPUTE_MORE = re.compile(r"(don t|do not|dont) (recognise|recognize)|recognise 
 SUGGEST = re.compile(r"suit me|suitable|would suit|मेरे लिए कौन|सही रहेगा|which card offers|कौन सा card (है|बेहतर)|बेहतर benefits|lounge access वाला|cannot maintain|maintain नहीं कर सकता|fixed for everyone|सभी के लिए fixed|flexib|personal loan (of|चाहिए)|का personal loan")
 INVEST = re.compile(r"(invest|rakhne|रखने|keep).*(year|years|saal|साल|month|months|महीन)|deposit options|fd options")
 PREMATURE = re.compile(r"premature")
+PRODUCT = re.compile(r"loan against|(car|gaadi|gadi|tractor|कार|गाड़ी|गाड़ी|ट्रैक्टर) (par|pe|पर) loan|business (loan|ke liye|के लिए)|बिज़नेस लोन|working capital|current account (khol|खोल|open|chahiye|चाहिए)|(open|which|kaunsa|a) (an? )?(business )?current account|"
+                     r"\bnri\b|\bnre\b|\bnro\b|एनआरआई|(kids?|child|children s?|minor) (savings )?account|account for my (son|daughter|child|kid)|(bachche|bachchon|bete|beti|बच्चे|बच्चों|बेटे|बेटी) (ka|ke|ki|का|के|की) (liye )?(लिए )?(naya )?(account|खाता|khata)")
 CARD_STUCK = re.compile(r"(retained|swallowed|stuck|फँस|फंस|phas|atak).*(block|ब्लॉक)")
 TXN_ASK = re.compile(r"transaction|\bpaid\b|payment (was|का|किया|kiya)|transferred|transfer (किए|kiye)|salary (was )?credit|salary credited|salary kab|last salary|refund|credited|credit हुआ|credit hua|\bspen[dt]\b|खर्च|deducted|कटे थे|kate the|debit from|debit hua|debit हुआ")
 
@@ -374,6 +376,8 @@ def parse(text, previous_lang="hinglish", last_topic=None):
     if s["human_agent"]:
         return pick("human_agent", 0.95)
     if PREMATURE.search(norm) or SUGGEST.search(norm):
+        return pick("kb", 0.85)
+    if PRODUCT.search(norm) and not re.search(r"\bemis?\b|outstanding|\bdue\b|balance (kitna|kya|batao)|कितना बाकी|block", norm):
         return pick("kb", 0.85)
     if CARD_STUCK.search(norm):
         return pick("card_block", 0.9)
