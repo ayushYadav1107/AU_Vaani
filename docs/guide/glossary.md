@@ -26,6 +26,7 @@
 | Containment | The share of calls finished without a person. "Resolved by Vaani" on the dashboard |
 | Control layer | The code that allows or refuses every lookup and action |
 | Hinglish | Hindi written in Latin letters and mixed with English |
+| Hands-free | The microphone stays open, and Vaani takes turns by herself |
 | Held-out set | Test sentences the rules were never tuned on |
 | Intent | What the caller wants, such as `balance` or `card_block` |
 | LLM | Large language model. Optional here |

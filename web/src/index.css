@@ -38,6 +38,13 @@
   --color-s2: #e0611a;
   --color-s3: #2f8fb5;
 
+  /* one colour per topic: strong for icons and text, soft for backgrounds */
+  --color-money: #0a6f68;  --color-money-2: #d8f3f0;
+  --color-cards: #a54607;  --color-cards-2: #ffe7d3;
+  --color-products: #2459b8;  --color-products-2: #dfeafe;
+  --color-people: #b4245a;  --color-people-2: #ffe0ea;
+  --color-safety: #b42318;  --color-safety-2: #ffe1de;
+
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow-pop: 0 0 0 1px rgba(28, 15, 48, 0.06), 0 8px 30px -6px rgba(28, 15, 48, 0.16), 0 2px 6px -2px rgba(28, 15, 48, 0.08);
 
@@ -124,6 +131,76 @@ dialog::backdrop { background: rgba(28, 15, 48, 0.6); }
 .site-nav { view-transition-name: site-nav; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.18s; }
 
+/* ------------------------------------------------------------------ Vaani, the character */
+.vaani .v-body { transform-origin: 100px 170px; animation: v-breathe 3.6s ease-in-out infinite; }
+.vaani .v-shadow { transform-origin: 98px 187px; animation: v-shadow 3.6s ease-in-out infinite; }
+.vaani .v-eyes { transform-origin: 100px 92px; animation: v-blink 4.8s infinite; }
+.vaani .v-look { transform: translate(var(--ex, 0), var(--ey, 0)); transition: transform 0.12s ease-out; }
+.vaani.is-thinking .v-look { transform: translate(5px, -5px); transition: transform 0.3s; }
+.vaani.is-speaking .v-body { animation-duration: 1.15s; }
+.vaani.is-ringing .v-body { animation: v-shake 0.6s ease-in-out infinite; }
+.vaani.is-happy .v-body { animation: v-jump 0.7s var(--ease-out) 2, v-breathe 3.6s 1.4s ease-in-out infinite; }
+.vaani.is-refused .v-body { animation: v-no 0.5s ease-in-out 2, v-breathe 3.6s 1s ease-in-out infinite; }
+.vaani .v-talk { transform-origin: 100px 119px; animation: v-talk 0.42s ease-in-out infinite alternate; }
+.vaani .v-pop { transform-box: fill-box; transform-origin: center; animation: v-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.vaani .v-wave { animation: v-wave 0.9s ease-in-out infinite alternate; }
+.vaani .v-float { animation: v-float 3s ease-in-out infinite; }
+.vaani .v-twinkle path { transform-box: fill-box; transform-origin: center; animation: v-twinkle 1.1s ease-in-out infinite alternate; }
+.vaani .v-twinkle path + path { animation-delay: 0.4s; }
+.vaani .v-dots > * { animation: v-dots 1.5s infinite both; }
+.vaani .v-dots > :nth-child(2) { animation-delay: 0.2s; } .vaani .v-dots > :nth-child(3) { animation-delay: 0.4s; }
+.vaani .v-rings circle { transform-origin: 100px 88px; animation: v-ring 1.9s ease-out infinite; stroke-width: calc(3px + var(--lv, 0) * 16px); }
+.vaani .v-rings circle + circle { animation-delay: 0.95s; }
+@keyframes v-breathe { 50% { transform: translateY(-3px) scale(1.012, 0.992); } }
+@keyframes v-shadow { 50% { transform: scaleX(0.93); } }
+@keyframes v-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.08); } }
+@keyframes v-talk { from { transform: scale(0.8, 0.3); } to { transform: scale(1.05, 1.1); } }
+@keyframes v-shake { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes v-jump { 40% { transform: translateY(-16px) scale(0.97, 1.04); } 80% { transform: scale(1.05, 0.94); } }
+@keyframes v-no { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes v-pop { from { transform: scale(0) rotate(-20deg); } }
+@keyframes v-wave { from { transform: rotate(-8deg); } to { transform: rotate(16deg); } }
+@keyframes v-float { 50% { transform: translateY(-7px); } }
+@keyframes v-twinkle { from { transform: scale(0.5); opacity: 0.4; } }
+@keyframes v-dots { 0%, 20% { opacity: 0; transform: translateY(5px); } 45%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes v-ring { from { transform: scale(0.96); opacity: 0.75; } to { transform: scale(1.24); opacity: 0; } }
+
+.sticker { border: 4px solid white; box-shadow: 0 2px 8px rgba(28, 15, 48, 0.2), 0 0 0 1px rgba(28, 15, 48, 0.06); transition: rotate 0.3s var(--ease-out), scale 0.3s var(--ease-out); }
+.sticker .vaani * { animation: none !important; }
+.sticker:hover { rotate: 5deg !important; scale: 1.07; }
+.sticker:hover .vaani .v-body { animation: v-breathe 0.8s ease-in-out infinite !important; }
+.sticker.is-locked { box-shadow: none; border: 2px dashed var(--color-line-2); }
+.sticker.is-locked .vaani { filter: brightness(0); opacity: 0.1; }
+.sticker-toast { animation: toast 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) both, fade-out 0.4s 4.8s forwards; }
+.sticker-toast .sticker { animation: slap 0.5s 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@media (width < 64rem) { .sticker-toast { translate: -50% 0; } }
+@keyframes toast { from { transform: translateX(-130%); } }
+@keyframes slap { from { transform: scale(2.2) rotate(30deg); opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; transform: translateX(-24px); } }
+.confetti i { position: absolute; top: -20px; width: 9px; animation: confetti 1.9s cubic-bezier(0.2, 0.5, 0.6, 1) both; }
+@keyframes confetti { to { transform: translate(var(--dx), 105vh) rotate(var(--r)); opacity: 0.6; } }
+
+.appear { opacity: 0; transform: translateY(22px); transition: opacity 0.6s var(--ease-out), transform 0.7s var(--ease-out); }
+.appear[data-on="true"] { opacity: 1; transform: none; }
+
+/* The panel above the conversation: its colour says whose turn it is. */
+.stage { background: var(--color-brand-2); transition: background-color 0.5s ease; }
+.stage[data-mood="listening"] { background: var(--color-money-2); } .stage[data-mood="ringing"] { background: var(--color-cards-2); }
+.stage[data-mood="refused"] { background: var(--color-safety-2); } .stage[data-mood="happy"] { background: #d9f5e5; }
+.stage[data-mood="keypad"] { background: #fff0cf; } .stage[data-mood="transfer"] { background: var(--color-products-2); } .stage[data-mood="idle"] { background: var(--color-subtle); }
+
+/* A spark runs along the strip on every turn and lights each step as it passes. */
+.flow-step { animation: flow-in 0.45s var(--ease-out) both; }
+.flow-spark { animation: spark 0.95s var(--ease-out) both; }
+@keyframes flow-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes spark { from { left: 0; opacity: 1; } 85% { opacity: 1; } to { left: 100%; opacity: 0; } }
+
+.ticker { display: flex; width: max-content; animation: ticker 60s linear infinite; }
+.ticker:hover { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.bubble-in { animation: bubble-in 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+@keyframes bubble-in { from { opacity: 0; transform: scale(0.8) translateY(10px); } }
+
 /* Waiting for a reply: appears only if it takes longer than a blink. */
 .thinking { animation: fade-in 0.2s 0.18s var(--ease-out) both; }
 .thinking i { display: block; width: 5px; height: 5px; border-radius: 9999px; background: var(--color-brand); animation: bob 1s infinite ease-in-out; }
@@ -134,5 +211,8 @@ dialog::backdrop { background: rgba(28, 15, 48, 0.6); }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
+  .ticker { animation: none !important; }
+  .confetti { display: none; }
+  .appear { opacity: 1; transform: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

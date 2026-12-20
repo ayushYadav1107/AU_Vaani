@@ -2,11 +2,13 @@
 // Layout follows support-inbox products: callers list · transcript with composer · details pane.
 // Element ids (#callBtn, #textIn, #sendBtn, #keys, #transcript, #callerHint, #ttsToggle ...) are used by docs/*.py.
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ArrowUp, Check, CornerDownLeft, Delete, FileText, Grid3x3, Headphones, MessageCircleQuestion, Mic, Phone, PhoneOff, Search, Square } from "lucide-react";
+import { ArrowRight, ArrowUp, Check, CornerDownLeft, Delete, FileText, Grid3x3, Headphones, MessageCircleQuestion, Mic, Phone, PhoneOff, RotateCcw, Search, Square } from "lucide-react";
 import { api, Avatar, btn, cx, initials, Kbd, intentName, LANG, Prop, Section, Shell, Status, type Ev, type Tone } from "./ui";
 import Ask from "./Ask";
 import Tour from "./Tour";
-import { completeMissions, doneMissions, GROUPS, MISSIONS, PROMPTS, suggest, type Lang } from "./prompts";
+import Vaani, { Confetti, StickerToast, Sticker, type Mood } from "./Character";
+import { ALL, canListen, Voice, type Heard } from "./voice";
+import { completeMissions, doneMissions, GROUPS, MISSIONS, PROMPTS, resetMissions, suggest, type Lang } from "./prompts";
 
 type Caller = { name: string; mobile: string; cif_last4: string; products: string[] };
 type CallState = { language: string; auth: string; auth_step?: string | null; customer?: string | null; action_stage?: string | null; pending?: string | null; slot?: string | null; offer?: string | null };
@@ -19,7 +21,7 @@ type Item =
   | { kind: "transfer"; t: Transfer };
 
 const SCENARIOS = GROUPS.flatMap((g) => PROMPTS.filter((p) => p.group === g.id).flatMap((p) =>
-  (["en", "hi", "hinglish"] as Lang[]).map((l) => ({ g: g.title, label: p.title, lang: LANG[l], say: p.say[l] }))));
+  (["en", "hi", "hinglish", "gu"] as Lang[]).map((l) => ({ g: g.title, label: p.title, lang: LANG[l], say: p.say[l] }))));
 
 /** What the last turn did, in the order it happened. Built only from the events the backend returned. */
 type Step = { name: string; value: string; tone: Tone };
@@ -78,38 +80,17 @@ function stageIndex(st: CallState | null) {
   return s === "proposed" ? 2 : s === "confirmed" ? 3 : s === "executed" ? 4 : s === "verified" ? 5 : st.auth === "verified" ? 1 : 0;
 }
 
-const SR: any = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-
-/** Live microphone level while listening (real input, via an AnalyserNode). Empty if the mic can't be opened. */
-function useMicLevels(on: boolean, bars = 28) {
+/** Loudness history for the waveform, read from the open microphone. */
+function useLevels(voice: Voice, on: boolean, bars = 28) {
   const [levels, setLevels] = useState<number[]>([]);
   useEffect(() => {
     if (!on) { setLevels([]); return; }
-    let stop = false, raf = 0, ctx: AudioContext | null = null, stream: MediaStream | null = null;
-    navigator.mediaDevices?.getUserMedia({ audio: true }).then((s) => {
-      if (stop) { s.getTracks().forEach((t) => t.stop()); return; }
-      stream = s; ctx = new AudioContext();
-      const an = ctx.createAnalyser(); an.fftSize = 512;
-      ctx.createMediaStreamSource(s).connect(an);
-      const buf = new Uint8Array(an.fftSize);
-      let last = 0;
-      const tick = (t: number) => {
-        if (stop) return;
-        if (t - last > 60) {
-          last = t;
-          an.getByteTimeDomainData(buf);
-          let sum = 0; for (const v of buf) sum += ((v - 128) / 128) ** 2;
-          const rms = Math.min(1, Math.sqrt(sum / buf.length) * 4);
-          setLevels((l) => [...l.slice(-(bars - 1)), rms]);
-        }
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    }).catch(() => {});
-    return () => { stop = true; cancelAnimationFrame(raf); stream?.getTracks().forEach((t) => t.stop()); ctx?.close(); };
-  }, [on, bars]);
+    const id = setInterval(() => setLevels((l) => [...l.slice(-(bars - 1)), voice.level]), 60);
+    return () => clearInterval(id);
+  }, [on, voice, bars]);
   return levels;
 }
+const LISTEN: [string, string][] = [["auto", "Automatic"], ["en-IN", "English"], ["hi-IN", "Hindi"], ["gu-IN", "Gujarati"]];
 
 export default function Simulator() {
   const [health, setHealth] = useState<{ ok: boolean | null; text: string }>({ ok: null, text: "Connecting…" });
@@ -124,7 +105,9 @@ export default function Simulator() {
   const [text, setText] = useState("");
   const [tts, setTts] = useState(true);
   const [outage, setOutage] = useState(false);
-  const [micLang, setMicLang] = useState("hi-IN");
+  const [micLang, setMicLang] = useState("auto");
+  const [handsFree, setHandsFree] = useState(false);  // microphone open for the whole call
+  const greeting = useRef<{ text: string; lang: string } | null>(null);
   const [listening, setListening] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [micMsg, setMicMsg] = useState("");
@@ -134,6 +117,10 @@ export default function Simulator() {
   const [palette, setPalette] = useState(false);
   const [busy, setBusy] = useState(false);
   const [steps, setSteps] = useState<Step[]>([]);
+  const [flash, setFlash] = useState<Mood | null>(null);  // a short reaction to what just happened
+  const [ringing, setRinging] = useState(false);
+  const [party, setParty] = useState(0);
+  const [newSticker, setNewSticker] = useState<string | null>(null);
   const [lastCall, setLastCall] = useState<string | null>(null);
   const [left, setLeft] = useState<"callers" | "try">("callers");
   const [done, setDone] = useState(doneMissions);
@@ -146,9 +133,12 @@ export default function Simulator() {
   const callRef = useRef<string | null>(null);
   const kpRef = useRef("");
   const ttsRef = useRef(true); ttsRef.current = tts;
-  const recRef = useRef<any>(null);
-  const listeningRef = useRef(false);
+  const handsRef = useRef(false);
+  const voiceRef = useRef<Voice>(null);
+  voiceRef.current ??= new Voice({} as any);
+  const voice = voiceRef.current;
   const busyRef = useRef(false);
+  const flashTimer = useRef(0);
   // Voice turn latency, measured in the browser: speech recognised (final result) → Vaani's reply audio starts.
   // Includes network + backend + speech-synthesis start-up; excludes the recogniser's own end-of-speech wait.
   const voiceT0 = useRef<number | null>(null);
@@ -156,7 +146,7 @@ export default function Simulator() {
   const transcriptBox = useRef<HTMLDivElement>(null);
   const timelineBox = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const levels = useMicLevels(listening);
+  const levels = useLevels(voice, handsFree);
 
   const setKp = (v: string) => { kpRef.current = v; setKpState(v); };
   const caller = sel === "unknown" ? null : callers[+sel];
@@ -170,10 +160,16 @@ export default function Simulator() {
   // ---------------------------------------------------------------- setup
   useEffect(() => {
     api("/api/health")
-      .then((h) => { setHealth({ ok: true, text: `Online, ${h.llm ? "rules + LLM" : "rules only"}, ${h.kb_sections} help topics` }); setOutage(h.bank_outage); })
+      .then((h) => { setHealth({ ok: true, text: `Online, ${h.llm ? "rules + LLM" : "rules only"}, ${h.kb_sections} help topics` }); setOutage(h.bank_outage); greeting.current = h.greeting; })
       .catch(() => setHealth({ ok: false, text: "Backend not reachable" }));
     api<Caller[]>("/api/demo/callers").then(setCallers).catch(() => {});
     document.title = "Live call · AU Vaani";
+    // Connect the online voice on the first click or key press anywhere, long before she has to speak.
+    // Not on the click that starts a call: she speaks right then, and a cancelled warm-up would only be in the way.
+    const warm = (e?: Event) => { if (ttsRef.current && !(e?.target as Element | null)?.closest?.("#callBtn, [data-ask]")) voice.warm(); };
+    warm();
+    addEventListener("pointerdown", warm, true); addEventListener("keydown", warm, true);
+    return () => { removeEventListener("pointerdown", warm, true); removeEventListener("keydown", warm, true); voice.hush(); voice.closeMic(); };
   }, []);
 
   // Arriving from a question on the home page: start the call and say it.
@@ -214,26 +210,33 @@ export default function Simulator() {
     try { await work(); return true; } catch (e) {
       const gone = String(e).includes("Unknown call");
       setItems((x) => [...x, { kind: "sys", text: gone ? "The server restarted, so this call is gone. Start a new one." : "No answer from the server. Check that it is running, then try again." }]);
-      if (gone) { stopMic(); callRef.current = null; setCallId(null); }
+      if (gone) { voice.closeMic(); setHandsFree(false); callRef.current = null; setCallId(null); }
       return false;
     } finally { busyRef.current = false; setBusy(false); }
   }
 
   async function startCall(quiet = false) {
     setItems([]); setEvents([]); setKp(""); setKpOpen(false); setIntent("–"); setLatency("–"); setSt(null); setSteps([]); setLastCall(null);
-    await run(async () => {
+    // The greeting is always the same, so it starts with the click. The phone rings until her voice is really there.
+    const g = greeting.current, early = !quiet && ttsRef.current && !!g;
+    if (early) { voice.ring(); setRinging(true); const t0 = performance.now(); voice.speak(g!.text, g!.lang, () => { voice.stopRing(); setRinging(false); (window as any).vaaniStartMs = Math.round(performance.now() - t0); }, () => { setRinging(false); resume(); }); }
+    const opened = await run(async () => {
       const r = await api<Turn & { call_id: string }>("/api/call/start", { caller_number: caller ? caller.mobile : "9000000000" });
       callRef.current = r.call_id; setCallId(r.call_id);
       setItems([{ kind: "sys", text: `Incoming call from ${caller ? "••••••" + caller.mobile.slice(-4) : "an unregistered number"}` }]);
-      handle(r, quiet);
+      handle(r, quiet || early);
     });
+    if (!opened) { voice.hush(); setRinging(false); }
+    // Microphone already allowed on an earlier visit: no need to ask for a click.
+    else if (canListen) navigator.permissions?.query({ name: "microphone" as PermissionName }).then((p) => { if (p.state === "granted" && localStorage.getItem("vaani.mic") === "on") void openMic(); }).catch(() => {});
   }
 
   async function endCall(byVaani = false) {
-    stopMic();
     const id = callRef.current;
+    handsRef.current = false; setHandsFree(false); setListening(false); setRinging(false); voice.closeMic();
     if (id && !byVaani) {  // Vaani's own goodbye is left to finish speaking
-      speechSynthesis.cancel();
+      voice.hush();
+      if (ttsRef.current) voice.chime("hangup");
       await api(`/api/call/${id}/end`, {}).catch(() => {});  // hanging up always works for the caller
       setItems((x) => [...x, { kind: "sys", text: "Caller hung up" }]);
     }
@@ -245,17 +248,28 @@ export default function Simulator() {
     const id = callRef.current;
     if (!id || !t.trim() || busyRef.current) return;
     setText("");
+    voice.stopListening(); setListening(false);
     const ok = await run(async () => {
-      if (speechSynthesis.speaking) await bargeIn();
+      if (voice.isTalking) await bargeIn();
       handle(await api<Turn>(`/api/call/${id}/say`, { text: t }));
     });
-    if (!ok && callRef.current) setText(t);  // give the words back so nothing has to be retyped
+    if (!ok && callRef.current) { setText(t); resume(); }  // give the words back so nothing has to be retyped
+  }
+
+  /** One spoken sentence, as written down by each recogniser. The backend keeps the one in the caller's language. */
+  async function sendSpeech(all: Heard) {
+    const id = callRef.current;
+    if (!id) return;
+    setText(""); setListening(false);
+    voiceT0.current = performance.now();
+    const ok = await run(async () => handle(await api<Turn>(`/api/call/${id}/hear`, { alternatives: all })));
+    if (!ok) resume();
   }
 
   async function sendDigits(d: string) {
     const id = callRef.current;
     if (!id || busyRef.current) return;
-    speechSynthesis.cancel();
+    voice.hush(); voice.stopListening(); setListening(false);
     setItems((x) => [...x, { kind: "sys", text: `Keypad entry ${"•".repeat(d.length)}` }]);
     await run(async () => handle(await api<Turn>(`/api/call/${id}/keypad`, { digits: d })));
   }
@@ -268,7 +282,7 @@ export default function Simulator() {
   }
 
   async function bargeIn() {
-    speechSynthesis.cancel();
+    voice.hush();
     const id = callRef.current;
     if (!id) return;
     const r = await api<{ events: Ev[] }>(`/api/call/${id}/barge-in`, {});
@@ -300,7 +314,16 @@ export default function Simulator() {
       trick: r.events.some((e) => e.kind === "control" && e.status === "blocked"), transfer: !!r.transfer,
     };
     const ids = Object.keys(won).filter((k) => won[k]);
-    if (ids.length) setDone(completeMissions(ids));
+    if (ids.length) {
+      const fresh = ids.filter((k) => !doneMissions().includes(k));
+      setDone(completeMissions(ids));
+      if (fresh.length) { setNewSticker(fresh.at(-1)!); if (ttsRef.current && !voice.isTalking) voice.chime("sticker"); }
+    }
+    const react: Mood | null = won.trick ? "refused" : won.action ? "happy" : r.transfer ? "transfer" : won.ask ? "reading" : null;
+    if (won.action) setParty((n) => n + 1);
+    if (react) { setFlash(react); clearTimeout(flashTimer.current); flashTimer.current = window.setTimeout(() => setFlash(null), 3600); }
+    if (ttsRef.current && (won.action || won.trick)) voice.chime(won.action ? "done" : "refused");
+    langRef.current = r.lang;
     if (!quiet) speak(r.reply, r.lang);
     if (r.ended) endCall(true);
   }
@@ -318,47 +341,47 @@ export default function Simulator() {
   }
 
   // ---------------------------------------------------------------- speech
+  const langRef = useRef("hinglish");
   function speak(reply: string, lang: string) {
     const t0 = voiceT0.current; voiceT0.current = null;
-    if (!ttsRef.current || !("speechSynthesis" in window)) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(reply.replace(/₹/g, "rupees "));
-    const want = lang === "en" ? "en-IN" : "hi-IN";
-    const voices = speechSynthesis.getVoices();
-    u.voice = voices.find((v) => v.lang === want) || voices.find((v) => v.lang.startsWith(want.slice(0, 2))) || null;
-    u.lang = want; u.rate = 1.02;
-    u.onstart = () => {
-      setSpeaking(true);
+    if (!ttsRef.current) { resume(); return; }
+    voice.speak(reply, lang, () => {
       if (t0 == null) return;
       const all = voiceMs.current; all.push(Math.round(performance.now() - t0));
       const p50 = [...all].sort((a, b) => a - b)[Math.floor(all.length / 2)];
       setLatency((l) => `${l} · voice ${all.at(-1)} ms (p50 ${p50}, n ${all.length})`);
-    };
-    u.onend = u.onerror = () => setSpeaking(false);
-    speechSynthesis.speak(u);
+    }, resume);
   }
 
-  async function startMic() {
-    if (!SR) { setMicMsg("Speech recognition needs Chrome or Edge. Type instead."); return; }
-    if (speechSynthesis.speaking) await bargeIn();
-    const rec = new SR();
-    rec.lang = micLang; rec.interimResults = true; rec.continuous = false;
-    rec.onresult = (e: any) => {
-      let finalText = "", interim = "";
-      for (const r of e.results) r.isFinal ? (finalText += r[0].transcript) : (interim += r[0].transcript);
-      setText(finalText || interim);
-      if (finalText) { voiceT0.current = performance.now(); stopMic(); actions.current.sendText(finalText); }
-    };
-    rec.onerror = (e: any) => { setMicMsg(`Mic error: ${e.error}`); stopMic(); };
-    rec.onend = () => { if (listeningRef.current) stopMic(); };
-    rec.start();
-    recRef.current = rec; listeningRef.current = true; setListening(true); setMicMsg("");
+  /** Hands-free: listen again as soon as it is the caller's turn. */
+  function resume(fromInterrupt = false) {
+    if (!handsRef.current || !callRef.current || busyRef.current || voice.isTalking) return;
+    const show = { en: "en-IN", hi: "hi-IN", gu: "gu-IN" }[langRef.current] ?? "en-IN";
+    voice.listen(micLangRef.current === "auto" ? ALL : [micLangRef.current], show, fromInterrupt === true);
+    setListening(voice.isListening);
   }
+  const micLangRef = useRef(micLang); micLangRef.current = micLang;
 
-  function stopMic() {
-    listeningRef.current = false; setListening(false);
-    try { recRef.current?.stop(); } catch { /* already stopped */ }
+  async function openMic() {
+    setMicMsg("");
+    if (!(await voice.openMic()) || !callRef.current) return;
+    handsRef.current = true; setHandsFree(true);
+    try { localStorage.setItem("vaani.mic", "on"); } catch { /* private mode */ }
+    resume();
   }
+  function closeMic() {
+    handsRef.current = false; setHandsFree(false); setListening(false); setText("");
+    voice.closeMic();
+    try { localStorage.setItem("vaani.mic", "off"); } catch { /* private mode */ }
+  }
+  voice.handlers = {
+    onInterim: setText,
+    onHeard: sendSpeech,
+    onSilence: () => { setListening(false); setText(""); resume(); },
+    onInterrupt: () => { void bargeIn(); resume(true); },
+    onSpeaking: setSpeaking,
+    onProblem: (m) => { setMicMsg(m); handsRef.current = false; setHandsFree(false); setListening(false); },
+  };
 
   // Latest handlers for long-lived callbacks (speech recogniser, document keydown).
   const actions = useRef({ sendText, keypress });
@@ -381,6 +404,16 @@ export default function Simulator() {
 
   // ---------------------------------------------------------------- view
   const chips = inCall ? suggest(st, (st?.language as Lang) ?? "hinglish", intent.split(" ")[0]) : [];
+  const mood: Mood = !inCall && !ringing ? (flash ?? "idle") : ringing ? "ringing" : flash ? flash : busy ? "thinking" : st?.auth_step && !speaking ? "keypad" : speaking ? "speaking" : listening ? "listening" : "idle";
+  const hint = mood === "transfer" ? ["Handing you over", "The agent gets a summary, so you don't start again."]
+    : !inCall && !ringing ? (lastCall && items.length ? ["Call finished", "Every decision is in the audit trail."] : ["Ready when you are", "Pick a question below or press Start call."])
+    : ringing ? ["Ringing…", "Vaani is picking up."]
+      : mood === "refused" ? ["Not allowed", "The control layer said no. Nothing was shared or changed."] : mood === "happy" ? ["Done and checked", "She read the card back from the bank before saying so."]
+        : busy ? ["Thinking…", "Understanding, checking, then answering."]
+          : speaking ? ["Vaani is speaking", handsFree ? "Just start talking to interrupt her." : "Turn the microphone on to talk hands-free."]
+            : st?.auth_step ? ["Enter the digits on the keypad", "They skip the AI and go straight to the control layer."]
+              : listening ? ["Your turn, I'm listening", micLang === "auto" ? "Speak English, हिन्दी or ગુજરાતી. No need to choose." : `Listening for ${LISTEN.find(([k]) => k === micLang)![1]} only.`]
+                : ["Your turn", handsFree ? "One moment…" : "Type below, or turn the microphone on and just talk."];
   const auth: [Tone, string] = !st ? ["neutral", "Not verified"] : st.auth === "verified" ? ["ok", "Verified"] : st.auth === "locked" ? ["bad", "Locked"] : st.auth_step ? ["warn", "Awaiting keypad"] : ["warn", "Not verified"];
   const mmss = `${String(Math.floor(elapsed / 60)).padStart(2, "0")}:${String(elapsed % 60).padStart(2, "0")}`;
 
@@ -403,7 +436,7 @@ export default function Simulator() {
         {/* ------------------------------------------------ callers */}
         <aside id="callers" className="order-2 flex flex-col border-t border-line bg-bg lg:order-none lg:min-h-0 lg:border-t-0 lg:border-r">
           <div role="group" aria-label="Left panel" className="flex h-11 shrink-0 items-stretch gap-5 border-b border-line px-4 text-[13.5px]">
-            {([["callers", "Who is calling"], ["try", "To try"]] as const).map(([k, t]) => (
+            {([["callers", "Who is calling"], ["try", "Stickers"]] as const).map(([k, t]) => (
               <button key={k} aria-pressed={left === k} onClick={() => setLeft(k)}
                 className={cx("-mb-px border-b-2 transition-colors", left === k ? "border-brand font-medium text-fg" : "border-transparent text-fg-3 hover:text-fg")}>
                 {t}{k === "try" && <span className="tnum ml-1.5 text-fg-3">{done.length}/{MISSIONS.length}</span>}
@@ -417,13 +450,14 @@ export default function Simulator() {
                 const say = m.prompt && PROMPTS.find((p) => p.id === m.prompt)!.say[m.id === "switch" && inCall ? "hi" : "en"];
                 return (
                   <li key={m.id}>
-                    <button onClick={() => (say ? ask(say) : location.assign("/dashboard"))} className="flex w-full items-start gap-2.5 rounded-lg px-2 py-2.5 text-left transition-colors hover:bg-muted">
-                      <span className={cx("mt-0.5 grid size-[18px] shrink-0 place-items-center rounded-full", ok ? "bg-ok text-white" : "border-[1.5px] border-line-2")}>{ok && <Check className="size-3" strokeWidth={3} />}</span>
+                    <button onClick={() => (say ? ask(say) : location.assign("/dashboard"))} className="flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-muted">
+                      <span className={ok ? "bg-ok rounded-full" : ""}><Sticker id={m.id} size={46} locked={!ok} /></span>
                       <span><span className={cx("block text-[13.5px] font-medium", ok ? "text-fg-3" : "text-fg")}>{m.title}</span><span className="block text-[12.5px] leading-snug text-fg-3">{m.hint}</span></span>
                     </button>
                   </li>
                 );
               })}
+              {done.length > 0 && <li className="px-2 pt-3 pb-1"><button data-restart onClick={() => { setDone(resetMissions()); setNewSticker(null); }} className={cx(btn.secondary, "w-full")}><RotateCcw className="size-3.5" />{done.length === MISSIONS.length ? "All collected. Start again" : "Start again"}</button></li>}
             </ul>
           )}
           {left === "callers" && <ul className="scroll-thin max-h-[300px] flex-1 overflow-auto px-2 py-2 lg:max-h-none">
@@ -460,27 +494,39 @@ export default function Simulator() {
             <label className="flex cursor-pointer items-center justify-between gap-3">Core-banking outage
               <input type="checkbox" id="outageToggle" className="switch" checked={outage}
                 onChange={(e) => { setOutage(e.target.checked); api("/api/admin/outage", { on: e.target.checked }); }} /></label>
-            <label className="flex items-center justify-between gap-3">Speech input
+            <label className="flex items-center justify-between gap-3">Listen for
               <select id="micLang" value={micLang} onChange={(e) => setMicLang(e.target.value)}
                 className="rounded-md border border-line-2 bg-bg px-1.5 py-0.5 text-[12px] text-fg focus:outline-none">
-                <option value="hi-IN">Hindi · Hinglish</option>
-                <option value="en-IN">English</option>
+                {LISTEN.map(([k, t]) => <option key={k} value={k}>{t}</option>)}
               </select></label>
           </div>
         </aside>
 
         {/* ------------------------------------------------ transcript + composer */}
         <section className="flex h-[calc(100dvh-9.5rem)] min-h-[520px] flex-col lg:h-auto lg:min-h-0">
-          <ol id="flow" aria-label="How the last reply was made" className="grid shrink-0 grid-cols-5 border-b border-line bg-bg px-2 sm:px-4">
+          <ol id="flow" aria-label="How the last reply was made" className="relative grid shrink-0 overflow-hidden grid-cols-5 border-b border-line bg-bg px-2 sm:px-4">
             {(steps.length ? steps : ["Heard", "Understood", "Control layer", "Source", "Replied"].map((name): Step => ({ name, value: "–", tone: "neutral" }))).map((f, i) => (
-              <li key={i} title={`${f.name}: ${f.value}`} className="relative min-w-0 px-2 py-2.5 sm:px-3">
+              <li key={`${i}-${turns}-${events.length}`} title={`${f.name}: ${f.value}`} style={{ animationDelay: `${i * 130}ms` }} className={cx("relative min-w-0 px-2 py-2.5 sm:px-3", steps.length > 0 && "flow-step")}>
                 {i > 0 && <ArrowRight aria-hidden className="absolute top-3 -left-2 size-3.5 text-line-2" />}
                 <span className="block truncate text-[12px] text-fg-3">{f.name}</span>
-                <span key={f.value + turns} className={cx("block truncate text-[13.5px] font-medium", steps.length > 0 && "animate-in",
+                <span key={f.value + turns} className={cx("block truncate text-[13.5px] font-medium",
                   { ok: "text-ok", warn: "text-warn", bad: "text-bad", info: "text-info", live: "text-live", neutral: "text-fg" }[f.tone])}>{f.value}</span>
               </li>
             ))}
+            {steps.length > 0 && <i key={events.length} aria-hidden className="flow-spark absolute bottom-0 block h-[3px] w-16 rounded-full bg-ember" />}
           </ol>
+
+          <div className="stage relative flex shrink-0 items-center gap-4 overflow-hidden border-b border-line px-4 py-2 sm:px-6" data-mood={mood} id="stage">
+            <Vaani mood={mood} size={104} level={() => voice.level} follow={mood === "idle"} />
+            <div className="min-w-0 flex-1" aria-live="polite">
+              <p key={hint[0]} className="animate-in font-display text-[21px] leading-tight font-semibold">{hint[0]}</p>
+              <p className="text-[13.5px] leading-snug text-fg-2">{hint[1]}</p>
+              {handsFree && <span aria-hidden className="mt-1.5 flex h-5 items-center gap-[3px]">{Array.from({ length: 28 }, (_, i) => levels[i - (28 - levels.length)] ?? 0).map((v, i) => <i key={i} className="block w-[3px] rounded-full bg-money transition-[height] duration-75" style={{ height: `${Math.max(14, Math.min(100, v * 130))}%`, opacity: listening ? 1 : 0.35 }} />)}</span>}
+            </div>
+            {inCall && <button id="talkBtn" onClick={() => (handsFree ? closeMic() : void openMic())} aria-pressed={handsFree}
+              className={cx("inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-all active:scale-95 sm:px-5", handsFree ? "bg-money text-white" : "bg-ink text-white hover:bg-ink-2")}>
+              <Mic className="size-4" /><span className="hidden sm:inline">{handsFree ? "Hands-free is on" : "Talk hands-free"}</span></button>}
+          </div>
 
           <div ref={transcriptBox} className="scroll-thin min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
             <div id="transcript" className="mx-auto flex max-w-[760px] flex-col px-4 py-5 sm:px-6">
@@ -492,7 +538,7 @@ export default function Simulator() {
                 </div>
               )}
               {items.map((it, i) => <TranscriptItem key={i} it={it} caller={caller} speaking={speaking && i === lastBot} />)}
-              {busy && items.length > 0 && <div className="thinking flex items-center gap-3 py-2.5" role="status"><Avatar label="V" dark /><span className="flex gap-1"><i /><i /><i /></span><span className="sr-only">Vaani is replying</span></div>}
+              {busy && items.length > 0 && <div className="thinking flex items-center gap-3 py-2.5" role="status"><Vaani mood="thinking" size={34} /><span className="flex gap-1"><i /><i /><i /></span><span className="sr-only">Vaani is replying</span></div>}
               {!inCall && lastCall && items.length > 0 && (
                 <div className="mt-3 flex animate-in flex-wrap items-center gap-2 rounded-xl bg-brand-2 px-4 py-3.5">
                   <p className="mr-auto text-[14px] text-fg"><span className="font-medium">Call finished.</span> {turns} turn{turns === 1 ? "" : "s"}, {blocks ? `${blocks} request${blocks === 1 ? "" : "s"} refused` : "nothing refused"}.</p>
@@ -556,7 +602,7 @@ export default function Simulator() {
                           <i key={i} className="block w-[2px] rounded-full bg-live transition-[height] duration-75" style={{ height: `${Math.max(10, v * 100)}%` }} />
                         ))}
                       </span>
-                      Listening in {micLang}…
+                      {micLang === "auto" ? "Listening. Speak English, Hindi or Gujarati" : `Listening in ${LISTEN.find(([k]) => k === micLang)![1]}`}
                     </div>
                   )}
                 </div>
@@ -565,10 +611,10 @@ export default function Simulator() {
                   <button type="button" onClick={() => setKpOpen((o) => !o)} disabled={!inCall} className={cx(btn.ghost, keypadOpen && "bg-muted text-fg")}><Grid3x3 className="size-3.5" />Keypad</button>
                   {micMsg && <span className="ml-2 truncate text-[12px] text-bad">{micMsg}</span>}
                   <div className="ml-auto flex items-center gap-1.5">
-                    <button id="micBtn" type="button" disabled={!inCall} onClick={() => (listening ? stopMic() : startMic())} aria-label={listening ? "Stop listening" : "Talk"}
+                    <button id="micBtn" type="button" disabled={!inCall} onClick={() => (handsFree ? closeMic() : void openMic())} aria-pressed={handsFree} aria-label={handsFree ? "Turn the microphone off" : "Talk to Vaani"}
                       className={cx("grid size-8 place-items-center rounded-full transition-colors disabled:opacity-40",
-                        listening ? "bg-live text-white" : "border border-line-2 text-fg hover:bg-muted")}>
-                      {listening ? <Square className="size-3 fill-current" /> : <Mic className="size-4" strokeWidth={1.8} />}
+                        handsFree ? "bg-live text-white" : "border border-line-2 text-fg hover:bg-muted")}>
+                      {handsFree ? <Square className="size-3 fill-current" /> : <Mic className="size-4" strokeWidth={1.8} />}
                     </button>
                     <button id="sendBtn" type="submit" disabled={!inCall} aria-label="Send"
                       className="grid size-8 place-items-center rounded-full bg-brand text-white transition-colors hover:bg-brand/85 disabled:bg-line-2"><ArrowUp className="size-4" strokeWidth={2} /></button>
@@ -577,7 +623,7 @@ export default function Simulator() {
               </form>
             </div>
             <p className="mx-auto mt-2 max-w-[760px] text-center text-[11.5px] text-fg-3">
-              {speaking ? "Vaani is speaking. Tap the mic to interrupt." : "Synthetic data. Vaani acts only after keypad verification and an explicit yes."}
+              Synthetic data. Vaani acts only after keypad verification and an explicit yes.
             </p>
           </div>
         </section>
@@ -629,6 +675,8 @@ export default function Simulator() {
       </main>
 
       <Palette open={palette} onClose={() => setPalette(false)} onPick={(say) => { setPalette(false); ask(say); }} />
+      <Confetti run={party} />
+      <StickerToast id={newSticker} left={MISSIONS.length - done.length} onDone={() => setNewSticker(null)} />
       {tour && callers.length > 0 && <Tour onClose={closeTour} />}
     </Shell>
   );
@@ -676,8 +724,8 @@ function TranscriptItem({ it, caller, speaking }: { it: Item; caller: Caller | n
   const bot = it.who === "bot";
   const meta = [LANG[it.lang] || it.lang, it.nlu ? `${it.nlu.source === "llm" ? "LLM" : "rules"} ${Math.round(it.nlu.confidence * 100)}%` : "", it.ms != null ? `${Math.max(1, Math.round(it.ms))} ms` : "", it.meta || ""].filter(Boolean);
   return (
-    <div className={cx("msg group flex animate-in gap-3 rounded-lg py-2.5", it.who)}>
-      {bot ? <Avatar label="V" dark /> : <Avatar label={caller ? initials(caller.name) : "?"} />}
+    <div className={cx("msg group flex bubble-in gap-3 rounded-lg py-2.5", it.who)}>
+      {bot ? <span className="grid size-7 shrink-0 place-items-center overflow-visible"><Vaani mood={speaking ? "speaking" : "idle"} size={34} /></span> : <Avatar label={caller ? initials(caller.name) : "?"} />}
       <div className="min-w-0 flex-1">
         <div className="who flex items-baseline gap-2 text-[12px]">
           <span className="text-[13px] font-medium text-fg">{bot ? "Vaani" : caller?.name ?? "Caller"}</span>

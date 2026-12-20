@@ -25,7 +25,7 @@ def test_suggested_replies_are_understood_in_every_language():
     bad = []
     for name, replies in DATA["replies"].items():
         for rep in replies:
-            for lang in ("en", "hi", "hinglish"):
+            for lang in ("en", "hi", "hinglish", "gu"):
                 r = nlu.parse(rep[lang], lang, "fd" if name == "fd_amount" else None)
                 if not checks.get(rep["expect"], lambda r: rep["expect"] in r.entities)(r) or r.lang != lang:
                     bad.append((name, lang, rep[lang], r.intent, r.entities, r.lang))

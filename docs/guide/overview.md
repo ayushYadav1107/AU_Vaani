@@ -1,6 +1,6 @@
 # What AU Vaani is
 
-AU Vaani is a voice agent that answers calls to a bank. A caller speaks English, Hindi or Hinglish. Vaani works out what they need, checks who they are, answers or acts, and hands the call to a person when that is the better choice.
+AU Vaani is a voice agent that answers calls to a bank. A caller speaks English, Hindi, Gujarati or a mix. Vaani works out what they need, checks who they are, answers or acts, and hands the call to a person when that is the better choice.
 
 It is a working prototype for the AUreka Hackathon, use case 3 (multilingual inbound voice agent). The bank behind it is simulated and every customer is made up.
 
@@ -47,9 +47,8 @@ The purple box is the idea the whole project rests on: **the AI can ask, but pla
 
 ## Where to go next
 
-- Judging it? [For judges](for-judges.md) maps everything to the brief.
 - New here? Make your first call with the [quick start](quick-start.md).
-- Presenting it? Follow the [demo script](demo-script.md).
+- Curious how she hears you? [Listening and speaking](voice.md).
 - Want to know what you can say? See [using the app](using-the-app.md).
 - Reviewing the design? Read [how a call works](call-flow.md), then [the control layer](control-layer.md).
 - Building on it? Go to the [API reference](api.md) or [extend it](extending.md).

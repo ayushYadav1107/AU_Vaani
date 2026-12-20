@@ -7,3 +7,6 @@ data/audit.db*
 data/*.xlsx
 web/node_modules/
 web/dist/
+
+# personal notes, not part of the submission
+private/

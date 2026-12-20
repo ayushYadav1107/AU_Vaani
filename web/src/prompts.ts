@@ -1,13 +1,18 @@
 // What a caller can say. The phrases live in prompts.json so tests/test_prompts.py can check that the engine
-// understands every one of them, in all three languages.
+// understands every one of them, in all four languages.
 import data from "./prompts.json";
 
-export type Lang = "en" | "hi" | "hinglish";
+export type Lang = "en" | "hi" | "hinglish" | "gu";
 type Say = Record<Lang, string>;
 export type Prompt = { id: string; group: string; title: string; verify: boolean; shows: string; say: Say; intent?: string; flag?: string };
 export const GROUPS = data.groups;
+export const TOPIC: Record<string, { text: string; soft: string; solid: string }> = {
+  money: { text: "text-money", soft: "bg-money-2", solid: "bg-money" }, cards: { text: "text-cards", soft: "bg-cards-2", solid: "bg-cards" },
+  products: { text: "text-products", soft: "bg-products-2", solid: "bg-products" }, people: { text: "text-people", soft: "bg-people-2", solid: "bg-people" },
+  safety: { text: "text-safety", soft: "bg-safety-2", solid: "bg-safety" },
+};
 export const PROMPTS = data.prompts as Prompt[];
-export const LANGS: [Lang, string][] = [["en", "English"], ["hi", "हिन्दी"], ["hinglish", "Hinglish"]];
+export const LANGS: [Lang, string][] = [["en", "English"], ["hi", "हिन्दी"], ["hinglish", "Hinglish"], ["gu", "ગુજરાતી"]];
 const REPLIES = data.replies as Record<string, Say[]>;
 const byId = (id: string) => PROMPTS.find((p) => p.id === id)!;
 
@@ -45,6 +50,7 @@ export const MISSIONS = [
 
 const KEY = "vaani.done";
 export const doneMissions = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
+export function resetMissions(): string[] { try { localStorage.removeItem(KEY); } catch { /* nothing was kept */ } return []; }
 export function completeMissions(ids: string[]): string[] {
   const all = [...new Set([...doneMissions(), ...ids])];
   try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* private mode: progress just isn't kept */ }

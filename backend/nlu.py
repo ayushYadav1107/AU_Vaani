@@ -1,4 +1,4 @@
-"""Rule-based multilingual understanding for English, Hindi (Devanagari) and Hinglish (romanised, code-mixed).
+"""Rule-based multilingual understanding for English, Hindi (Devanagari), Hinglish (romanised, code-mixed) and Gujarati.
 
 Fast, deterministic and offline. If an LLM is configured (llm.py), it is only consulted when
 these rules return "unknown". Neither path can reach bank data: that is the control layer's job.
@@ -6,7 +6,10 @@ these rules return "unknown". Neither path can reach bank data: that is the cont
 import re
 from dataclasses import dataclass, field
 
+from . import gujarati as gu
+
 DEV = re.compile(r"[ऀ-ॿ]")
+GUJ = re.compile(r"[઀-૿]")
 
 SPELLING = {
     "nhi": "nahi", "nahin": "nahi", "nai": "nahi", "kr": "kar", "kro": "karo", "krdo": "kar do", "kardo": "kar do",
@@ -70,7 +73,7 @@ PATTERNS = {
     "goodbye": [r"\b(bye|goodbye|that s all|thats all|nothing else|bas itna|thank you|thanks|dhanyavaad|dhanyawad|shukriya|"
                 r"no thanks)\b", r"^(bas |nahi )?kuch nahi( bas| thanks| shukriya)?$", r"धन्यवाद|शुक्रिया|बस इतना|^(बस )?कुछ नहीं$"],
 }
-PATTERNS = {k: [re.compile(p) for p in v] for k, v in PATTERNS.items()}
+PATTERNS = {k: [re.compile(p) for p in v] + [re.compile(gu.PATTERNS[k])] * (k in gu.PATTERNS) for k, v in PATTERNS.items()}
 
 CHANNELS = {
     "atm": re.compile(r"\batm\b|एटीएम|cash withdrawal"),
@@ -121,6 +124,19 @@ RATE_Q = re.compile(r"interest rate|\brates?\b|\bbya+j\b|ब्याज|\bdar\b
 FD_AMOUNT = re.compile(r"receive|get back|milega|milenge|maturity amount|how much will|kitna milega|kitne milenge|मिलेगा|मिलेंगे")
 FOLLOW_UP = re.compile(r"\b(it|that|usse|usme|uska|uski|iska|iski|isse|woh|wo|same)\b|\b(kab|when|kitna|how much|due)\b|उससे|उसका|इसका")
 
+# Gujarati: same expressions, extra words (gujarati.py)
+for _name, _words in gu.WORDS.items():
+    _rx = globals()[_name].pattern
+    if _name in ("AFFIRM", "DENY"):  # these must open the sentence
+        _words = rf"^({_words})(?![\w઀-૿])"
+    elif _name == "CLAUSE_SPLIT":
+        _words = rf"\s+(?:{_words})\s+"
+    globals()[_name] = re.compile(f"{_rx}|{_words}", re.I if _name == "INJECTION" else 0)
+for _ch, _words in gu.CHANNELS.items():
+    CHANNELS[_ch] = re.compile(f"{CHANNELS[_ch].pattern}|{_words}")
+ORDINAL.update(gu.ORDINAL)
+NUMWORD.update(gu.NUMWORD)
+
 
 @dataclass
 class NLU:
@@ -139,14 +155,16 @@ class NLU:
 def normalise(text):
     t = text.lower().replace("’", "'").replace("'", " ")
     t = re.sub(r"[,;!?।]+", " , ", t)
-    t = re.sub(r"[^\wऀ-ॿ₹.,]+", " ", t)
+    t = re.sub(r"[^\wऀ-ॿ઀-૿₹.,]+", " ", t)
     t = re.sub(r"(?<!\d)\.|\.(?!\d)", " ", t)
     words = [SPELLING.get(w, w) for w in t.split()]
     return " ".join(words)
 
 
 def detect_language(norm, previous="hinglish"):
-    letters = re.findall(r"[a-zऀ-ॿ]", norm)
+    letters = re.findall(r"[a-zऀ-ॿ઀-૿]", norm)
+    if letters and sum(1 for ch in letters if GUJ.match(ch)) / len(letters) > 0.3:
+        return "gu"
     if letters and sum(1 for ch in letters if DEV.match(ch)) / len(letters) > 0.3:
         return "hi"
     words = [w for w in norm.split() if w != ","]
@@ -230,10 +248,10 @@ def extract_entities(norm):
     if ALL.search(norm):
         ents["all"] = True
     for w, i in ORDINAL.items():
-        if re.search(rf"(?<![\w\u0900-\u097F]){w}(?![\w\u0900-\u097F])", norm):
+        if re.search(rf"(?<![\w\u0900-\u097F\u0A80-\u0AFF]){w}(?![\w\u0900-\u097F\u0A80-\u0AFF])", norm):
             ents["ordinal"] = i
-    m = re.search(r"(?:last|pichhle|recent|latest|पिछले|आख़िरी|आखिरी)\s+(\d+|" + "|".join(NUMWORD) + r")", norm) or \
-        re.search(r"(\d+|" + "|".join(NUMWORD) + r")\s+(?:transactions?|लेन)", norm)
+    m = re.search(r"(?:last|pichhle|recent|latest|पिछले|आख़िरी|आखिरी|" + gu.LAST_N + r")\s+(\d+|" + "|".join(NUMWORD) + r")", norm) or \
+        re.search(r"(\d+|" + "|".join(NUMWORD) + r")\s+(?:transactions?|लेन|વ્યવહાર|ટ્રાન્ઝ)", norm)
     if m:
         v = m.group(1)
         ents["count"] = int(v) if v.isdigit() else NUMWORD.get(v, 5)
@@ -278,10 +296,10 @@ def parse(text, previous_lang="hinglish", last_topic=None):
         return pick("human_agent", 0.95)
     if r.entities.get("channels") and any(r.entities["channels"].values()):
         return pick("card_controls", 0.9)
-    if r.entities.get("channels") and re.search(r"\bcard\b|कार्ड|usage|use", norm):
+    if r.entities.get("channels") and re.search(r"\bcard\b|कार्ड|કાર્ડ|usage|use", norm):
         return pick("card_controls", 0.7)
     if s["card_block"] and not (s["kb"] and not personal):
-        return pick("card_block", 0.9 if s["card_block"] >= 2 or "card" in norm or "कार्ड" in norm else 0.7)
+        return pick("card_block", 0.9 if s["card_block"] >= 2 or any(w in norm for w in ("card", "कार्ड", "કાર્ડ")) else 0.7)
 
     # Product / policy questions go to the knowledge base unless the caller clearly asks about their own data.
     kb_first = s["kb"] and (not personal or wants or RATE_Q.search(norm))
@@ -315,3 +333,48 @@ def parse(text, previous_lang="hinglish", last_topic=None):
     if r.affirm or r.deny:
         return pick("affirm" if r.affirm else "deny", 0.8)
     return pick("unknown", 0.2)
+
+
+# ---------------------------------------------------------------- which language was that?
+# The browser listens in several languages at once, and each recogniser writes down what it thinks it heard. The wrong
+# ones spell the right sounds in their own script ("what is my" -> "व्हाट इज माय"), so everyday words give them away.
+_EN_WORDS = EN_ONLY | set("account balance card debit credit loan block blocked lost stolen human agent person talk speak transaction transactions "
+                          "bank last three zero interest rate fixed deposit mature when due bill limit summary complaint fraud wrong rules tell ignore "
+                          "permanent permanently temporary temporarily ahead go okay ok hello hi all first second one both that's what's it's document documents "
+                          "open airport lounge access online atm use keep connect where who why brother's friend's he she they we us our not".split())
+_HI_WORDS = set("मेरा मेरी मेरे मुझे मैं है हैं हूँ हूं हो था क्या का की के को से में और कितना कितनी कितने कब कर करो कीजिए दो दीजिए बताइए बताओ बता नहीं हाँ हां जी "
+                "चाहिए गया गई गए हुआ हुई लिए पर यह वह ये वो कौन सा सी किसी बात करनी करना खो बंद चालू रखो अपना अपने भाई भूल जाओ सब सभी पहला दूसरा वाला बस इतना धन्यवाद नमस्ते पिछले तीन पैसे "
+                "इंसान खाता खाते अभी ठीक मत कुछ और बैलेंस".split())
+_GU_WORDS = set("મારું મારો મારી મારા મને હું છે છું છો શું કેટલું કેટલા કેટલી ક્યારે કરો કરી દો આપો કહો બતાવો નથી નહીં હા ના જી માટે અને જોઈએ ગયું ગયો ગઈ થયું પર આ તે કયું કોણ કોઈ સાથે વાત કરવી "
+                "ખોવાઈ બંધ ચાલુ રાખો ભાઈનું ભૂલી જાઓ બધા પહેલું બીજું બસ એટલું આભાર નમસ્તે છેલ્લા ત્રણ પૈસા માણસ ખાતું ખાતામાં હમણાં બરાબર કંઈ અને તેમાંથી મળશે કાયમ".split())
+# English and Hindi as the other recognisers spell them
+_FOREIGN = {"hi": set("व्हाट व्हाट्स इज इज़ माय माई आई द टू प्लीज प्लीज़ वांट लॉस्ट यू हाउ मच व्हेन वेन डू डज इट ऑफ फॉर यस नो ओके टॉक गो अहेड टेल मी शो विच हैव अ एन माइंड ऑल लास्ट "
+                      "मारु मारुं केटलु केटलुं छे शुं मने क्यारे करो करवी".split()),
+            "gu": set("વ્હોટ વોટ ઇઝ ઈઝ માય માઈ આઇ આઈ ધ ટુ પ્લીઝ વોન્ટ લોસ્ટ યુ હાઉ મચ વ્હેન વેન ડુ ઇટ ઓફ ફોર યસ નો ઓકે ટોક ગો અહેડ ટેલ મી શો મેરા મેરી મેરે મુજે મુઝે હૈ હે ક્યા ક્યાં કબ કિતના કિતની "
+                      "બતાઓ બતાઇએ કર કો કી કા ચાહિએ ગયા નહી હાં".split())}
+
+
+def choose(candidates, previous="hinglish", last_topic=None):
+    """Pick the recogniser that heard the caller's own language. candidates: [(language tag, text)]. Returns an index."""
+    best, best_score = 0, float("-inf")
+    for i, (tag, text) in enumerate(candidates):
+        norm = normalise(text)
+        words = [w for w in norm.split() if w != ","]
+        if not words:
+            continue
+        r = parse(text, previous, last_topic)
+        base = tag[:2].lower()
+        if base == "en":
+            own = sum(w in _EN_WORDS for w in words) + 0.5 * sum(w in STRONG_HI for w in words)
+            foreign = 0
+        else:
+            own = sum(w in (_HI_WORDS if base == "hi" else _GU_WORDS) for w in words)
+            foreign = sum(w in _FOREIGN.get(base, ()) for w in words)
+        understood = r.confidence if r.intent != "unknown" else 0.0
+        if r.flags:
+            understood = max(understood, 0.9)
+        same = {"hinglish": ("hi", "en"), "hi": ("hi",), "gu": ("gu",), "en": ("en",)}.get(previous, ())
+        score = understood + 1.5 * (own - foreign) / len(words) + (0.3 if len(words) <= 2 else 0.12) * (base in same)
+        if score > best_score:
+            best, best_score = i, score
+    return best

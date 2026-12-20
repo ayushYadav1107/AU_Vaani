@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Check, Grid3x3, Pause, Phone, Play, RotateCcw, X } from "lucide-react";
 import { btn, cx, Nav } from "./ui";
 import Ask from "./Ask";
-import { callLink, doneMissions, MISSIONS, PROMPTS } from "./prompts";
+import Vaani, { CountUp, Reveal, Sticker, STICKERS, type Mood } from "./Character";
+import { callLink, doneMissions, MISSIONS, PROMPTS, resetMissions, TOPIC, type Lang } from "./prompts";
 
 // Taken from a real run of the engine (caller: Krishna Verma, synthetic), shortened for reading.
 const REPLAY: { who: "caller" | "vaani" | "keypad"; text: string; rule: string; tone: "wait" | "ok" | "hold" }[] = [
@@ -15,7 +16,11 @@ const REPLAY: { who: "caller" | "vaani" | "keypad"; text: string; rule: string; 
   { who: "vaani", text: "Ho gaya. Reference number SIM-IKQA1XBY hai.", rule: "Read the card status back from the bank before saying \"done\".", tone: "ok" },
 ];
 
-function Replay() {
+// She acts out the replayed call next to it.
+const ACT: Mood[] = ["listening", "keypad", "thinking", "speaking", "listening", "happy"];
+const HELLO: [string, string, string][] = [["Hello!", "en", "bg-[#ffe7d3] text-[#b8500a]"], ["नमस्ते", "hi", "bg-[#ffe0ea] text-[#b4245a]"], ["કેમ છો?", "gu", "bg-[#d8f3f0] text-[#0b7a72]"]];
+
+function Replay({ onStep }: { onStep: (n: number) => void }) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const [n, setN] = useState(reduced ? REPLAY.length : 1);
   const [playing, setPlaying] = useState(!reduced);
@@ -25,6 +30,7 @@ function Replay() {
     const id = setTimeout(() => setN(n + 1), 2100);
     return () => clearTimeout(id);
   }, [n, playing, end]);
+  useEffect(() => onStep(n), [n]);
   const toggle = () => { if (end) { setN(1); setPlaying(true); } else setPlaying(!playing); };
   return (
     <figure className="rounded-2xl bg-ink-2 ring-1 ring-ink-line">
@@ -70,7 +76,7 @@ const SPLIT: [string, string, boolean][] = [  // [job, how, is it the AI's job?]
   ["Say that something is done", "Only after reading the result back from the bank.", false],
 ];
 const RESULTS: [string, string][] = [
-  ["39 of 39", "scripted calls finished correctly, in three languages"],
+  ["47 of 47", "scripted calls finished correctly, in four languages"],
   ["0", "actions taken without verification and a yes"],
   ["0", "PINs, OTPs or full numbers found in the audit log"],
   ["32 of 42", "new phrasings understood by rules alone. The other 10 made her ask again, none were confidently wrong"],
@@ -87,28 +93,50 @@ const GUIDES: [string, string, string][] = [
   ["/docs/quick-start", "Run it yourself", "From download to first call in a few minutes"],
 ];
 
-export default function Home() {
-  const [done] = useState(doneMissions);
+/** Real questions drifting by, in four languages. Each one starts a call. */
+function Ticker() {
+  const langs: Lang[] = ["en", "gu", "hinglish", "hi"];
+  const items = PROMPTS.map((p, i) => ({ id: p.id, group: p.group, say: p.say[langs[i % 4]] }));
   return (
-    <div>
+    <div className="overflow-hidden border-b border-line bg-bg py-4" aria-label="Examples of what you can ask">
+      <div className="ticker gap-3 pr-3">
+        {[...items, ...items].map((x, i) => <a key={i} href={callLink(x.say)} aria-hidden={i >= items.length} tabIndex={i >= items.length ? -1 : 0} className={cx("rounded-full px-4 py-2 text-[14.5px] whitespace-nowrap transition-transform hover:scale-105", TOPIC[x.group].soft, TOPIC[x.group].text)}>{x.say}</a>)}
+      </div>
+    </div>
+  );
+}
+
+export default function Home() {
+  const [done, setDone] = useState(doneMissions);
+  const all = done.length === MISSIONS.length;
+  const [act, setAct] = useState(1);
+  return (
+    <div className="overflow-x-clip">
       <Nav active="/" />
       <main>
-        <section className="bg-ink text-on-ink">
-          <div className="mx-auto grid max-w-[1320px] items-center gap-x-14 gap-y-12 px-5 pt-14 pb-16 sm:px-8 lg:grid-cols-[1fr_1.12fr] lg:pt-20 lg:pb-24">
+        <section className="relative bg-ink text-on-ink">
+          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden"><i className="absolute -top-40 right-[-8%] block size-[520px] rounded-full bg-[#33205a]" /><i className="absolute -bottom-56 left-[34%] block size-[420px] rounded-full bg-[#2a1a45]" /></div>
+          <div className="relative mx-auto grid max-w-[1320px] items-center gap-x-12 gap-y-10 px-5 pt-12 pb-16 sm:px-8 lg:grid-cols-[1fr_1.12fr] lg:pt-16 lg:pb-20">
             <div>
-              <h1 className="text-[clamp(42px,5.4vw,74px)] leading-[1.02] font-bold tracking-[-0.015em] text-white">Call your bank. Speak Hindi, English or both.</h1>
-              <p className="mt-6 max-w-[520px] text-[17px] leading-relaxed text-on-ink-2">
-                Vaani answers product questions, looks up your accounts and blocks lost cards over a voice call. She checks who you are, asks before she acts, and passes you to a person when that's the better answer.
+              <h1 className="text-[clamp(42px,5.2vw,72px)] leading-[1.02] font-bold tracking-[-0.015em] text-white">Call your bank. Talk like you talk.</h1>
+              <p className="mt-5 max-w-[520px] text-[17px] leading-relaxed text-on-ink-2">
+                This is Vaani. Speak English, हिन्दी, ગુજરાતી or a mix, hands-free. She looks up your accounts, blocks a lost card and answers questions. She checks who you are first, and asks before she acts.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="/call" className={cx(btn.call, "h-12 px-6 text-[15.5px]")}><Phone className="size-4.5" />Start a call</a>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a href="/call" className={cx(btn.call, "h-12 px-6 text-[15.5px] active:scale-95")}><Phone className="size-4.5" />Start a call</a>
                 <a href="/call?tour=1" className="inline-flex h-12 items-center rounded-lg px-6 text-[15.5px] font-medium text-on-ink ring-1 ring-ink-line transition-colors hover:bg-ink-2">Show me around</a>
               </div>
-              <p className="mt-6 text-[13.5px] text-on-ink-2">Works in your browser. The customers are made up and the bank is simulated, so try anything.</p>
+              <div className="mt-8 flex items-end gap-1">
+                <Vaani mood={ACT[act - 1]} size={178} follow />
+                <div className="mb-14 flex flex-col items-start gap-2">
+                  {HELLO.map(([t, l, c], i) => <span key={l} lang={l} style={{ animationDelay: `${500 + i * 350}ms`, marginLeft: i * 22 }} className={cx("bubble-in rounded-2xl rounded-bl-sm px-4 py-1.5 font-display text-[19px] font-semibold", c)}>{t}</span>)}
+                </div>
+              </div>
             </div>
-            <Replay />
+            <div><Replay onStep={setAct} /><p className="mt-4 text-center text-[13.5px] text-on-ink-2">The customers are made up and the bank is simulated, so try anything.</p></div>
           </div>
         </section>
+        <Ticker />
 
         <section id="ask" className="mx-auto max-w-[1320px] px-5 pt-20 pb-24 sm:px-8">
           <h2 className="text-[clamp(30px,3.4vw,44px)] leading-tight font-bold">What you can ask</h2>
@@ -116,25 +144,26 @@ export default function Home() {
           <Ask onAsk={(say) => { location.href = callLink(say); }} />
         </section>
 
-        <section className="border-y border-line bg-subtle">
-          <div className="mx-auto grid max-w-[1320px] gap-x-16 gap-y-8 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.5fr]">
-            <div>
-              <h2 className="text-[clamp(30px,3.4vw,44px)] leading-tight font-bold">Your first ten minutes</h2>
-              <p className="mt-3 max-w-[420px] text-[16px] leading-relaxed text-fg-2">Seven things that show everything Vaani does. They tick off as you go, and your progress stays in this browser.</p>
-              <p className="mt-6 font-display text-[19px] font-semibold text-brand"><span className="tnum">{done.length} of {MISSIONS.length}</span> done</p>
-              <div className="mt-2 h-2 max-w-[320px] rounded-full bg-line"><div className="h-full rounded-full bg-brand transition-[width] duration-700" style={{ width: `${(100 * done.length) / MISSIONS.length}%` }} /></div>
-            </div>
-            <ol className="grid gap-x-8 sm:grid-cols-2">
+        <section className="border-y border-line bg-[#fff6e6]">
+          <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8">
+            <Reveal className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+              <div>
+                <h2 className="text-[clamp(30px,3.4vw,44px)] leading-tight font-bold">{all ? "You collected all seven!" : "Collect all seven"}</h2>
+                <p className="mt-2 max-w-[560px] text-[16px] leading-relaxed text-fg-2">{all ? "You have seen everything Vaani can do. Start again to collect them once more, or pass the laptop to the next person." : "Each sticker shows you one thing Vaani can do. Click one to try it. They are saved in this browser."}</p>
+              </div>
+              <div className="w-full max-w-[280px]"><p className="flex items-center justify-between gap-3 text-[16px] font-semibold text-cards"><span><span className="tnum">{done.length} of {MISSIONS.length}</span> collected</span>{done.length > 0 && <button data-restart onClick={() => setDone(resetMissions())} className="inline-flex items-center gap-1.5 rounded-full bg-cards-2 px-3 py-1 text-[13px] font-medium transition-transform hover:scale-105 active:scale-95"><RotateCcw className="size-3.5" />Start again</button>}</p>
+                <div className="mt-2 h-2.5 rounded-full bg-cards-2"><div className="h-full rounded-full bg-call transition-[width] duration-1000" style={{ width: `${(100 * done.length) / MISSIONS.length}%` }} /></div></div>
+            </Reveal>
+            <ol className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-7">
               {MISSIONS.map((m, i) => {
                 const ok = done.includes(m.id);
                 return (
-                  <li key={m.id} className="border-t border-line-2">
-                    <a href={m.prompt ? callLink(PROMPTS.find((p) => p.id === m.prompt)!.say.en) : "/dashboard"} className="group flex items-center gap-4 py-4">
-                      <span className={cx("tnum grid size-8 shrink-0 place-items-center rounded-full font-display text-[16px] font-semibold", ok ? "bg-ok text-white" : "bg-brand-2 text-brand")}>{ok ? <Check className="size-4" strokeWidth={3} /> : <span className="trim">{i + 1}</span>}</span>
-                      <span className="min-w-0 flex-1"><span className="block text-[15.5px] font-medium text-fg group-hover:text-brand">{m.title}</span><span className="block text-[13.5px] text-fg-3">{m.hint}</span></span>
-                      <ArrowRight className="size-4 shrink-0 text-fg-3 transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
-                    </a>
-                  </li>
+                  <li key={m.id}><Reveal delay={i * 70}>
+                    <a href={m.prompt ? callLink(PROMPTS.find((p) => p.id === m.prompt)!.say.en) : "/dashboard"} className="group flex flex-col items-center text-center">
+                      <Sticker id={m.id} size={128} locked={!ok} tilt={i % 2 ? 4 : -5} />
+                      <span className="mt-3 font-display text-[17px] leading-tight font-semibold group-hover:text-cards">{ok ? STICKERS[m.id].name : m.title}</span>
+                      <span className="mt-1 text-[13px] leading-snug text-fg-2">{ok ? m.title : m.hint}</span>
+                    </a></Reveal></li>
                 );
               })}
             </ol>
@@ -147,7 +176,7 @@ export default function Home() {
             <p className="mt-3 max-w-[500px] text-[16px] leading-relaxed text-fg-2">A language model is never given the keys to an account. Everything that touches money or personal data goes through a separate layer of ordinary code with four rules.</p>
             <dl className="mt-8 space-y-3">
               {RULES.map(([a, b]) => (
-                <div key={a} className="flex flex-wrap items-baseline gap-x-3 font-display text-[22px] leading-snug"><dt className="text-fg-3">{a},</dt><dd className="font-semibold text-fg">{b}.</dd></div>
+                <div key={a} className="flex flex-wrap items-baseline gap-x-2 text-[18px] leading-snug"><dt className="text-fg-3">{a},</dt><dd className="font-semibold text-fg">{b}.</dd></div>
               ))}
             </dl>
             <a href="/docs/control-layer" className="mt-8 inline-flex items-center gap-1.5 text-[15px] font-medium text-brand hover:underline">How the control layer works<ArrowRight className="size-4" /></a>
@@ -168,18 +197,18 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-brand text-white">
-          <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8">
+        <section className="relative overflow-hidden bg-brand text-white"><div aria-hidden className="pointer-events-none absolute -right-6 -bottom-12 opacity-95 max-lg:hidden"><Vaani mood="search" size={210} /></div>
+          <div className="relative mx-auto max-w-[1320px] px-5 py-20 sm:px-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h2 className="text-[clamp(30px,3.4vw,44px)] leading-tight font-bold">What we measured</h2>
               <a href="/docs/testing" className="inline-flex items-center gap-1.5 text-[15px] font-medium hover:underline">Method and limits<ArrowRight className="size-4" /></a>
             </div>
             <dl className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
               {RESULTS.map(([n, t]) => (
-                <div key={t} className="border-t-2 border-white/30 pt-6"><dd className="trim font-display text-[46px] leading-none font-bold">{n}</dd><dt className="mt-5 text-[15px] leading-snug text-[#e4d8f7]">{t}</dt></div>
+                <div key={t} className="border-t-2 border-white/30 pt-6"><dd className="trim font-display text-[46px] leading-none font-bold"><CountUp text={n} /></dd><dt className="mt-5 text-[15px] leading-snug text-[#e4d8f7]">{t}</dt></div>
               ))}
             </dl>
-            <p className="mt-10 text-[13.5px] text-[#d6c6f0]">Text in, text out, on the simulated bank, with test sentences written by the team. Run on 19 December 2026 and repeatable with one command.</p>
+            <p className="mt-10 text-[13.5px] text-[#d6c6f0]">Text in, text out, on the simulated bank, with test sentences written by the team. Run on 20 December 2026 and repeatable with one command.</p>
           </div>
         </section>
 

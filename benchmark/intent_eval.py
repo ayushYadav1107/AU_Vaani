@@ -84,10 +84,31 @@ FIRST_RUN = ("**First held-out run (2026-12-19, before any fix): rules 74% (31/4
 BINS = [(0.0, 0.5), (0.5, 0.7), (0.7, 0.85), (0.85, 1.01)]
 
 
+# Gujarati was added later. Same rule: written and labelled before the first run, never used to tune the rules.
+HELD_OUT_GU = [
+    ("મારા ખાતામાં કેટલા પૈસા બચ્યા છે", "gu", "balance"),
+    ("ખાતામાં અત્યારે કેટલી રકમ છે", "gu", "balance"),
+    ("મારી ફિક્સ્ડ ડિપોઝિટ ક્યારે પૂરી થાય છે", "gu", "fd"),
+    ("લોનનો આગલો હપ્તો કેટલો છે", "gu", "loan_emi"),
+    ("ક્રેડિટ કાર્ડ પર કેટલું ભરવાનું છે", "gu", "credit_card"),
+    ("ગઈકાલે ક્યાં ક્યાં ખર્ચ થયો તે બતાવો", "gu", "txn_history"),
+    ("મારું કાર્ડ ચોરાઈ ગયું છે, તરત બંધ કરો", "gu", "card_block"),
+    ("કાર્ડથી ઓનલાઈન ખરીદી બંધ કરી દો", "gu", "card_controls"),
+    ("કોઈએ મારી જાણ વગર મારા ખાતામાંથી પૈસા કાઢ્યા છે", "gu", "dispute"),
+    ("મને બેંકના માણસ જોડે વાત કરાવો", "gu", "human_agent"),
+    ("નવું ખાતું ખોલાવવા શું શું લાવવું પડે", "gu", "kb"),
+    ("હેલ્થ વીમો મળે છે તમારી પાસે", "gu", "kb"),
+    ("એક વર્ષની એફડી પર કેટલું વ્યાજ મળે", "gu", "kb"),
+    ("આજે ક્રિકેટ મેચ કોણ જીત્યું", "gu", "unknown"),
+]
+
+
 def tuned_set():
     """Labelled turns from the scripted calls, with the previous labelled intent as conversational context."""
     out = []
     for _sid, lang, _j, _ci, steps, _exp, _act in S:
+        if lang == "gu":  # reported on its own, so the older figures stay comparable
+            continue
         last = None
         for step in steps:
             if step[0] == "say" and step[2]:
@@ -143,7 +164,8 @@ def run(use_llm=False):
         if not llm.available():
             sys.exit("--llm needs LLM_PROVIDER set (and AWS SSO login or an API key). See README > Optional LLM.")
         modes += ["llm", "hybrid"]
-    sets = {"tuned": tuned_set(), "held_out": [(t, lang, g, None) for t, lang, g in HELD_OUT]}
+    sets = {"tuned": tuned_set(), "held_out": [(t, lang, g, None) for t, lang, g in HELD_OUT],
+            "held_out_gujarati": [(t, lang, g, None) for t, lang, g in HELD_OUT_GU]}
     results = {m: {name: evaluate(m, items) for name, items in sets.items()} for m in modes}
     summary = {m: {name: summarise(rows) for name, rows in v.items()} for m, v in results.items()}
     if use_llm:
@@ -157,13 +179,13 @@ def run(use_llm=False):
           "never used to tune the rules. *Abstained* = said \"unknown\" so Vaani asks again (safe). "
           "*Confident & wrong* = confidence ≥ 0.7 on the wrong intent (Vaani proceeds; bank actions still need verification and a yes).", "",
           FIRST_RUN, "",
-          "| Mode | Set | Accuracy | English | Hindi | Hinglish | Abstained | Confident & wrong | ECE | p50 ms |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
+          "| Mode | Set | Accuracy | English | Hindi | Hinglish | Gujarati | Abstained | Confident & wrong | ECE | p50 ms |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for m in modes:
         for name in sets:
             x = summary[m][name]
             md.append(f"| {m} | {name.replace('_', '-')} | **{round(100 * x['accuracy'])}%** ({round(x['accuracy'] * x['n'])}/{x['n']}) | "
-                      f"{x['by_language'].get('en', '–')} | {x['by_language'].get('hi', '–')} | {x['by_language'].get('hinglish', '–')} | "
+                      f"{x['by_language'].get('en', '–')} | {x['by_language'].get('hi', '–')} | {x['by_language'].get('hinglish', '–')} | {x['by_language'].get('gu', '–')} | "
                       f"{x['abstained']} | {x['confident_wrong']} | {x['ece']} | {x['p50_ms']} |")
     md += ["", "## Calibration (tuned + held-out)", "", "Does the stated confidence match how often the intent is right?", "",
            "| Mode | Confidence bin | Turns | Mean confidence | Actual accuracy |", "|---|---|---|---|---|"]
@@ -176,17 +198,17 @@ def run(use_llm=False):
         u = llm.USAGE
         md += ["", f"LLM usage for this run: {u['calls']} calls, {u['input_tokens']} input / {u['output_tokens']} output tokens."]
     md += ["", "## Held-out turns", "", "| Utterance | Lang | Gold | " + " | ".join(modes) + " |", "|---|---|---|" + "---|" * len(modes)]
-    for i, (text, lang, gold, _) in enumerate(sets["held_out"]):
+    for name, i, (text, lang, gold, _) in [(n, i, t) for n in ("held_out", "held_out_gujarati") for i, t in enumerate(sets[n])]:
         cells = []
         for m in modes:
-            r = results[m]["held_out"][i]
+            r = results[m][name][i]
             cells.append(f"{'✅' if r['ok'] else '❌'} {r['pred']} ({r['conf']})")
         md.append(f"| {text} | {lang} | {gold} | " + " | ".join(cells) + " |")
 
     out = ROOT / "benchmark"
     (out / "intent_eval.json").write_text(json.dumps({"summary": summary, "results": results}, indent=2, ensure_ascii=False), encoding="utf-8")
     (out / "intent_eval.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print("\n".join(md[:10 + 2 * len(modes)]))
+    print("\n".join(md[:10 + 3 * len(modes)]))
     return summary
 
 

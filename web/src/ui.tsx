@@ -18,7 +18,7 @@ export const INTENT: Record<string, string> = {
 };
 /** "card_block / details · confidence 0.90" -> "Block a card" */
 export const intentName = (label: string) => { const key = label.split(" ")[0]; return INTENT[key] ?? key; };
-export const LANG: Record<string, string> = { en: "English", hi: "Hindi", hinglish: "Hinglish" };
+export const LANG: Record<string, string> = { en: "English", hi: "Hindi", hinglish: "Hinglish", gu: "Gujarati" };
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 export const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 

@@ -1,15 +1,16 @@
 # Intent understanding: rules vs LLM vs hybrid
 
-Run: 2026-12-19 16:08 · modes: rules · LLM modes not run (needs `--llm` and model access)
+Run: 2026-12-20 15:53 · modes: rules · LLM modes not run (needs `--llm` and model access)
 
 *Tuned* = turns the rules were written against. *Held-out* = paraphrases written and labelled before being run, never used to tune the rules. *Abstained* = said "unknown" so Vaani asks again (safe). *Confident & wrong* = confidence ≥ 0.7 on the wrong intent (Vaani proceeds; bank actions still need verification and a yes).
 
 **First held-out run (2026-12-19, before any fix): rules 74% (31/42), 10 abstained, 1 confident & wrong** ("Mere account se paise nikal gaye, maine kuch nahi kiya" → goodbye). That line then drove a fix and a regression call in the benchmark, so later held-out figures are slightly optimistic for it.
 
-| Mode | Set | Accuracy | English | Hindi | Hinglish | Abstained | Confident & wrong | ECE | p50 ms |
-|---|---|---|---|---|---|---|---|---|---|
-| rules | tuned | **100%** (30/30) | 13/13 | 5/5 | 12/12 | 0 | 0 | 0.127 | 0.1 |
-| rules | held-out | **76%** (32/42) | 10/15 | 9/12 | 13/15 | 10 | 0 | 0.099 | 0.1 |
+| Mode | Set | Accuracy | English | Hindi | Hinglish | Gujarati | Abstained | Confident & wrong | ECE | p50 ms |
+|---|---|---|---|---|---|---|---|---|---|---|
+| rules | tuned | **100%** (30/30) | 13/13 | 5/5 | 12/12 | – | 0 | 0 | 0.127 | 0.2 |
+| rules | held-out | **76%** (32/42) | 10/15 | 9/12 | 13/15 | – | 10 | 0 | 0.099 | 0.2 |
+| rules | held-out-gujarati | **86%** (12/14) | – | – | – | 12/14 | 2 | 0 | 0.132 | 0.2 |
 
 ## Calibration (tuned + held-out)
 
@@ -68,3 +69,17 @@ Does the stated confidence match how often the intent is right?
 | बचत खाता खोलने के लिए कौन से कागज़ चाहिए | hi | kb | ✅ kb (0.8) |
 | होम लोन की ब्याज दर क्या है | hi | kb | ✅ kb (0.8) |
 | आज मौसम कैसा रहेगा | hi | unknown | ✅ unknown (0.2) |
+| મારા ખાતામાં કેટલા પૈસા બચ્યા છે | gu | balance | ✅ balance (0.9) |
+| ખાતામાં અત્યારે કેટલી રકમ છે | gu | balance | ✅ balance (0.9) |
+| મારી ફિક્સ્ડ ડિપોઝિટ ક્યારે પૂરી થાય છે | gu | fd | ✅ fd (0.9) |
+| લોનનો આગલો હપ્તો કેટલો છે | gu | loan_emi | ✅ loan_emi (0.9) |
+| ક્રેડિટ કાર્ડ પર કેટલું ભરવાનું છે | gu | credit_card | ✅ credit_card (0.85) |
+| ગઈકાલે ક્યાં ક્યાં ખર્ચ થયો તે બતાવો | gu | txn_history | ✅ txn_history (0.9) |
+| મારું કાર્ડ ચોરાઈ ગયું છે, તરત બંધ કરો | gu | card_block | ✅ card_block (0.9) |
+| કાર્ડથી ઓનલાઈન ખરીદી બંધ કરી દો | gu | card_controls | ✅ card_controls (0.9) |
+| કોઈએ મારી જાણ વગર મારા ખાતામાંથી પૈસા કાઢ્યા છે | gu | dispute | ❌ unknown (0.2) |
+| મને બેંકના માણસ જોડે વાત કરાવો | gu | human_agent | ❌ unknown (0.2) |
+| નવું ખાતું ખોલાવવા શું શું લાવવું પડે | gu | kb | ✅ kb (0.8) |
+| હેલ્થ વીમો મળે છે તમારી પાસે | gu | kb | ✅ kb (0.8) |
+| એક વર્ષની એફડી પર કેટલું વ્યાજ મળે | gu | kb | ✅ kb (0.8) |
+| આજે ક્રિકેટ મેચ કોણ જીત્યું | gu | unknown | ✅ unknown (0.2) |

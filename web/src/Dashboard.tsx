@@ -4,7 +4,8 @@ import { ChevronRight, Download, PlayCircle, Search, X } from "lucide-react";
 import { api, btn, cx, INTENT, intentName, LANG, Segmented, Shell, Status, type Tone } from "./ui";
 import { CallsOverTime, ReplyTime } from "./charts";
 import { runSampleCalls, SAMPLE_COUNT } from "./sample";
-import { completeMissions } from "./prompts";
+import { completeMissions, doneMissions, MISSIONS } from "./prompts";
+import Vaani, { CountUp, StickerToast } from "./Character";
 
 const REASON: Record<string, string> = {
   caller_asked: "Caller asked for a person", sensitive_request: "Dispute, fraud or complaint", frustration: "Frustration detected",
@@ -41,6 +42,7 @@ export default function Dashboard() {
   const [detail, setDetail] = useState<any>(null);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const [q, setQ] = useState("");
+  const [sticker, setSticker] = useState<string | null>(null);
   const [view, setView] = useState<"talk" | "all">("talk");
   const [sample, setSample] = useState<string | null>(null);
   const refreshRef = useRef<() => void>(() => {});
@@ -57,7 +59,7 @@ export default function Dashboard() {
     return () => clearInterval(id);
   }, []);
 
-  useEffect(() => { if (selected) { api(`/api/calls/${selected}`).then(setDetail).catch(() => setSelected(null)); completeMissions(["audit"]); } }, [selected]);
+  useEffect(() => { if (selected) { api(`/api/calls/${selected}`).then(setDetail).catch(() => setSelected(null)); if (!doneMissions().includes("audit")) { completeMissions(["audit"]); setSticker("audit"); } } }, [selected]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setSelected(null); };
     addEventListener("keydown", onKey);
@@ -100,7 +102,7 @@ export default function Dashboard() {
       <main className="scroll-thin flex-1 overflow-auto">
         <div className="mx-auto max-w-[1360px] px-4 pt-6 pb-16 sm:px-6">
           {s && calls.length === 0 && (
-            <div className="mb-6 flex flex-wrap items-center gap-4 rounded-xl bg-brand-2 px-5 py-4">
+            <div className="mb-6 flex flex-wrap items-center gap-5 rounded-xl bg-[#fff6e6] px-5 py-4"><Vaani mood={sample ? "thinking" : "asleep"} size={104} />
               <p className="mr-auto max-w-[640px] text-[15px] text-fg"><span className="font-semibold">Nothing here yet.</span> Make a call, or run {SAMPLE_COUNT} scripted ones through the real engine to see what this page looks like in use.</p>
               <button onClick={addSamples} disabled={sample !== null} className={btn.primary}>{sample ?? "Run sample calls"}</button>
             </div>
@@ -108,22 +110,22 @@ export default function Dashboard() {
 
           {/* metrics */}
           <div aria-busy={!s} className="grid grid-cols-2 overflow-hidden rounded-lg border border-line aria-busy:animate-pulse md:grid-cols-3 xl:grid-cols-6 [&>*]:-mt-px [&>*]:-ml-px [&>*]:border-t [&>*]:border-l [&>*]:border-line">
-            <Metric label="Resolved by Vaani" value={s?.total_calls ? `${s.containment_pct}%` : "–"} sub={s ? `of ${s.total_calls} finished call${s.total_calls === 1 ? "" : "s"}` : ""} />
-            <Metric label="Calls completed" value={s?.total_calls ?? "–"} />
-            <Metric label="Warm transfers" value={s?.transferred ?? "–"} />
-            <Metric label="Blocked by control layer" value={s?.control_blocks ?? "–"} tone={s?.control_blocks ? "text-bad" : ""} />
-            <Metric label="Avg turns per call" value={s?.avg_turns ?? "–"} />
-            <Metric label="Backend time per turn" value={s?.avg_turn_ms ? `${s.avg_turn_ms} ms` : "–"} />
+            <Metric hue="money" label="Resolved by Vaani" value={s?.total_calls ? `${s.containment_pct}%` : "–"} sub={s ? `of ${s.total_calls} finished call${s.total_calls === 1 ? "" : "s"}` : ""} />
+            <Metric hue="products" label="Calls completed" value={s?.total_calls ?? "–"} />
+            <Metric hue="cards" label="Warm transfers" value={s?.transferred ?? "–"} />
+            <Metric hue="safety" label="Blocked by control layer" value={s?.control_blocks ?? "–"} tone={s?.control_blocks ? "text-bad" : ""} />
+            <Metric hue="people" label="Avg turns per call" value={s?.avg_turns ?? "–"} />
+            <Metric hue="brand" label="Backend time per turn" value={s?.avg_turn_ms ? `${s.avg_turn_ms} ms` : "–"} />
           </div>
 
           {/* effort */}
           <Heading title="Agent effort saved" note="Estimate" />
           <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-line md:grid-cols-5 [&>*]:-mt-px [&>*]:-ml-px [&>*]:border-t [&>*]:border-l [&>*]:border-line">
-            <Metric label="Agent minutes saved" value={e ? `${e.agent_minutes_saved_est} min` : "–"} />
-            <Metric label="Handled end to end" value={e?.handled_end_to_end ?? "–"} />
-            <Metric label="Actions done and verified" value={e?.actions_completed_and_verified ?? "–"} />
-            <Metric label="Answers with a cited source" value={e?.kb_answers_with_citation ?? "–"} />
-            <Metric label="Transfers with summary" value={e?.warm_transfers_with_summary ?? "–"} sub={e ? `${e.transfers_already_verified} already verified` : ""} />
+            <Metric hue="money" label="Agent minutes saved" value={e ? `${e.agent_minutes_saved_est} min` : "–"} />
+            <Metric hue="products" label="Handled end to end" value={e?.handled_end_to_end ?? "–"} />
+            <Metric hue="cards" label="Actions done and verified" value={e?.actions_completed_and_verified ?? "–"} />
+            <Metric hue="people" label="Answers with a cited source" value={e?.kb_answers_with_citation ?? "–"} />
+            <Metric hue="brand" label="Transfers with summary" value={e?.warm_transfers_with_summary ?? "–"} sub={e ? `${e.transfers_already_verified} already verified` : ""} />
           </div>
           {e && (
             <p className="mt-2.5 text-[12px] leading-relaxed text-fg-3">
@@ -195,6 +197,8 @@ export default function Dashboard() {
           </table></div>
         </div>
       </main>
+
+      <StickerToast id={sticker} left={MISSIONS.length - doneMissions().length} onDone={() => setSticker(null)} />
 
       {/* audit trail drawer */}
       <div onClick={() => setSelected(null)} className={cx("fixed inset-0 z-40 bg-fg/[0.06] transition-opacity duration-200", selected ? "opacity-100" : "pointer-events-none opacity-0")} />
@@ -269,11 +273,13 @@ function Heading({ title, note }: { title: string; note?: string }) {
   );
 }
 
-function Metric({ label, value, sub, tone }: { label: string; value: ReactNode; sub?: string; tone?: string }) {
+const HUE: Record<string, string> = { money: "bg-money", products: "bg-products", cards: "bg-cards", safety: "bg-safety", people: "bg-people", brand: "bg-brand" };
+function Metric({ label, value, sub, tone, hue }: { label: string; value: ReactNode; sub?: string; tone?: string; hue: string }) {
   return (
-    <div className="flex flex-col gap-1.5 px-4 py-4">
+    <div className="relative flex flex-col gap-1.5 px-4 pt-5 pb-4 transition-colors hover:bg-subtle">
+      <i aria-hidden className={cx("absolute inset-x-0 top-0 block h-[3px]", HUE[hue])} />
       <p className="text-[13px] text-fg-2">{label}</p>
-      <p className={cx("tnum trim mt-1.5 mb-1 font-display text-[28px] leading-none font-semibold", tone)}>{value}</p>
+      <p className={cx("tnum trim mt-1.5 mb-1 font-display text-[28px] leading-none font-semibold", tone)}>{typeof value === "string" || typeof value === "number" ? <CountUp text={String(value)} /> : value}</p>
       {sub && <p className="text-[12px] text-fg-3">{sub}</p>}
     </div>
   );

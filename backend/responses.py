@@ -1,14 +1,16 @@
-"""Everything Vaani says, in English (en), Hindi (hi) and Hinglish (hinglish).
+"""Everything Vaani says, in English (en), Hindi (hi) and Hinglish (hinglish). Gujarati (gu) is in gujarati.py.
 
 Replies are short and built for the ear: amounts in Indian grouping, card numbers as last-4 digits only.
 """
 from datetime import date
 
+from . import gujarati
+
 T = {
     "greeting": {
-        "en": "Hello, this is Vaani, AU Bank's voice assistant. You can speak in English, Hindi or Hinglish. How can I help?",
-        "hinglish": "Namaste, main Vaani, AU Bank ki voice assistant. Aap Hindi, English ya Hinglish mein baat kar sakte hain. Bataiye, kya madad karun?",
-        "hi": "नमस्ते, मैं वाणी, AU बैंक की वॉइस असिस्टेंट। आप हिंदी, अंग्रेज़ी या हिंग्लिश में बात कर सकते हैं। बताइए, क्या मदद करूँ?",
+        "en": "Hello, this is Vaani, AU Bank's voice assistant. You can speak in English, Hindi or Gujarati. How can I help?",
+        "hinglish": "Namaste, main Vaani, AU Bank ki voice assistant. Aap Hindi, English ya Gujarati mein baat kar sakte hain. Bataiye, kya madad karun?",
+        "hi": "नमस्ते, मैं वाणी, AU बैंक की वॉइस असिस्टेंट। आप हिंदी, अंग्रेज़ी या गुजराती में बात कर सकते हैं। बताइए, क्या मदद करूँ?",
     },
     "how_help": {"en": "Sure, how can I help?", "hinglish": "Ji, bataiye kya madad karun?", "hi": "जी, बताइए क्या मदद करूँ?"},
     "anything_else": {"en": " Anything else I can help with?", "hinglish": " Aur kuch madad karun?", "hi": " और कुछ मदद करूँ?"},
@@ -171,6 +173,12 @@ T = {
                 "hi": "AU बैंक को कॉल करने के लिए धन्यवाद। आपका दिन शुभ हो!"},
 }
 
+for _key, _text in gujarati.REPLIES.items():
+    T.setdefault(_key, {"en": ""})["gu"] = _text
+T["no_keypad"].update({"en": "No keypad input is needed right now.", "hinglish": "Abhi keypad input ki zarurat nahi hai.",
+                       "hi": "अभी कीपैड इनपुट की ज़रूरत नहीं है।"})
+T["ending_in"].update({"en": "{type} ending {last4}", "hinglish": "{type} ending {last4}", "hi": "{type} (अंतिम अंक {last4})"})
+
 MONTHS_HI = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
@@ -208,7 +216,7 @@ def spoken_date(iso, lang):
     if not iso:
         return "-"
     d = date.fromisoformat(str(iso)[:10])
-    month = MONTHS_HI[d.month - 1] if lang == "hi" else MONTHS_EN[d.month - 1]
+    month = {"hi": MONTHS_HI, "gu": gujarati.MONTHS}.get(lang, MONTHS_EN)[d.month - 1]
     return f"{d.day} {month} {d.year}"
 
 

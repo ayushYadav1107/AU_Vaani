@@ -42,7 +42,7 @@ flowchart LR
 3. When the build finishes, open the address it gives you and check that `/api/health` shows `"ok": true`.
 4. To use an LLM, add `LLM_PROVIDER` and the key under **Environment**.
 
-On the free plan the service sleeps after 15 quiet minutes, so the first visit takes about a minute. The audit log starts empty after each restart. Open the link shortly before a presentation and press **Run sample calls** on the dashboard.
+On the free plan the service sleeps after 15 quiet minutes, so the first visit takes about a minute. The audit log starts empty after each restart. **Run sample calls** on the dashboard fills it again.
 
 ## Using your own customer data
 

@@ -1,8 +1,8 @@
 # Screenshots
 
-[← Main README](../../README.md) · [Demo script](../guide/demo-script.md) · [For judges](../guide/for-judges.md)
+[← Main README](../../README.md) · [Using the app](../guide/using-the-app.md)
 
-The whole product in pictures, all taken from the running app at 1920 × 1080, ready for slides.
+The whole product in pictures, all taken from the running app at 1920 × 1080.
 
 [Home](#1-home) · [A controlled action](#2-a-controlled-action) · [Two languages](#3-two-languages-one-call) · [Answers from files](#4-answers-from-the-banks-files) · [Attacks](#5-attempts-to-trick-her) · [Transfers](#6-handing-over-to-a-person) · [The record](#7-the-record) · [Docs](#8-docs-and-api)
 

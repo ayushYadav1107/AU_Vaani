@@ -64,6 +64,8 @@ The choices that shaped the project, what else was considered, and what each one
 
 **Why:** free, nothing to install, and good enough to show the conversation.
 
+Several recognisers listen at once, so callers never choose a language. [How](voice.md)
+
 **Cost:** it works only in Chrome and Edge, quality depends on the device, and it says little about how phone audio would do.
 
 ## One web service

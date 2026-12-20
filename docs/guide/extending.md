@@ -14,7 +14,7 @@
 
 ## A worked example: "Is my card active?"
 
-Vaani can block a card but can't yet tell you whether it works. This adds that in three languages. Each step was run against this version of the code.
+Vaani can block a card but can't yet tell you whether it works. This adds that in three of her languages. Each step was run against this version of the code.
 
 ```mermaid
 flowchart LR
@@ -103,10 +103,12 @@ Anything that changes something takes more steps, because each one is a safeguar
 
 ## Adding a language
 
+Gujarati was added this way. [`backend/gujarati.py`](../../backend/gujarati.py) holds its replies and words in one file and is a good template.
+
 1. **Replies:** add the language's code to every entry in `backend/responses.py`. Missing entries fall back to English, so you can go step by step.
 2. **Detection:** teach `detect_language` in `backend/nlu.py` to recognise it. A language with its own script is easiest.
 3. **Understanding:** add patterns for the new words to `PATTERNS`, and to the yes, no, on and off expressions.
-4. **Speech:** add it to the **Speech input** list in `web/src/Simulator.tsx`, with a code the browser supports.
+4. **Speech:** add its code to `ALL` in `web/src/voice.ts`, and its everyday words to `choose` in `backend/nlu.py`, so that she can tell it apart.
 5. **Suggestions and tests:** add the phrases to `web/src/prompts.json`, and some you haven't tuned for to `benchmark/intent_eval.py`.
 
 The control layer doesn't change for any of this.

@@ -5,7 +5,7 @@
 | Where | Cost | Good for | State |
 |---|---|---|---|
 | Your laptop | Free | Development, and a backup on the day | Tested |
-| **Render** | Free | A public link for judges | Configured in `render.yaml` |
+| **Render** | Free | A public link | Configured in `render.yaml` |
 | AWS | About USD 0.40 a day | Teams with an AWS account | Template checked, never deployed |
 
 The microphone works only on `localhost` or an `https://` address. Both options below provide one.
@@ -34,7 +34,7 @@ flowchart LR
 - Call records are lost at every restart. [Why, and what would change that](../docs/guide/data-storage.md#should-it-move-to-another-database).
 
 > [!TIP]
-> Before a demo, open the link, make one call and press **Run sample calls** on the dashboard.
+> After a quiet period, open the link once to wake it up. **Run sample calls** on the dashboard fills it with data.
 
 ## AWS, only with a team account
 

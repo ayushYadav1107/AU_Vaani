@@ -29,8 +29,6 @@ REASON_DESC = {
 }
 KB_MIN_SCORE = 2.0
 SESSION_MAX_AGE = 3600  # seconds a call stays in memory
-NO_KEYPAD = {"en": "No keypad input is needed right now.", "hinglish": "Abhi keypad input ki zarurat nahi hai.",
-             "hi": "अभी कीपैड इनपुट की ज़रूरत नहीं है।"}
 OFFER = re.compile(r"connect you|jod sakti|जोड़ सकती|expert|specialist|relationship manager", re.I)
 
 
@@ -140,7 +138,15 @@ class Engine:
             return ev
         return []
 
-    def handle_text(self, call_id, text):
+    def handle_speech(self, call_id, candidates):
+        """Speech heard by several recognisers at once: keep the one in the caller's language, then carry on as with text."""
+        s = self.sessions[call_id]
+        i = nlu.choose(candidates, s.lang, s.last_topic)
+        tag, text = candidates[i]
+        out = self.handle_text(call_id, text, heard={"kept": tag, "listened_in": [c[0] for c in candidates]})
+        return out | {"heard": {"lang": tag}}
+
+    def handle_text(self, call_id, text, heard=None):
         s = self.sessions[call_id]
         t0 = time.perf_counter()
         if s.ended:
@@ -149,10 +155,10 @@ class Engine:
         r = nlu.parse(text, s.lang, s.last_topic)
         spoken_digits = bool(re.search(r"\d{3,}", r.norm))
         if "secret" in r.flags or (s.auth_step and spoken_digits):
-            self._emit(s, "caller", re.sub(r"\d", "•", text), "info", {"lang": r.lang, "redacted": True})
+            self._emit(s, "caller", re.sub(r"\d", "•", text), "info", {"lang": r.lang, "redacted": True} | (heard or {}))
             self._emit(s, "redaction", "Digits removed from transcript before logging", "ok", {})
         else:
-            self._emit(s, "caller", text, "info", {"lang": r.lang})
+            self._emit(s, "caller", text, "info", {"lang": r.lang} | (heard or {}))
         if r.lang != s.lang:
             self._emit(s, "lang", f"Language switch: {s.lang} → {r.lang}", "info", {})
         s.lang = r.lang
@@ -204,7 +210,7 @@ class Engine:
             else:
                 reply = R.say("auth_fail", L, left=MAX_AUTH_ATTEMPTS - s.auth_attempts) + R.say("ask_cif", L)
         else:
-            reply = NO_KEYPAD.get(L, NO_KEYPAD["en"])
+            reply = R.say("no_keypad", L)
         return self._result(s, reply, t0)
 
     # ------------------------------------------------------------ turn logic
@@ -342,9 +348,7 @@ class Engine:
 
     @staticmethod
     def _acc_list(accs, L):
-        if L == "hi":
-            return ", ".join(f"{a['type']} (अंतिम अंक {a['last4']})" for a in accs)
-        return ", ".join(f"{a['type']} ending {a['last4']}" for a in accs)
+        return ", ".join(R.say("ending_in", L, type=a["type"], last4=a["last4"]) for a in accs)
 
     @_guard
     def _balance(self, s, r, slots):

@@ -40,6 +40,7 @@ Safety flags are found by rules before any model is consulted. Digits are replac
 |---|---|---|
 | Hindi | More than 30% of the letters are Devanagari | मेरा बैलेंस बताइए |
 | Hinglish | Hindi words in Latin letters, mixed with English | Mera balance kitna hai? |
+| Gujarati | More than 30% of the letters are Gujarati | મારું બેલેન્સ કેટલું છે? |
 | English | English words with few or no Hindi ones | What's my balance? |
 
 One- or two-word answers such as "yes" or "both" keep the language of the conversation, so it doesn't flip by accident.

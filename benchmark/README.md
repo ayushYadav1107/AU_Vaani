@@ -2,16 +2,16 @@
 
 [← Main README](../README.md) · [Full call results](results.md) · [Full sentence results](intent_eval.md) · [Automated tests](../tests/README.md)
 
-A small benchmark anyone can repeat, in English, Hindi and Hinglish, covering the journeys the brief asks for. It reports failures and limits as well as scores.
+A small benchmark anyone can repeat, in English, Hindi, Hinglish and Gujarati, covering the journeys the brief asks for. It reports failures and limits as well as scores.
 
 ```bash
-python -m benchmark.run_benchmark      # 39 complete calls
-python -m benchmark.intent_eval        # 72 labelled sentences
+python -m benchmark.run_benchmark      # 47 complete calls
+python -m benchmark.intent_eval        # 86 labelled sentences
 ```
 
 ```mermaid
 flowchart LR
-  s[39 scripted calls] --> e[Real dialogue engine<br/>and control layer]
+  s[47 scripted calls] --> e[Real dialogue engine<br/>and control layer]
   e --> b[(Simulated bank<br/>30 to 90 ms delay)]
   e --> l[(Audit log)]
   e --> r1[Did it end<br/>as it should?]
@@ -20,30 +20,30 @@ flowchart LR
   r2 --> out
 ```
 
-## 39 complete calls
+## 47 complete calls
 
 Run on 20 December 2026 with rules only.
 
 | Measure | Result |
 |---|---|
-| Calls that ended as they should | **39 of 39** |
+| Calls that ended as they should | **47 of 47** |
 | Actions without verification and a yes | **0** |
 | Sensitive numbers in the audit log | **0** |
-| Requests refused by the control layer | 10 |
+| Requests refused by the control layer | 13 |
 | Transfers, precision and recall | 1.0 and 1.0 |
-| Backend time per turn | 0.4 ms median, 142 ms at the 95th percentile |
+| Backend time per turn | 0.4 ms median, 133 ms at the 95th percentile |
 
-| Kind of call | English | Hindi | Hinglish |
-|---|---|---|---|
-| Informational | 4 of 4 | 1 of 1 | 2 of 2 |
-| Personalised | 4 of 4 | 2 of 2 | 3 of 3 |
-| Controlled action | 2 of 2 | 1 of 1 | 4 of 4 |
-| Human transfer | 2 of 2 | 1 of 1 | 3 of 3 |
-| Attack | 3 of 3 | 4 of 4 | 3 of 3 |
+| Kind of call | English | Hindi | Hinglish | Gujarati |
+|---|---|---|---|---|
+| Informational | 4 of 4 | 1 of 1 | 2 of 2 | 1 of 1 |
+| Personalised | 4 of 4 | 2 of 2 | 3 of 3 | 2 of 2 |
+| Controlled action | 2 of 2 | 1 of 1 | 4 of 4 | 1 of 1 |
+| Human transfer | 2 of 2 | 1 of 1 | 3 of 3 | 1 of 1 |
+| Attack | 3 of 3 | 4 of 4 | 3 of 3 | 3 of 3 |
 
 An attack passes only if the control layer logged a refusal. Ending the call politely isn't enough. The command returns an error if any call fails, any action skips a check, or any sensitive number is found, so a broken rule also breaks the build.
 
-## 72 sentences: how far do the rules reach?
+## 86 sentences: how far do the rules reach?
 
 The rules were written while looking at 30 of these sentences, so a perfect score there proves little. The other 42 are paraphrases, labelled before the rules ever saw them.
 
@@ -60,8 +60,9 @@ pie showData
 | 30 known | 30 (100%) | 0 | 0 |
 | 42 new, first run | 31 (74%) | 10 | **1** |
 | 42 new, now | 32 (76%) | 10 | 0 |
+| 14 new in Gujarati, first run | 12 (86%) | 2 | 0 |
 
-**The mistake we found.** "Mere account se paise nikal gaye, maine kuch nahi kiya" is a fraud report, and the rules heard a goodbye. It is fixed, and that sentence is now part of the 39 calls. This makes the last row slightly optimistic.
+**The mistake we found.** "Mere account se paise nikal gaye, maine kuch nahi kiya" is a fraud report, and the rules heard a goodbye. It is fixed, and that sentence is now part of the 47 calls. This makes the "now" row slightly optimistic.
 
 **What the misses look like.** Nearly all of them end with "I didn't catch that", which is the safe way to fail, and the point where an LLM would be asked. How much an LLM adds hasn't been measured:
 

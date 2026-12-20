@@ -23,7 +23,9 @@ flowchart LR
 | `Simulator.tsx` | The live call: callers, conversation, keypad, microphone, every decision as it happens |
 | `Dashboard.tsx`, `charts.tsx` | Totals, charts, calls table, audit trail, CSV export |
 | `Docs.tsx`, `ApiReference.tsx` | The guide, its diagrams, search, and a form that sends real API requests |
-| `Ask.tsx`, `prompts.json` | The suggested questions in three languages |
+| `Ask.tsx`, `prompts.json` | The suggested questions in four languages |
+| `voice.ts` | Microphone, language detection, interruptions, her voice. See [listening and speaking](../docs/guide/voice.md) |
+| `Character.tsx` | Vaani as an animated character, stickers, confetti and small effects |
 | `Tour.tsx` | The guided tour |
 | `sample.ts` | The eight calls behind **Run sample calls** |
 | `ui.tsx`, `index.css` | Navigation, small components, colours and type |
@@ -63,8 +65,9 @@ The guide is written once and shown in both places. The API reference is generat
 ## Choices worth knowing
 
 - **Nothing is loaded from other websites.** Fonts and libraries are part of the build, so the pages work on poor Wi-Fi.
-- **Suggestions are tested.** `tests/test_prompts.py` checks that Vaani understands every question in `prompts.json`, in all three languages.
+- **Suggestions are tested.** `tests/test_prompts.py` checks that Vaani understands every question in `prompts.json`, in all four languages.
 - **Typefaces for two scripts.** Anek and IBM Plex are both drawn for Latin and Devanagari, because every screen mixes them.
-- **Colour has meaning.** Orange starts a call, red means refused, green means checked.
+- **The character shows the real state.** She listens, thinks, speaks or refuses when the call does, and the panel behind her changes colour with whose turn it is.
+- **Colour has meaning.** Each topic has its own colour. Orange starts a call, red means refused, green means checked.
 - **Speech is the browser's own.** Chrome and Edge can listen. The browser may send audio to its own speech service.
 - **Reduced motion** settings are respected, and the main controls work from the keyboard.

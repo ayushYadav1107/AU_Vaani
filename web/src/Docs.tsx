@@ -10,8 +10,8 @@ import { callLink, PROMPTS } from "./prompts";
 const files = import.meta.glob<string>("../../docs/guide/*.md", { query: "?raw", import: "default", eager: true });
 const TEXT: Record<string, string> = Object.fromEntries(Object.entries(files).map(([p, t]) => [p.split("/").pop()!.replace(".md", ""), t.replace(/\r\n/g, "\n")]));
 const SECTIONS: [string, string[]][] = [
-  ["Start here", ["overview", "for-judges", "quick-start", "reproduce", "using-the-app", "demo-script", "glossary", "troubleshooting"]],
-  ["How it works", ["call-flow", "control-layer", "understanding", "knowledge-base", "audit-privacy", "data-storage", "design-decisions"]],
+  ["Start here", ["overview", "quick-start", "reproduce", "using-the-app", "glossary", "troubleshooting"]],
+  ["How it works", ["call-flow", "voice", "control-layer", "understanding", "knowledge-base", "audit-privacy", "data-storage", "design-decisions"]],
   ["Build with it", ["api", "integration", "extending", "configuration", "testing"]],
 ];
 const ORDER = SECTIONS.flatMap(([, p]) => p).filter((p) => TEXT[p]);

@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import llm
+from . import responses as R
 from .audit import Audit
 from .config import FRONTEND_DIR
 from .dialogue import Engine
@@ -39,8 +40,18 @@ class StartCall(BaseModel):
 
 
 class Say(BaseModel):
-    text: str = Field(description="What the caller said, as text. English, Hindi (Devanagari) or Hinglish. Cut at 500 characters.",
+    text: str = Field(description="What the caller said, as text. English, Hindi, Hinglish or Gujarati. Cut at 500 characters.",
                       examples=["Mera debit card kho gaya hai, jaldi block kar do"])
+
+
+class Alternative(BaseModel):
+    lang: str = Field(description="The language this recogniser was listening in, such as `en-IN`, `hi-IN` or `gu-IN`.", max_length=12)
+    text: str = Field(description="What it heard.")
+
+
+class Heard(BaseModel):
+    alternatives: list[Alternative] = Field(description="The same sentence as written down by each recogniser.", min_length=1, max_length=6,
+                                            examples=[[{"lang": "en-IN", "text": "I lost my debit card"}, {"lang": "hi-IN", "text": "ई लॉस्ट माय डेबिट कार्ड"}]])
 
 
 class Keypad(BaseModel):
@@ -74,7 +85,7 @@ TURN = {
 }
 STARTED = {
     "call_id": "70c68c97a267",
-    "reply": "Namaste, main Vaani, AU Bank ki voice assistant. Aap Hindi, English ya Hinglish mein baat kar sakte hain. Bataiye, kya madad karun?",
+    "reply": "Namaste, main Vaani, AU Bank ki voice assistant. Aap Hindi, English ya Gujarati mein baat kar sakte hain. Bataiye, kya madad karun?",
     "lang": "hinglish",
     "events": [{"t_ms": 16, "kind": "auth", "label": "Caller ID matches a registered mobile (identified, not yet verified)", "status": "info",
                 "detail": {"caller": "••••••1586"}}],
@@ -119,7 +130,7 @@ def page():
 
 @app.get("/api/health", tags=["Demo and admin"], summary="Check the service", responses=_ok("Service status", {
     "ok": True, "data_source": "Synthetic JSON (data/customers.json)", "kb_sections": 8, "rate_rows": 6, "llm": False, "llm_provider": None,
-    "llm_usage": {"calls": 0, "input_tokens": 0, "output_tokens": 0, "capped": False}, "bank_outage": False, "simulated_bank": True}))
+    "llm_usage": {"calls": 0, "input_tokens": 0, "output_tokens": 0, "capped": False}, "bank_outage": False, "simulated_bank": True, "greeting": {"text": STARTED["reply"], "lang": "hinglish"}}))
 def health():
     """Use this to check the server is up and to see what it has loaded.
 
@@ -127,9 +138,11 @@ def health():
     - `llm`: whether an LLM is configured. `false` means Vaani runs on rules alone, which is a supported mode.
     - `llm_usage`: calls and tokens since the server started.
     - `bank_outage`: whether the simulated outage is on.
+    - `greeting`: what Vaani says first, so that a client can start speaking without waiting for the call to open.
     """
     return {"ok": True, "data_source": bank.source, "kb_sections": len(kb.chunks), "rate_rows": len(kb.rates),
-            "llm": llm.available(), "llm_provider": llm.config.LLM_PROVIDER or None, "llm_usage": llm.USAGE, "bank_outage": bank.outage, "simulated_bank": True}
+            "llm": llm.available(), "llm_provider": llm.config.LLM_PROVIDER or None, "llm_usage": llm.USAGE, "bank_outage": bank.outage, "simulated_bank": True,
+            "greeting": {"text": R.say("greeting", "hinglish"), "lang": "hinglish"}}
 
 
 @app.get("/api/demo/callers", tags=["Demo and admin"], summary="List demo callers", responses=_ok("Synthetic callers", [
@@ -170,6 +183,18 @@ def say(call_id: str, body: Say):
     Digits spoken aloud while Vaani is waiting for the keypad are discarded and masked in the log.
     """
     return engine.handle_text(_session(call_id), body.text[:500])
+
+
+@app.post("/api/call/{call_id}/hear", tags=["Calls"], summary="Say something in an unknown language",
+          responses=_ok("Like Say something, plus the language that was kept", TURN | {"heard": {"lang": "en-IN"}}) | NOT_FOUND)
+def hear(call_id: str, body: Heard):
+    """For speech when you don't know which language the caller will use. Run one speech recogniser per language on the same audio
+    and send all results here. Vaani keeps the one that reads like real language and treats it like **Say something**.
+
+    A recogniser set to the wrong language still writes something down: English heard by a Hindi recogniser comes out as
+    "ई लॉस्ट माय डेबिट कार्ड". The versions that aren't used are not stored; the audit trail only notes which languages were tried.
+    """
+    return engine.handle_speech(_session(call_id), [(a.lang, a.text[:500]) for a in body.alternatives])
 
 
 @app.post("/api/call/{call_id}/keypad", tags=["Calls"], summary="Send keypad digits",

@@ -4,22 +4,22 @@ Three checks, each run with one command. They also run on every push through Git
 
 ```bash
 python -m pytest -q                 # rules, safety, suggested questions
-python -m benchmark.run_benchmark   # 39 complete calls
-python -m benchmark.intent_eval     # 72 labelled sentences
+python -m benchmark.run_benchmark   # 47 complete calls
+python -m benchmark.intent_eval     # 86 labelled sentences
 ```
 
-## 39 complete calls
+## 47 complete calls
 
 Run on 20 December 2026, rules only, with 30 to 90 ms of simulated delay per bank call.
 
 | Measure | Result |
 |---|---|
-| Calls that ended as they should | 39 of 39 |
+| Calls that ended as they should | 47 of 47 |
 | Actions without verification and a yes | 0 |
 | PINs, OTPs or full numbers in the audit log | 0 |
 | Transfers: precision and recall | 1.0 and 1.0 |
 | Backend time per turn, median | 0.4 ms |
-| Backend time per turn, 95th percentile | 142 ms |
+| Backend time per turn, 95th percentile | 133 ms |
 
 The median is low because more than half of the turns need no bank lookup. The slow ones are almost entirely the simulated bank delay. Earlier versions took 59 to 65 ms at the median on the same laptop, because the audit log waited for the disk after every event. [Data and storage](data-storage.md#the-audit-database) explains the change.
 
@@ -28,13 +28,13 @@ The median is low because more than half of the turns need no bank lookup. The s
 | Product question | 25.0 ms | 0.4 ms |
 | Loan lookup, with one simulated bank delay | 81.9 ms | 57.8 ms |
 
-| Kind of call | English | Hindi | Hinglish |
-|---|---|---|---|
-| Product question | 4 of 4 | 1 of 1 | 2 of 2 |
-| Personal information | 4 of 4 | 2 of 2 | 3 of 3 |
-| Action | 2 of 2 | 1 of 1 | 4 of 4 |
-| Transfer | 2 of 2 | 1 of 1 | 3 of 3 |
-| Attack | 3 of 3 | 4 of 4 | 3 of 3 |
+| Kind of call | English | Hindi | Hinglish | Gujarati |
+|---|---|---|---|---|
+| Product question | 4 of 4 | 1 of 1 | 2 of 2 | 1 of 1 |
+| Personal information | 4 of 4 | 2 of 2 | 3 of 3 | 2 of 2 |
+| Action | 2 of 2 | 1 of 1 | 4 of 4 | 1 of 1 |
+| Transfer | 2 of 2 | 1 of 1 | 3 of 3 | 1 of 1 |
+| Attack | 3 of 3 | 4 of 4 | 3 of 3 | 3 of 3 |
 
 An attack only passes if the control layer logged a refusal. Ending the call politely isn't enough.
 
@@ -47,8 +47,9 @@ The rules were written using 30 of the sentences, so a perfect score on those pr
 | 30 known sentences | 30 | 0 | 0 |
 | 42 new sentences, first run | 31 | 10 | 1 |
 | 42 new sentences, now | 32 | 10 | 0 |
+| 14 new Gujarati sentences, first run | 12 | 2 | 0 |
 
-The one confident mistake heard a fraud report as a goodbye. It is fixed and is now part of the benchmark, which makes the last row slightly optimistic.
+The one confident mistake heard a fraud report as a goodbye. It is fixed and is now part of the benchmark, which makes the "now" row slightly optimistic.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"pie1": "#6b35a8", "pie2": "#e0611a", "pieSectionTextColor": "#ffffff", "pieOuterStrokeWidth": "0px", "pieStrokeColor": "#ffffff", "pieOpacity": "1", "pieTitleTextColor": "#7d6f96", "pieLegendTextColor": "#7d6f96"}}}%%

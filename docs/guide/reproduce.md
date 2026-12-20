@@ -62,8 +62,8 @@ python -m pytest -q
 Expected:
 
 ```text
-...................                                                      [100%]
-19 passed
+......................                                                    [100%]
+22 passed
 ```
 
 ## 4. Run it
@@ -92,11 +92,12 @@ python -m benchmark.intent_eval
 
 | Figure | Expected | Same every time? |
 |---|---|---|
-| Scripted calls passed | 39 of 39 | Yes. The command fails if one doesn't |
-| Backend time per turn, median and 95th percentile | About 0.4 ms and 142 ms | No. It depends on the computer, and the simulated bank waits a random 30 to 90 ms |
+| Scripted calls passed | 47 of 47 | Yes. The command fails if one doesn't |
+| Backend time per turn, median and 95th percentile | About 0.4 ms and 133 ms | No. It depends on the computer, and the simulated bank waits a random 30 to 90 ms |
 | Actions without verification and a yes | 0 | Yes |
 | Sensitive numbers in the audit log | 0 | Yes |
 | New sentences understood by the rules | 32 of 42 | Yes |
+| New Gujarati sentences understood | 12 of 14 | Yes |
 
 The full tables are written to [`benchmark/results.md`](../../benchmark/results.md) and [`benchmark/intent_eval.md`](../../benchmark/intent_eval.md), replacing ours. `git diff benchmark` shows what changed.
 
@@ -118,7 +119,7 @@ python -m benchmark.intent_eval --llm
 ```
 
 > [!WARNING]
-> This sends 72 test sentences to the provider and costs a little. The key belongs in `.env`, which Git ignores.
+> This sends 86 test sentences to the provider and costs a little. The key belongs in `.env`, which Git ignores.
 
 ## Make the screenshots again
 

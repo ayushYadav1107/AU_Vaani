@@ -34,7 +34,8 @@ flowchart TB
 | `mock_bank.py` | Accounts, cards, loans and deposits, simulated | [data/](../data/README.md) |
 | `data_loader.py` | Reads the JSON files or an Excel file | [data/](../data/README.md) |
 | `audit.py` | Calls and events in SQLite, dashboard totals | [Data and storage](../docs/guide/data-storage.md) |
-| `responses.py` | Every sentence Vaani says, in three languages | [Adding a language](../docs/guide/extending.md#adding-a-language) |
+| `responses.py` | Every sentence Vaani says, in four languages | [Adding a language](../docs/guide/extending.md#adding-a-language) |
+| `gujarati.py` | All Gujarati replies and words in one file, easy to review | [Adding a language](../docs/guide/extending.md#adding-a-language) |
 | `config.py` | Settings and their defaults | [Configuration](../docs/guide/configuration.md#settings) |
 
 ## What is AI and what isn't

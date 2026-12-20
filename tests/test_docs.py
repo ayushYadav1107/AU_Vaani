@@ -15,7 +15,7 @@ def slug(heading):  # GitHub's rule, and the one in web/src/Docs.tsx
 
 def test_links_and_images_resolve():
     text = {p: re.sub(r"```.*?```|<!--.*?-->", "", p.read_text(encoding="utf-8"), flags=re.S) for p in FILES}
-    anchors = {p: {slug(h) for h in re.findall(r"^#+ (.+)$", t, re.M)} for p, t in text.items()}
+    anchors = {p: {slug(h) for h in re.findall(r"^#+ (.+)$", t, re.M)} | set(re.findall(r'id="([\w-]+)"', t)) for p, t in text.items()}
     # the API page also shows every endpoint, under its summary
     anchors[ROOT / "docs/guide/api.md"] |= {slug(op["summary"]) for ops in app.openapi()["paths"].values() for op in ops.values()}
     bad = []

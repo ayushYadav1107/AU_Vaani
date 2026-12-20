@@ -29,11 +29,19 @@ If port 8000 is taken, choose another, for example `--port 8010`.
 - The address must be `localhost` or start with `https://`.
 - Typing always works.
 
+## She writes English down in Hindi letters
+
+**Listen for** is set to one language. Choose **Automatic**.
+
+## She interrupts herself
+
+Her voice from the speakers reaches the microphone. Use headphones or turn the volume down.
+
 ## Vaani doesn't speak
 
 - Check that **Read replies aloud** is on.
 - Browsers stay silent until you have clicked something on the page.
-- Hindi needs a Hindi voice on your device. On Windows, add one under Settings, Time & language, Speech.
+- Hindi and Gujarati need a Hindi voice. Chrome brings one that works online. Otherwise add one on Windows under Settings, Time & language, Speech.
 
 ## She keeps asking for digits
 

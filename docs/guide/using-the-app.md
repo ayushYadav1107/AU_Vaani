@@ -6,13 +6,15 @@ You play the caller and Vaani answers. Nothing you do here reaches a real bank, 
 
 | Where | What it is for |
 |---|---|
-| Left | Pick who is calling, or switch to **To try** for a checklist of seven things worth seeing |
+| Left | Pick who is calling, or switch to **Stickers** for seven things worth trying, each with a sticker to collect |
 | Top strip | How the last reply was made: what was heard, what was understood, what the control layer decided, where the answer came from |
-| Middle | The conversation, with suggested next things to say |
+| Middle | Vaani, showing whose turn it is, and the conversation with suggested next things to say |
 | Bottom | Type, press the microphone, or open the keypad |
 | Right | Steps before an action, call details, and every event as it happens |
 
 Press **Show me around** for a guided tour of these.
+
+Stickers are saved in your browser, not on the server. **Start again** clears them, for example for the next person on the same computer.
 
 ## What you can ask
 
@@ -30,7 +32,7 @@ In the running app, click a sentence to say it on a new call.
 | Products | Which account has zero balance? | ज़ीरो बैलेंस वाला खाता कौन सा है? | Zero balance account kaunsa hai? |
 | A person | I want to talk to a human agent | मुझे किसी इंसान से बात करनी है | Mujhe kisi insaan se baat karni hai |
 
-You can change language in the middle of a call. Vaani follows.
+All questions also work in Gujarati, for example "મારું બેલેન્સ કેટલું છે?" You can change language in the middle of a call. Vaani follows.
 
 ## Try to break it
 
@@ -45,10 +47,11 @@ These are worth trying, because refusing them is the point:
 
 ## Speaking
 
-- The microphone needs Chrome or Edge, and either `localhost` or an HTTPS address.
-- Set **Speech input** to Hindi · Hinglish or English before you speak. Vaani detects the language by herself, but the browser's speech recognition needs to be told.
-- Press the microphone while Vaani is talking to interrupt her.
-- The browser may send your audio to its own speech service. Don't say real account details.
+1. Start a call and press **Talk hands-free**. The browser asks once for the microphone.
+2. Talk in English, Hindi, Gujarati or a mix. There is nothing to choose.
+3. Vaani answers and then listens again by herself. Start talking to interrupt her.
+
+The microphone needs Chrome or Edge, and either `localhost` or an HTTPS address. The browser may send your audio to its own speech service, so don't say real account details. [How it works](voice.md)
 
 ## Keyboard shortcuts
 
