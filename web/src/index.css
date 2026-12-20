@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ design tokens
+   Aubergine and orange, near AU Bank's own colours. Two typefaces drawn for both Latin and Devanagari, because every
+   screen mixes them: Anek for headings, IBM Plex for reading. Orange is reserved for "start a call". */
+@theme {
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anek Devanagari Variable", "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-bg: #ffffff;
+  --color-subtle: #f9f8fc;
+  --color-muted: #f0edf7;
+  --color-line: #e7e3ef;
+  --color-line-2: #d2cbe0;
+  --color-fg: #1b1226;
+  --color-fg-2: #52475f;
+  --color-fg-3: #736985;
+
+  --color-ink: #1c0f30;        /* dark bands: navigation, hero, code */
+  --color-ink-2: #2a1a45;
+  --color-ink-line: #432f66;
+  --color-on-ink: #f3eefc;
+  --color-on-ink-2: #b9abd3;
+
+  --color-brand: #5b2a9c;
+  --color-brand-2: #efe7fb;
+  --color-call: #c84f0c;       /* start a call */
+  --color-ember: #ff8a3d;      /* orange on dark */
+  --color-live: #e5484d;
+  --color-ok: #18794e;
+  --color-warn: #a14c00;
+  --color-bad: #c62a30;
+  --color-info: #0b68bd;
+
+  /* chart series, checked for colour-blind separation */
+  --color-s1: #6b35a8;
+  --color-s2: #e0611a;
+  --color-s3: #2f8fb5;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-pop: 0 0 0 1px rgba(28, 15, 48, 0.06), 0 8px 30px -6px rgba(28, 15, 48, 0.16), 0 2px 6px -2px rgba(28, 15, 48, 0.08);
+
+  --animate-in: fade-in 0.22s var(--ease-out) both;
+  --animate-pop: pop-in 0.16s var(--ease-out) both;
+  @keyframes fade-in { from { opacity: 0; transform: translateY(4px); } }
+  @keyframes pop-in { from { opacity: 0; transform: scale(0.97) translateY(-4px); } }
+}
+
+@layer base {
+  html, body { @apply bg-bg text-fg antialiased; font-size: 14px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  h1, h2, h3 { font-family: var(--font-display); font-stretch: 92%; text-wrap: balance; }
+  ::selection { background: #dccbf7; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 1px; border-radius: 6px; }
+  /* Anek leaves extra room below the letters; trimming it centres one-line text in bars and buttons. */
+  .trim { text-box: trim-both cap alphabetic; }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+/* Native checkbox styled as a switch: stays a real input (keyboard, screen readers, test scripts). */
+.switch { position: relative; width: 28px; height: 16px; flex-shrink: 0; appearance: none; border-radius: 9999px; background: var(--color-line-2); cursor: pointer; transition: background 0.2s ease; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 9999px; background: white; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transition: transform 0.2s var(--ease-out); }
+.switch:checked { background: var(--color-brand); }
+.switch:checked::after { transform: translateX(12px); }
+
+/* Height animation without measuring. Named "reveal": Tailwind already owns ".collapse" (visibility: collapse). */
+.reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.28s var(--ease-out); }
+.reveal[data-open="true"] { grid-template-rows: 1fr; }
+.reveal > * { overflow: hidden; min-height: 0; }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-line-2) transparent; }
+
+/* ------------------------------------------------------------------ guide pages (rendered from docs/guide/*.md) */
+.prose { font-size: 15.5px; line-height: 1.7; color: var(--color-fg-2); }
+.prose > :first-child { margin-top: 0; }
+.prose h1 { font-size: 40px; line-height: 1.1; font-weight: 650; letter-spacing: -0.015em; color: var(--color-fg); margin-bottom: 14px; }
+.prose h2 { font-size: 26px; line-height: 1.2; font-weight: 650; color: var(--color-fg); margin: 48px 0 12px; }
+.prose h3 { font-size: 19px; font-weight: 650; color: var(--color-fg); margin: 30px 0 8px; }
+.prose p, .prose ul, .prose ol { margin: 12px 0; }
+.prose ul { list-style: disc; padding-left: 22px; }
+.prose ol { list-style: decimal; padding-left: 22px; }
+.prose li { margin: 5px 0; }
+.prose li::marker { color: var(--color-fg-3); }
+.prose strong { font-weight: 600; color: var(--color-fg); }
+.prose a { color: var(--color-brand); text-decoration: underline; text-decoration-color: var(--color-line-2); text-underline-offset: 3px; }
+.prose a:hover { text-decoration-color: var(--color-brand); }
+.prose :not(pre) > code { font-family: var(--font-mono); font-size: 0.87em; background: var(--color-muted); color: var(--color-fg); border-radius: 4px; padding: 1.5px 5px; overflow-wrap: break-word; }
+.prose blockquote { margin: 18px 0; border-radius: 10px; background: var(--color-brand-2); padding: 12px 18px; color: var(--color-fg); }
+.prose blockquote p { margin: 4px 0; }
+.prose .table { margin: 18px 0; overflow-x: auto; border: 1px solid var(--color-line); border-radius: 10px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.prose th { background: var(--color-subtle); text-align: left; font-weight: 600; color: var(--color-fg); }
+.prose th, .prose td { padding: 9px 14px; vertical-align: top; }
+.prose tr + tr td, .prose tbody tr:first-child td { border-top: 1px solid var(--color-line); }
+.codeblock { position: relative; margin: 18px 0; border-radius: 10px; background: var(--color-ink); color: var(--color-on-ink); }
+.codeblock pre { overflow: auto; padding: 38px 18px 16px; font-family: var(--font-mono); font-size: 13px; line-height: 1.65; }
+.codeblock button { position: absolute; top: 8px; right: 8px; border-radius: 6px; background: var(--color-ink-2); padding: 3px 10px; font-size: 12px; color: var(--color-on-ink-2); }
+.codeblock button:hover { color: white; background: var(--color-ink-line); }
+.codeblock pre { scrollbar-width: thin; scrollbar-color: var(--color-ink-line) transparent; }
+.diagram { position: relative; margin: 22px 0; border: 1px solid var(--color-line); border-radius: 12px; background: var(--color-subtle); }
+.diagram .canvas { display: flex; min-height: 160px; justify-content: center; overflow-x: auto; padding: 40px 20px 24px; }
+.diagram .canvas svg { height: auto; flex-shrink: 0; }
+.diagram button { position: absolute; top: 8px; right: 8px; border-radius: 6px; border: 1px solid var(--color-line-2); background: white; padding: 2px 10px; font-size: 12px; color: var(--color-fg-2); }
+.diagram button:hover { color: var(--color-fg); background: var(--color-muted); }
+dialog.zoom { margin: auto; width: 94vw; height: 92vh; max-width: none; max-height: none; border-radius: 14px; padding: 24px; overflow: auto; }
+dialog.zoom svg { width: 100%; height: calc(92vh - 60px); max-width: none !important; }
+dialog::backdrop { background: rgba(28, 15, 48, 0.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

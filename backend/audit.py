@@ -80,7 +80,11 @@ class Audit:
     def stats(self):
         with self._conn() as c:
             calls = [dict(r) for r in c.execute("SELECT * FROM calls WHERE outcome != 'in_progress'")]
-            blocks = c.execute("SELECT COUNT(*) FROM events WHERE kind='control' AND status='blocked'").fetchone()[0]
+            block_reasons = {}
+            for r in c.execute("SELECT label FROM events WHERE kind='control' AND status='blocked'"):
+                name = r["label"].split(":")[-1 if r["label"].startswith("Blocked:") else 0].strip()
+                block_reasons[name] = block_reasons.get(name, 0) + 1
+            blocks = sum(block_reasons.values())
             actions = c.execute("SELECT COUNT(*) FROM events WHERE kind='action' AND label LIKE 'Outcome verified%'").fetchone()[0]
             kb_cited = c.execute("SELECT COUNT(*) FROM events WHERE kind='kb' AND status='ok'").fetchone()[0]
             intents = {}
@@ -112,6 +116,7 @@ class Audit:
             "intents": dict(sorted(intents.items(), key=lambda kv: -kv[1])),
             "languages": langs,
             "escalation_reasons": unresolved,
+            "block_reasons": dict(sorted(block_reasons.items(), key=lambda kv: -kv[1])),
             "effort": {
                 "handled_end_to_end": resolved,
                 "actions_completed_and_verified": actions,

@@ -9,9 +9,13 @@ call .venv\Scripts\activate.bat
 echo Installing requirements (first run only takes a minute)...
 python -m pip install -q -r requirements.txt
 if not exist data\customers.json python data\generate_synthetic.py
+if not exist web\dist\index.html (
+  echo Building the web UI (first run only, needs Node.js 22+ from https://nodejs.org)...
+  pushd web && call npm ci && call npm run build && popd
+)
 echo.
 echo  AU Vaani is starting:
-echo    Call simulator   http://localhost:8000
+echo    Home page        http://localhost:8000
 echo    Audit dashboard  http://localhost:8000/dashboard
 echo  Use Chrome or Edge for the microphone. Press Ctrl+C to stop.
 echo.

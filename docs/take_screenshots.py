@@ -30,9 +30,9 @@ def keypad(page, digits):
 
 
 def start(page, caller_index="0"):
-    page.goto(BASE + "/")
-    page.wait_for_selector("#caller option", state="attached")
-    page.select_option("#caller", caller_index)
+    page.goto(BASE + "/call?tour=0")
+    page.wait_for_selector(f'[data-caller="{caller_index}"]')
+    page.click(f'[data-caller="{caller_index}"]')
     page.uncheck("#ttsToggle")
     page.click("#callBtn")
     page.wait_for_timeout(600)
@@ -47,6 +47,20 @@ def main():
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
         page.request.post(BASE + "/api/admin/reset?clear_audit=true")
+
+        # 0. Home page and docs (no call needed)
+        page.goto(BASE + "/")
+        page.wait_for_timeout(13500)  # the replay in the header plays to the end
+        page.screenshot(path=str(OUT / "00_home.png"))
+        page.goto(BASE + "/docs/control-layer")
+        page.wait_for_selector(".diagram svg")
+        page.screenshot(path=str(OUT / "13_docs.png"))
+        page.goto(BASE + "/docs/api#start-a-call")
+        page.wait_for_selector("[data-endpoint]")
+        page.wait_for_timeout(800)
+        page.click('[data-endpoint="POST /api/call/start"] [data-send]')
+        page.wait_for_timeout(600)
+        page.screenshot(path=str(OUT / "14_api_reference.png"))
 
         # 1. Lost card, Hinglish, end to end
         start(page)

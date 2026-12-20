@@ -1,14 +1,13 @@
 from playwright.sync_api import sync_playwright
-BASE="http://localhost:8000"; import os; OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)), "screenshots", "journey_")
-CSS = """.grid{grid-template-columns:330px 440px 1fr !important}
-.msg{font-size:21px !important;max-width:94% !important;line-height:1.4 !important}
+import os, sys; BASE=sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8000"; OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)), "screenshots", "12_journey_")
+CSS = """.msg{font-size:21px !important;max-width:94% !important;line-height:1.4 !important}
 .msg .who{font-size:13px !important}.sysline{font-size:15px !important}
 .transfer-card{font-size:18px !important}.transfer-card dl{grid-template-columns:120px 1fr !important}
 .transcript{gap:10px !important;padding:4px}"""
 def run(page, idx, steps, keep):
-    page.goto(BASE + "/"); page.wait_for_selector("#caller option", state="attached")
+    page.goto(BASE + "/call?tour=0"); page.wait_for_selector(f'[data-caller="{idx}"]')
     page.add_style_tag(content=CSS)
-    page.select_option("#caller", str(idx)); page.uncheck("#ttsToggle"); page.click("#callBtn"); page.wait_for_timeout(500)
+    page.click(f'[data-caller="{idx}"]'); page.uncheck("#ttsToggle"); page.click("#callBtn"); page.wait_for_timeout(500)
     cif = page.locator("#callerHint b").first.inner_text()
     for kind, val in steps:
         if kind == "say":
@@ -29,9 +28,9 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 1500, "height": 1700}, device_scale_factor=2)
     pg.request.post(BASE + "/api/admin/reset?clear_audit=true")
     # children: 0 sysline incoming, 1 greeting, then turns
-    run(pg, 2, [("say","Zero balance account kaunsa hai?")], lambda n: {n-2, n-1}).screenshot(path=OUT+"j1.png")
-    run(pg, 0, [("say","Mera next EMI kab hai, kitna hai?"),("key",None)], lambda n: {2, n-1}).screenshot(path=OUT+"j2.png")
+    run(pg, 2, [("say","Zero balance account kaunsa hai?")], lambda n: {n-2, n-1}).screenshot(path=OUT+"1.png")
+    run(pg, 0, [("say","Mera next EMI kab hai, kitna hai?"),("key",None)], lambda n: {2, n-1}).screenshot(path=OUT+"2.png")
     pg.request.post(BASE + "/api/admin/reset")
-    run(pg, 1, [("say","Debit card ka ATM use band karo."),("key",None),("say","Haan, kar do")], lambda n: {2, n-3, n-2, n-1}).screenshot(path=OUT+"j3.png")
-    run(pg, 4, [("say","Galat debit hua hai, complaint karni hai.")], lambda n: {2, 3, 4}).screenshot(path=OUT+"j4.png")
+    run(pg, 1, [("say","Debit card ka ATM use band karo."),("key",None),("say","Haan, kar do")], lambda n: {2, n-3, n-2, n-1}).screenshot(path=OUT+"3.png")
+    run(pg, 4, [("say","Galat debit hua hai, complaint karni hai.")], lambda n: {2, 3, 4}).screenshot(path=OUT+"4.png")
     b.close()

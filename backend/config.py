@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 KB_DIR = ROOT / "kb"
-FRONTEND_DIR = ROOT / "frontend"
+FRONTEND_DIR = ROOT / "web" / "dist"  # React build: cd web && npm ci && npm run build
 
 
 def _load_env_file():

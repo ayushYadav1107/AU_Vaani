@@ -82,7 +82,8 @@ Resources:
         Fn::Base64: !Sub |
           #!/bin/bash
           set -eux
-          dnf install -y git python3.11
+          dnf install -y git python3.11 nodejs22 nodejs22-npm
+          alternatives --set node /usr/bin/node-22 || true
           useradd -r -m -d /opt/vaani vaani || true
           sudo -u vaani git clone --branch ${Branch} ${RepoUrl} /opt/vaani/app
           sudo -u vaani python3.11 -m venv /opt/vaani/venv
@@ -99,7 +100,8 @@ Resources:
           Environment=AWS_REGION=${AWS::Region}
           # A reboot picks up new commits: aws ec2 reboot-instances --instance-ids <id>
           ExecStartPre=-/usr/bin/git pull --ff-only
-          ExecStartPre=/opt/vaani/venv/bin/pip install -q -r requirements.txt
+          ExecStartPre=/opt/vaani/venv/bin/pip install -q -r requirements.txt boto3
+          ExecStartPre=/bin/sh -c 'cd web && npm ci && npm run build'
           ExecStart=/opt/vaani/venv/bin/python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000
           Restart=always
           [Install]

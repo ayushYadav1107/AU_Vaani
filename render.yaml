@@ -1,0 +1,17 @@
+# Render Blueprint: free HTTPS live demo (Render dashboard → New → Blueprint → pick this repo).
+# One free instance: in-memory calls and the SQLite audit log stay consistent. It sleeps after 15 minutes idle
+# (first visit then takes about a minute) and the audit log resets when it restarts.
+services:
+  - type: web
+    name: au-vaani
+    runtime: python
+    plan: free
+    region: singapore  # closest Render region to India
+    buildCommand: pip install -r requirements.txt && cd web && npm ci && npm run build  # Node/npm are preinstalled on Render
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      # Optional LLM fallback: add LLM_PROVIDER=openai and OPENAI_API_KEY in the Render dashboard
+      # (Environment tab), never in this file.

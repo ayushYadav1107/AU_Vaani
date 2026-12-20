@@ -83,7 +83,7 @@ class Engine:
 
     def state(self, s):
         return {"auth": s.auth, "auth_step": s.auth_step, "action_stage": s.action_stage,
-                "pending": (s.pending or {}).get("kind"), "language": s.lang, "customer": s.name if s.auth == "verified" else None,
+                "pending": (s.pending or {}).get("kind"), "slot": (s.pending or {}).get("slot"), "offer": s.offer_dept, "language": s.lang, "customer": s.name if s.auth == "verified" else None,
                 "turns": s.turns, "ended": s.ended, "outcome": s.outcome}
 
     def _result(self, s, reply, t0):

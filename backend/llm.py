@@ -36,6 +36,12 @@ def available():
 _bedrock = None
 
 
+def _count(model, inp, out):
+    USAGE["input_tokens"] += inp or 0
+    USAGE["output_tokens"] += out or 0
+    print(f"[llm] {model} tokens in={inp} out={out} total calls={USAGE['calls']}")
+
+
 def _bedrock_chat(system, user, max_tokens):
     global _bedrock
     if _bedrock is None:
@@ -47,10 +53,7 @@ def _bedrock_chat(system, user, max_tokens):
                           messages=[{"role": "user", "content": [{"text": user}]}],
                           inferenceConfig={"maxTokens": max_tokens, "temperature": 0})
     usage = r.get("usage", {})
-    USAGE["input_tokens"] += usage.get("inputTokens", 0)
-    USAGE["output_tokens"] += usage.get("outputTokens", 0)
-    print(f"[llm] bedrock {config.BEDROCK_MODEL_ID} tokens in={usage.get('inputTokens')} out={usage.get('outputTokens')} "
-          f"total calls={USAGE['calls']}")
+    _count(config.BEDROCK_MODEL_ID, usage.get("inputTokens"), usage.get("outputTokens"))
     return "".join(b.get("text", "") for b in r["output"]["message"]["content"])
 
 
@@ -67,13 +70,17 @@ def _chat(system, user, max_tokens=300):
                        json={"model": config.ANTHROPIC_MODEL, "max_tokens": max_tokens, "system": system,
                              "messages": [{"role": "user", "content": user}]})
         r.raise_for_status()
-        return "".join(b.get("text", "") for b in r.json().get("content", []))
+        data = r.json()
+        _count(config.ANTHROPIC_MODEL, data.get("usage", {}).get("input_tokens"), data.get("usage", {}).get("output_tokens"))
+        return "".join(b.get("text", "") for b in data.get("content", []))
     r = httpx.post("https://api.openai.com/v1/chat/completions", timeout=8.0,
                    headers={"Authorization": f"Bearer {config.OPENAI_API_KEY}"},
-                   json={"model": config.OPENAI_MODEL, "max_tokens": max_tokens,
+                   json={"model": config.OPENAI_MODEL, "max_completion_tokens": max_tokens,
                          "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
     r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"]
+    data = r.json()
+    _count(config.OPENAI_MODEL, data.get("usage", {}).get("prompt_tokens"), data.get("usage", {}).get("completion_tokens"))
+    return data["choices"][0]["message"]["content"]
 
 
 def classify(text, last_topic=None):
