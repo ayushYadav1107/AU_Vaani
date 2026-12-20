@@ -22,7 +22,7 @@ export const callLink = (say: string) => `/call?${new URLSearchParams({ say })}`
 export type Suggestion = { text: string; digits?: boolean };
 const NEXT: Record<string, string[]> = {
   balance: ["txns", "fd"], txn_history: ["dispute", "balance"], fd: ["rate", "emi"], loan_emi: ["ccbill", "fd"], credit_card: ["controls", "emi"],
-  summary: ["emi", "block"], card_block: ["human", "balance"], card_controls: ["block", "txns"], kb: ["documents", "balance"], unknown: ["balance", "zero"],
+  summary: ["emi", "block"], card_block: ["human", "balance"], card_controls: ["block", "txns"], kb: ["documents", "balance"], detail: ["balance", "human"], unknown: ["balance", "zero"],
 };
 
 /** "Say that again" and "slower": possible at any moment of a call. */

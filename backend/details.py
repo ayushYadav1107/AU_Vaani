@@ -15,8 +15,8 @@ _T = [
     ("hold_block", r"(don t|do not|dont) block|block (mat|na) kar|(अभी|abhi) block (मत|mat|नहीं)|ब्लॉक मत|block मत|which card (are|will) you|कौन सा card block कर रहे|किस card की बात"),
     ("unblock", r"(enable|unblock|activate|use) it again|(dobara|phir se|दोबारा|फिर से) (chalu|चालू|active|unblock)|\bunblock\b"),
     ("international", r"international(ly)?|abroad|विदेश|videsh"),
-    ("card_status", r"(pos|online|atm|ecom)\w* (transactions? )?(disabled|enabled|band hai|बंद हैं|चालू हैं)|which (transactions|usage)\w* are|(transactions|usage) enabled (है|हैं|hai)|कौन-?कौन से transactions enabled|kaun ?kaun se transactions|declin\w* at shops|decline हो रहा|decline ho raha"),
-    ("fd_renew", r"renew|रिन्यू"),
+    ("card_status", r"transactions? (चालू|chalu) (हैं|hain|hai)|શું (શું )?ચાલુ છે|कांई (कांई )?चालू है|(pos|online|atm|ecom)\w* (transactions? )?(disabled|enabled|band hai|बंद हैं|चालू हैं)|which (transactions|usage)\w* are|(transactions|usage) enabled (है|हैं|hai)|कौन-?कौन से transactions enabled|kaun ?kaun se transactions|declin\w* at shops|decline हो रहा|decline ho raha"),
+    ("fd_renew", r"renew|रिन्यू|રિન્યુ|રિન્યૂ"),
     ("fd_break", r"break (this|my|the) fd|(this|my|meri|main|मैं|मेरी|यह) .*(fd|एफडी) .*(tod|तोड़|तोड़) ?(d|द|ड|लू|lu)|close (this|my) fd"),
     ("foreclosure", r"foreclos|repay my loan early|close (the|my|this) loan|loan (जल्दी )?बंद करन|loan (jaldi )?(band|close) kar|फोरक्लोज"),
     ("emi_problem", r"emi .*(fail|bounce|increased|badh|बढ़|बढ़|paid success|success|debit हो गई|debit ho gayi)|(late payment|bounce) charge|emi .*(kat gayi|कट गई)"),
@@ -50,9 +50,9 @@ def topic(norm):
 
 
 # ---------------------------------------------------------------- finding a transaction
-_ABOVE = re.compile(r"(above|more than|over|greater than)\D{0,4}(\d+)|(\d+)\s*(se|से) (zyada|jyada|upar|ज्यादा|ज़्यादा|ज़्यादा|ऊपर)")
+_ABOVE = re.compile(r"(above|more than|over|greater than)\D{0,4}(\d+)|(\d+)\s*(?:रुपये|रुपए|रिपिया|rupaye|rupees|rs|રૂપિયા|રૂપિયાથી)?\s*(se|से|सूं|થી)? ?(વધારે|વધુ|zyada|jyada|upar|ज्यादा|ज़्यादा|ज़्यादा|ऊपर)")
 _SUM = re.compile(r"(?:₹|rs\.?|inr)\s*(\d{2,})|(?<!\d)(\d{3,6}) (?:रुपये|rupaye|rupees|का|ka|debit|किस|kis|से)")
-_WORDS = [("salary", r"salary|सैलरी|वेतन"), ("refund", r"refund|रिफंड"), ("upi", r"\bupi\b|यूपीआई"), ("atm", r"\batm\b|एटीएम"), ("neft", r"\bneft\b"), ("imps", r"\bimps\b")]
+_WORDS = [("salary", r"salary|सैलरी|वेतन|पगार|પગાર"), ("refund", r"refund|रिफंड"), ("upi", r"\bupi\b|यूपीआई"), ("atm", r"\batm\b|एटीएम"), ("neft", r"\bneft\b"), ("imps", r"\bimps\b")]
 _DAYS = re.compile(r"(?:last|pichhle|past|पिछले) (\d+|seven|saat|सात|ten|das|दस|thirty|tees|तीस) (?:days|dino?n?|दिनों?|दिन)")
 _NUM = {"seven": 7, "saat": 7, "सात": 7, "ten": 10, "das": 10, "दस": 10, "thirty": 30, "tees": 30, "तीस": 30}
 
@@ -78,11 +78,11 @@ def txn_filters(norm, text=""):
         f["days"] = 0
     elif re.search(r"this week|is hafte|इस हफ्ते", norm):
         f["days"] = 7
-    elif re.search(r"this month|is mahine|इस महीने", norm):
+    elif re.search(r"this month|is mahine|इस महीने|इण महीनै|આ મહિને", norm):
         f["days"] = 31
     if re.search(r"debit transaction|last debit|debit हुआ|debit hua|\bspend\b|\bspent\b|खर्च", norm):
         f["type"] = "DR"
-    elif re.search(r"credited|credit hu|credit हु|refund|salary", norm):
+    elif re.search(r"credited|credit hu|credit हु|refund|salary|पगार|પગાર", norm):
         f["type"] = "CR"
     m = re.search(r"(?:from|by) ([A-Z][a-z]{2,})\b", text) or re.search(r"\b([A-Z][a-z]{2,}) के नाम", text)
     if m and "word" not in f:

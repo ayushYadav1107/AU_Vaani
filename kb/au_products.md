@@ -103,7 +103,7 @@ keywords: card controls, switch off atm, online transactions, pos, usage, enable
 Permitted changes in this prototype: ATM, POS and e-commerce. Domestic and international use are not separate in the provided data. Source: hackathon brief.
 
 ## Personal loan
-keywords: personal loan, unsecured loan, processing fee, loan documents, wedding, emergency loan, पर्सनल लोन, personal loan चाहिए
+keywords: personal loan, પર્સનલ લોન, unsecured loan, processing fee, loan documents, wedding, emergency loan, पर्सनल लोन, personal loan चाहिए
 > en: A personal loan goes up to 15 lakh rupees, for 1 to 5 years. Rates start at about 11% and can go up to 30%, depending on your profile. The processing fee is up to 4%, at least 2,000 rupees. You need to be 21 or older, and apply in the AU 0101 app with your identity and financial details.
 > hinglish: Personal loan 15 lakh rupaye tak milta hai, 1 se 5 saal ke liye. Rate lagbhag 11% se shuru hota hai aur 30% tak ja sakta hai, aapke profile par depend karta hai. Processing fee 4% tak hai, kam se kam 2,000 rupaye. Umar 21 ya zyada honi chahiye, aur AU 0101 app mein apply kar sakte hain.
 > hi: पर्सनल लोन 15 लाख रुपये तक मिलता है, 1 से 5 साल के लिए। दर लगभग 11% से शुरू होती है और 30% तक जा सकती है, आपकी प्रोफ़ाइल पर निर्भर है। प्रोसेसिंग फीस 4% तक है, कम से कम 2,000 रुपये। उम्र 21 या ज़्यादा होनी चाहिए, और AU 0101 ऐप में आवेदन कर सकते हैं।
@@ -180,10 +180,12 @@ keywords: locker, locker rent, safe deposit, लॉकर
 Source: Rates at a Glance, CASA+TD KB.
 
 ## Business loans
-keywords: business loan, micro business loan, working capital, overdraft for business, cash credit, shop loan, term loan, बिज़नेस लोन, business के लिए loan, दुकान के लिए
+keywords: business loan, बिजनेस लोन, બિઝનેસ લોન, micro business loan, working capital, overdraft for business, cash credit, shop loan, term loan, बिज़नेस लोन, business के लिए loan, दुकान के लिए
 > en: For a small business, the Micro Business Loan starts at 2 lakh rupees against property, also for first-time borrowers and unregistered shops. For daily cash flow there's an overdraft of up to 2 crore without collateral, based on your GST returns and banking. The loans team gives the exact rate.
 > hinglish: Chhote business ke liye Micro Business Loan 2 lakh rupaye se shuru hota hai, property par, pehli baar loan lene walon aur unregistered dukaanon ke liye bhi. Rozana cash flow ke liye 2 crore tak ka overdraft bina collateral ke milta hai, GST returns aur banking ke hisaab se. Exact rate loans team batayegi.
 > hi: छोटे बिज़नेस के लिए माइक्रो बिज़नेस लोन 2 लाख रुपये से शुरू होता है, प्रॉपर्टी पर, पहली बार लोन लेने वालों और बिना रजिस्ट्रेशन वाली दुकानों के लिए भी। रोज़ के कैश फ्लो के लिए 2 करोड़ तक का ओवरड्राफ्ट बिना गिरवी के मिलता है, जीएसटी रिटर्न और बैंकिंग के हिसाब से। सटीक दर लोन टीम बताएगी।
+> gu: નાના બિઝનેસ માટે માઇક્રો બિઝનેસ લોન 2 લાખ રૂપિયાથી શરૂ થાય છે, મિલકત સામે, પહેલી વાર લોન લેનાર અને નોંધણી વગરની દુકાનો માટે પણ. રોજના કેશ ફ્લો માટે 2 કરોડ સુધીનો ઓવરડ્રાફ્ટ ગીરો વગર મળે છે. ચોક્કસ દર લોન ટીમ કહેશે.
+> raj: छोटा बिजनेस सारू माइक्रो बिजनेस लोन 2 लाख रिपिया सूं सरू होवै है, प्रॉपर्टी माथै, पैली बार लोन लेवण वाळां और बिना रजिस्ट्रेशन री दुकानां सारू भी। रोज रै कैश फ्लो सारू 2 करोड़ तांई रो ओवरड्राफ्ट बिना गिरवी मिलै है। सही दर लोन टीम बतासी।
 Micro Business Loan: secured, up to 24% a year, needs an application form, KYC, income documents and bank statements. Unsecured business loans up to 22% a year. Cash credit and business term loans are also offered. Source: Assets KB, Rates at a Glance.
 
 ## Loan against a vehicle
@@ -194,7 +196,7 @@ keywords: loan against vehicle, against car, against tractor, against my vehicle
 Source: Assets KB.
 
 ## Current accounts for business
-keywords: current account, business account, qr code, soundbox, merchant account, zero balance current account, करंट अकाउंट, current account खोलना
+keywords: current account, business account, soundbox, merchant account, zero balance current account, करंट अकाउंट, current account खोलना
 > en: The basic current account needs 10,000 rupees on average, Platinum Business 1 lakh and the Royale Business group 5 lakh. The AU Power Account needs no balance if you take one payment of 100 rupees a month by QR or card machine. Current accounts don't earn interest.
 > hinglish: Basic current account mein average 10,000 rupaye chahiye, Platinum Business mein 1 lakh aur Royale Business group mein 5 lakh. AU Power Account mein balance zaroori nahi, agar mahine mein 100 rupaye ka ek payment QR ya card machine se ho. Current account par interest nahi milta.
 > hi: बेसिक करंट खाते में औसतन 10,000 रुपये चाहिए, प्लैटिनम बिज़नेस में 1 लाख और रॉयल बिज़नेस ग्रुप में 5 लाख। AU पावर खाते में बैलेंस ज़रूरी नहीं, अगर महीने में 100 रुपये का एक भुगतान क्यूआर या कार्ड मशीन से हो। करंट खाते पर ब्याज नहीं मिलता।

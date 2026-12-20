@@ -103,6 +103,21 @@
       }
     },
     {
+      "id": "bigtxns",
+      "group": "money",
+      "title": "Payments above ₹10,000",
+      "intent": "txn_history",
+      "verify": true,
+      "shows": "Searches the transactions of all your accounts",
+      "say": {
+        "en": "Show transactions above 10000 rupees",
+        "hi": "10000 रुपये से ज्यादा के transactions दिखाओ",
+        "hinglish": "10000 rupaye se zyada ke transactions dikhao",
+        "gu": "10000 રૂપિયાથી વધારેના વ્યવહારો બતાવો",
+        "raj": "10000 रिपिया सूं ज्यादा रा लेण-देण बतावो"
+      }
+    },
+    {
       "id": "summary",
       "group": "money",
       "title": "Everything at once",
@@ -145,6 +160,21 @@
         "hinglish": "ATM wala band karo, online chalu rakho",
         "gu": "એટીએમ બંધ કરો અને ઓનલાઇન ચાલુ રાખો",
         "raj": "म्हारो एटीएम बंद करो, ऑनलाइन चालू राखो"
+      }
+    },
+    {
+      "id": "cardstatus",
+      "group": "cards",
+      "title": "What is switched on?",
+      "intent": "detail",
+      "verify": true,
+      "shows": "ATM, shops and online, as they are now",
+      "say": {
+        "en": "Which transactions are enabled on my debit card?",
+        "hi": "मेरे डेबिट कार्ड पर कौन से transactions चालू हैं?",
+        "hinglish": "Mere debit card par kaunse transactions chalu hain?",
+        "gu": "મારા ડેબિટ કાર્ડ પર શું શું ચાલુ છે?",
+        "raj": "म्हारै डेबिट कार्ड माथै कांई कांई चालू है?"
       }
     },
     {
@@ -205,6 +235,36 @@
         "hinglish": "Account kholne ke liye kaunse documents chahiye?",
         "gu": "ખાતું ખોલવા માટે કયા દસ્તાવેજ જોઈએ?",
         "raj": "खातो खोलण सारू कुणसा दस्तावेज चाईजै?"
+      }
+    },
+    {
+      "id": "personalloan",
+      "group": "products",
+      "title": "Personal loan",
+      "intent": "kb",
+      "verify": false,
+      "shows": "Amount, rates and fees from AU Bank's files",
+      "say": {
+        "en": "I need a personal loan",
+        "hi": "मुझे पर्सनल लोन चाहिए",
+        "hinglish": "Mujhe personal loan chahiye",
+        "gu": "મારે પર્સનલ લોન જોઈએ છે",
+        "raj": "म्हनै पर्सनल लोन चाईजै"
+      }
+    },
+    {
+      "id": "businessloan",
+      "group": "products",
+      "title": "Business loan",
+      "intent": "kb",
+      "verify": false,
+      "shows": "What suits a small shop",
+      "say": {
+        "en": "I need a business loan for my shop",
+        "hi": "मुझे दुकान के लिए बिजनेस लोन चाहिए",
+        "hinglish": "Mujhe dukaan ke liye business loan chahiye",
+        "gu": "મારે દુકાન માટે બિઝનેસ લોન જોઈએ છે",
+        "raj": "म्हनै दुकान सारू बिजनेस लोन चाईजै"
       }
     },
     {

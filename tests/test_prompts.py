@@ -15,6 +15,8 @@ def test_suggested_questions_are_understood_in_every_language():
             ok = p["flag"] in r.flags if "flag" in p else r.intent == p["intent"]
             if not ok or r.lang != lang:
                 bad.append((p["id"], lang, r.intent, sorted(r.flags), r.lang))
+            if p["id"] == "bigtxns" and r.entities.get("find", {}).get("above") != 10000:
+                bad.append((p["id"], lang, r.entities))
     assert not bad, bad
 
 

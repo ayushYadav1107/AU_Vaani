@@ -45,6 +45,7 @@ def test_e_follow_ups_about_the_same_deposit(rich):
 
 def test_g_not_understood_goes_to_a_person(rich):
     engine, _, caller = rich
+    assert not call(engine, caller, "What is my IFSC code?")[1][-1]["citation"]  # not in her files: no product answer instead
     for said in ("You're not understanding my issue. Please connect me to someone who can help.", "आप मेरी problem समझ नहीं पा रहे हैं। मुझे किसी executive से connect कर दीजिए।"):
         assert call(engine, caller, said)[1][-1]["transfer"]
 
