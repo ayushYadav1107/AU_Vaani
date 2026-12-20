@@ -44,7 +44,7 @@ Customer records (name; mobile; Customer ID; savings balance; fixed deposit; deb
 {records}"""
 
 _lock = threading.Lock()  # one try at a time: both bots share this module's bank
-_bank = MockBank(latency=False)
+_bank = MockBank(latency=False, synthetic=True)
 _audit = Audit(":memory:")  # tries never reach the real call log or the dashboard
 _engine = None
 

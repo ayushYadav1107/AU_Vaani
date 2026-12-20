@@ -24,7 +24,7 @@
 
 Calling a bank usually means menus, proving who you are again and again, and being passed around. An AI on the phone fixes the conversation and raises a new question: what if somebody talks it into something? Vaani's answer is to let the AI understand and speak, and leave every decision to plain code.
 
-<sub>Built for the AUreka Hackathon by AU Small Finance Bank, use case 3: Multilingual Inbound Voice Agent. The bank is simulated, the customers are made up, and product texts are samples. Deposit rates are the ones AU Bank published on 23 April 2026.</sub>
+<sub>Built for the AUreka Hackathon by AU Small Finance Bank, use case 3: Multilingual Inbound Voice Agent. The bank is simulated. Its 100 customers, the product facts and the rates come from the files AU Bank provided for the hackathon.</sub>
 
 ## See her work
 
@@ -152,6 +152,7 @@ flowchart LR
 | What was tested | Result |
 |---|---|
 | Complete scripted calls in five languages | **56 of 56** ended as they should |
+| The organisers' 158 test questions, on their data | **158** answered or handed over as expected. They were used to improve her. [Details](benchmark/README.md#the-organisers-test-cases) |
 | Actions taken without verification and a yes | **0** |
 | PINs, OTPs or full numbers found in the log | **0** |
 | New sentences, rules alone | **32 of 42**. On the first try, **12 of 14** in Gujarati and **12 of 14** in Rajasthani. The rest made her ask again |
@@ -173,7 +174,7 @@ cd AU_Vaani
 
 Open **http://localhost:8000** in Chrome or Edge. The first start installs everything, so give it a few minutes.
 
-**Then try this:** click "I lost my debit card", enter **2673**, and follow her questions. Or press **Talk hands-free** and just speak. When you hang up, she hands you a receipt.
+**Then try this:** click "I lost my debit card", enter **0012**, and follow her questions. Or press **Talk hands-free** and just speak. When you hang up, she hands you a receipt.
 
 [Every step with its expected output](docs/guide/reproduce.md) · [Try it online](https://au-vaani.onrender.com) · [Put your own copy online](deploy/README.md) · [Troubleshooting](docs/guide/troubleshooting.md)
 
@@ -199,7 +200,7 @@ Open **http://localhost:8000** in Chrome or Edge. The first start installs every
 | [`backend/`](backend/README.md) | Dialogue, language understanding, control layer and API, in Python with FastAPI |
 | [`web/`](web/README.md) | The web app, in React and TypeScript, with Vaani's ears, voice and character |
 | [`kb/`](kb/README.md) | Product answers and rates she may use |
-| [`data/`](data/README.md) | 100 synthetic customers, and how to load others |
+| [`data/`](data/README.md) | AU Bank's dummy customers for the hackathon, and 100 synthetic ones for the tests |
 | [`benchmark/`](benchmark/README.md) | Scripted calls and test sentences, with results |
 | [`tests/`](tests/README.md) | Automated tests and what each one protects |
 | [`deploy/`](deploy/README.md) | Hosting on Render or AWS |

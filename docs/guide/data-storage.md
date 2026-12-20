@@ -28,7 +28,7 @@ flowchart TB
 |---|---|---|---|
 | Call records and events | SQLite, `data/audit.db` | Yes, on your computer. No on Render's free plan | It must be queried, filtered and trusted |
 | Live calls: who is verified, what is pending | Memory | No | Short-lived, and safest when never written down |
-| Synthetic customers | JSON files, loaded into memory | Files yes. Changes such as a blocked card, no | They stand in for the bank's own systems |
+| Dummy customers | The Excel file AU Bank provided, loaded into memory | Files yes. Changes such as a blocked card, no | They stand in for the bank's own systems |
 | Product answers and rates | Files in `kb/` | Yes | People can read and edit them |
 | Your checklist progress | Your browser | Yes, on that browser | It is nobody else's business |
 

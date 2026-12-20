@@ -14,7 +14,7 @@ export type Ev = { kind: string; label: string; status: string; detail: Record<s
 export const INTENT: Record<string, string> = {
   balance: "Balance", kb: "Product question", fd: "Fixed deposit", loan_emi: "Loan EMI", credit_card: "Credit card dues", txn_history: "Recent transactions",
   summary: "Account summary", card_block: "Block a card", card_controls: "Card controls", dispute: "Dispute or fraud", human_agent: "Wants a person", unknown: "Not understood",
-  affirm: "Yes", deny: "No", greet: "Greeting", goodbye: "Goodbye", repeat: "Say it again", slower: "Speak slower", faster: "Speak faster", hold: "Wait a moment", language: "Change language", LLM: "Understood by the LLM",
+  affirm: "Yes", deny: "No", greet: "Greeting", goodbye: "Goodbye", repeat: "Say it again", slower: "Speak slower", faster: "Speak faster", hold: "Wait a moment", language: "Change language", detail: "Specific question", LLM: "Understood by the LLM",
 };
 /** "card_block / details · confidence 0.90" -> "Block a card" */
 export const intentName = (label: string) => { const key = label.split(" ")[0]; return INTENT[key] ?? key; };

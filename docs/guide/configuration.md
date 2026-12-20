@@ -68,7 +68,7 @@ On the free plan the service sleeps after 15 quiet minutes, so the first visit t
 
 ## Using your own customer data
 
-Put an Excel file in `data/` with "dummy", "voice" or "customer" in its name. It is loaded instead of the synthetic customers. To check that the columns are recognised:
+The Excel file AU Bank provided is in `data/`. Any file there with "dummy", "voice" or "customer" in its name is loaded instead of the synthetic customers. Set `DATA_SOURCE=synthetic` to use those. To check that the columns are recognised:
 
 ```bash
 python -m backend.data_loader inspect "data/your-file.xlsx"

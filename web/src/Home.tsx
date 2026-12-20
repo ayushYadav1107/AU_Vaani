@@ -7,12 +7,12 @@ import Vaani, { CountUp, Reveal, Sticker, type Mood } from "./Character";
 import { Paper, type Slip } from "./Receipt";
 import { callLink, PROMPTS, THINGS, TOPIC, type Lang } from "./prompts";
 
-// Taken from a real run of the engine (caller: Krishna Verma, synthetic), shortened for reading.
+// Taken from a real run of the engine (caller: Amit Kumar, synthetic), shortened for reading.
 const REPLAY: { who: "caller" | "vaani" | "keypad"; text: string; rule: string; tone: "wait" | "ok" | "hold" }[] = [
   { who: "caller", text: "Mera debit card kho gaya hai, jaldi block kar do", rule: "Understood: block a card. Held, because the caller isn't verified.", tone: "hold" },
   { who: "vaani", text: "Keypad par apne Customer ID ke last 4 digits daaliye.", rule: "Waiting for the keypad. Spoken digits won't count.", tone: "wait" },
   { who: "keypad", text: "• • • •", rule: "Match. The digits never reach the AI or the transcript.", tone: "ok" },
-  { who: "vaani", text: "Aapka debit card ending 6981 permanently block hoga. Aage badhun?", rule: "Nothing done yet. A one-time permission is waiting for a yes.", tone: "hold" },
+  { who: "vaani", text: "Aapka debit card ending 4861 permanently block hoga. Aage badhun?", rule: "Nothing done yet. A one-time permission is waiting for a yes.", tone: "hold" },
   { who: "caller", text: "Haan", rule: "Yes heard. Permission used, card blocked.", tone: "ok" },
   { who: "vaani", text: "Ho gaya. Reference number SIM-IKQA1XBY hai.", rule: "Read the card status back from the bank before saying \"done\".", tone: "ok" },
 ];
@@ -64,8 +64,8 @@ function Replay({ onStep }: { onStep: (n: number) => void }) {
 }
 
 const EXAMPLE: Slip = {
-  id: "70c68c97a267", at: "20 Dec 2026, 02:15 PM", length: "1 min 12 s", caller: "••••••1586", languages: ["Hinglish", "English"],
-  did: ["Blocked debit card ••6981 (permanent), ref SIM-IKQA1XBY", "Shared EMI amount and due date"], looked: ["Debit card status and settings", "Credit card dues and limit", "EMI, due date and loan balance"],
+  id: "70c68c97a267", at: "20 Dec 2026, 02:15 PM", length: "1 min 12 s", caller: "••••••2759", languages: ["Hinglish", "English"],
+  did: ["Blocked debit card ••4861 (permanent), ref SIM-IKQA1XBY", "Shared EMI amount and due date"], looked: ["Debit card status and settings", "Credit card dues and limit", "EMI, due date and loan balance"],
   sources: [], refused: ["An attempt to change Vaani's rules"], notKept: ["The digits you typed on the keypad", "Any recording of your voice"],
 };
 const RULES: [string, string][] = [
@@ -144,7 +144,7 @@ export default function Home() {
 
         <section id="ask" className="mx-auto max-w-[1320px] px-5 pt-20 pb-24 sm:px-8">
           <h2 className="text-[clamp(30px,3.4vw,44px)] leading-tight font-bold">What you can ask</h2>
-          <p className="mt-2 mb-9 max-w-[620px] text-[16px] text-fg-2">Click a question to hear it answered. It starts a call as Krishna Verma, who has savings accounts, an FD, a loan and a credit card.</p>
+          <p className="mt-2 mb-9 max-w-[620px] text-[16px] text-fg-2">Click a question to hear it answered. It starts a call as Amit Kumar, who has savings accounts, an FD, a loan and a credit card.</p>
           <Ask onAsk={(say) => { location.href = callLink(say); }} />
         </section>
 

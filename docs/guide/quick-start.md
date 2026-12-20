@@ -34,10 +34,10 @@ Then open `http://localhost:8000`. Build the web app again whenever you change s
 
 ## Make your first call
 
-1. Open **Live call**. Krishna Verma is already selected as the caller.
+1. Open **Live call**. Amit Kumar is already selected as the caller.
 2. Click **What's my account balance?** The call starts and Vaani asks for 4 digits.
-3. Enter **2673** on the keypad. The digits for each caller are shown under the caller list.
-4. Krishna has two accounts, so she asks which one. Click **All accounts**.
+3. Enter **0012** on the keypad. The digits for each caller are shown under the caller list.
+4. Amit has two accounts, so she asks which one. Click **All accounts**.
 5. When you are finished, press **End call**, then **See the audit trail**.
 
 ## Make the same call from a terminal
@@ -47,7 +47,7 @@ Start a call and copy the `call_id` from the reply:
 ```bash
 curl -X POST http://localhost:8000/api/call/start \
   -H "Content-Type: application/json" \
-  -d '{"caller_number": "8505331586"}'
+  -d '{"caller_number": "9085812759"}'
 ```
 
 Then use that ID to say something:

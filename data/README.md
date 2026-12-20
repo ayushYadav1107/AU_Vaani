@@ -66,20 +66,20 @@ erDiagram
 
 Only the [simulated bank](../backend/mock_bank.py) reads this, and only the [control layer](../docs/guide/control-layer.md) may ask it.
 
-## Use the organisers' Excel file
+## The provided Excel file
 
-1. Put the file in this folder, with "dummy", "voice" or "customer" in its name. It is then used instead of the JSON files.
-2. Check that the columns are recognised:
+`Inbound_Voice_Agent_Dummy_Data.xlsx` is the dummy data AU Bank provided for the hackathon: 100 invented customers, 1,742 transactions and the debit card of each account type. The app uses it whenever it is in this folder. `http://localhost:8000/api/health` shows which data is loaded.
 
-   ```bash
-   python -m backend.data_loader inspect "data/your-file.xlsx"
-   ```
+| Setting | Data |
+|---|---|
+| Nothing set | The Excel file, or the JSON files if it is missing |
+| `DATA_SOURCE=synthetic` | The JSON files. The tests and the benchmark use these, because they know the customers |
 
-3. If a field is missing, add its column name to `COLUMN_HINTS` in [`backend/data_loader.py`](../backend/data_loader.py).
-4. Restart the server. `http://localhost:8000/api/health` shows the file's name under `data_source`.
+Some of its dates lie in the past or the future. Vaani then says that a deposit *has matured* or an EMI *was due*, and leaves out transactions that haven't happened yet. To use another file with other column names, check it first:
 
-> [!NOTE]
-> The loader was written from the description in the brief and hasn't been run on the organisers' actual file. Step 2 shows straight away whether anything needs adjusting.
+```bash
+python -m backend.data_loader inspect "data/your-file.xlsx"
+```
 
 ## Make new customers
 
@@ -87,4 +87,4 @@ Only the [simulated bank](../backend/mock_bank.py) reads this, and only the [con
 python data/generate_synthetic.py
 ```
 
-This replaces both JSON files, with due dates based on today. The benchmark and the demo digits (2673 for Krishna Verma) expect the customers in the repository, so use `git checkout data` to go back.
+This replaces both JSON files, with due dates based on today. The benchmark and the demo digits (2673 for Krishna Verma, in the synthetic data) expect the customers in the repository, so use `git checkout data` to go back.

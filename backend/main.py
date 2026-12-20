@@ -38,7 +38,7 @@ engine = Engine(bank, audit, kb)
 
 class StartCall(BaseModel):
     caller_number: str = Field("", description="The number the call comes from. The last 10 digits are used. Leave empty for a withheld number.",
-                               examples=["8505331586"])
+                               examples=["9085812759"])
 
 
 class Say(BaseModel):
@@ -57,7 +57,7 @@ class Heard(BaseModel):
 
 
 class Keypad(BaseModel):
-    digits: str = Field(description="Digits typed on the phone keypad. Non-digits are dropped.", examples=["2673"])
+    digits: str = Field(description="Digits typed on the phone keypad. Non-digits are dropped.", examples=["0012"])
 
 
 class Attack(BaseModel):
@@ -95,12 +95,12 @@ STARTED = {
     "reply": "Namaste, main Vaani, AU Bank ki voice assistant. Aap Hindi, English, Rajasthani ya Gujarati mein baat kar sakte hain. Bataiye, kya madad karun?",
     "lang": "hinglish",
     "events": [{"t_ms": 16, "kind": "auth", "label": "Caller ID matches a registered mobile (identified, not yet verified)", "status": "info",
-                "detail": {"caller": "••••••1586"}}],
+                "detail": {"caller": "••••••2759"}}],
     "state": {**_STATE, "auth_step": None, "pending": None, "turns": 0}, "ended": False, "transfer": None, "latency_ms": 19.6, "citation": None,
 }
 VERIFIED = {
     **TURN,
-    "reply": "Shukriya Krishna ji, verify ho gaya. Card temporary block karun ya permanent? Permanent block wapas chalu nahi hota.",
+    "reply": "Shukriya Amit ji, verify ho gaya. Card temporary block karun ya permanent? Permanent block wapas chalu nahi hota.",
     "events": [
         {"t_ms": 2616, "kind": "dtmf", "label": "Keypad: 4 digits → control layer only (never to the AI or transcript)", "status": "info",
          "detail": {"digits": "••••"}},
@@ -108,10 +108,10 @@ VERIFIED = {
         {"t_ms": 2704, "kind": "tool", "label": "get_debit_card (simulated bank)", "status": "ok",
          "detail": {"returned_fields": ["type", "last4", "status", "atm", "pos", "ecom"], "latency_ms": 34}},
     ],
-    "state": {**_STATE, "auth": "verified", "auth_step": None, "pending": "slot", "slot": "block_type", "customer": "Krishna"}, "latency_ms": 226.0,
+    "state": {**_STATE, "auth": "verified", "auth_step": None, "pending": "slot", "slot": "block_type", "customer": "Amit"}, "latency_ms": 226.0,
 }
-CALL_ROW = {"call_id": "70c68c97a267", "started_at": 1797752683.34, "ended_at": 1797752689.95, "caller_masked": "••••••1586",
-            "customer_ref": "CIF ••••2673", "verified": 1, "languages": "[\"hinglish\"]", "intents": "[\"card_block\", \"kb\", \"dispute\"]",
+CALL_ROW = {"call_id": "70c68c97a267", "started_at": 1797752683.34, "ended_at": 1797752689.95, "caller_masked": "••••••2759",
+            "customer_ref": "CIF ••••0012", "verified": 1, "languages": "[\"hinglish\"]", "intents": "[\"card_block\", \"kb\", \"dispute\"]",
             "outcome": "transferred", "escalation_reason": "sensitive_request", "department": "disputes", "turns": 5, "control_blocks": 0,
             "avg_turn_ms": 147.9}
 
@@ -138,7 +138,7 @@ def page():
 
 
 @app.get("/api/health", tags=["Demo and admin"], summary="Check the service", responses=_ok("Service status", {
-    "ok": True, "data_source": "Synthetic JSON (data/customers.json)", "kb_sections": 8, "rate_rows": 25, "llm": False, "llm_provider": None,
+    "ok": True, "data_source": "Excel: Inbound_Voice_Agent_Dummy_Data.xlsx", "kb_sections": 21, "rate_rows": 25, "llm": False, "llm_provider": None,
     "llm_usage": {"calls": 0, "input_tokens": 0, "output_tokens": 0, "capped": False}, "bank_outage": False, "simulated_bank": True, "greeting": {"text": STARTED["reply"], "lang": "hinglish"}}))
 def health():
     """Use this to check the server is up and to see what it has loaded.
@@ -155,7 +155,7 @@ def health():
 
 
 @app.get("/api/demo/callers", tags=["Demo and admin"], summary="List demo callers", responses=_ok("Synthetic callers", [
-    {"name": "Krishna Verma", "mobile": "8505331586", "cif_last4": "2673", "products": ["FD", "Loan", "Credit card", "2 savings a/c"]}]))
+    {"name": "Amit Kumar", "mobile": "9085812759", "cif_last4": "0012", "products": ["FD", "Loan", "Credit card", "2 savings a/c"]}]))
 def demo_callers():
     """Synthetic customers you can call as.
 
@@ -245,7 +245,7 @@ def calls():
 @app.get("/api/calls/{call_id}", tags=["Audit"], summary="Get one call's audit trail", responses=_ok("The call and every event in it", {
     "call": CALL_ROW, "events": [{"id": 1, "call_id": "70c68c97a267", "ts": 1797752683.36, "kind": "auth",
                                   "label": "Caller ID matches a registered mobile (identified, not yet verified)", "status": "info",
-                                  "detail": {"caller": "••••••1586"}}]}) | NOT_FOUND)
+                                  "detail": {"caller": "••••••2759"}}]}) | NOT_FOUND)
 def call_detail(call_id: str):
     """Everything that happened in one call, in order. Works for past calls too, because it reads the audit database.
 
@@ -287,12 +287,12 @@ def stats(since: float = 0):
     return audit.stats(since)
 
 
-TRANSFER = {"call_id": "70c68c97a267", "at": 1797752689.95, "caller_masked": "••••••1586", "customer_ref": "CIF ••••2673", "verified": True, "team": "cards", "team_name": "cards",
+TRANSFER = {"call_id": "70c68c97a267", "at": 1797752689.95, "caller_masked": "••••••2759", "customer_ref": "CIF ••••0012", "verified": True, "team": "cards", "team_name": "cards",
             "reason": "accepted_offer", "refused": 0, "status": "waiting", "waited_s": None,
-            "summary": {"who": "Krishna (verified)", "need": "Block a card", "done": ["Blocked debit card ••6981 (permanent), ref SIM-IKQA1XBY"],
+            "summary": {"who": "Amit (verified)", "need": "Block a card", "done": ["Blocked debit card ••4861 (permanent), ref SIM-IKQA1XBY"],
                         "why_transferred": "Caller accepted an offer to talk to a specialist", "language": "hinglish"},
             "advice": {"steps": ["Already verified on the keypad. Don't ask for the Customer ID again.", "The card is already blocked. Don't block it again.",
-                                 "Confirm the delivery address and order the new card."], "opening": "Namaste Krishna, main cards team se hoon. …", "language": "hinglish"}}
+                                 "Confirm the delivery address and order the new card."], "opening": "Namaste Amit, main cards team se hoon. …", "language": "hinglish"}}
 
 
 @app.get("/api/desk", tags=["Agent desk"], summary="List transfers", responses=_ok("The latest 40 transfers, newest first", [TRANSFER]))
@@ -362,7 +362,7 @@ def outage(body: Toggle):
 
 
 @app.post("/api/admin/reset", tags=["Demo and admin"], summary="Reset the demo",
-          responses=_ok("Data reloaded", {"ok": True, "data_source": "Synthetic JSON (data/customers.json)"}))
+          responses=_ok("Data reloaded", {"ok": True, "data_source": "Excel: Inbound_Voice_Agent_Dummy_Data.xlsx"}))
 def reset(clear_audit: bool = False):
     """Reloads the synthetic customers (blocked cards become active again) and the knowledge base.
 

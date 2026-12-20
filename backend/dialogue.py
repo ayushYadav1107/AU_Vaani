@@ -4,15 +4,16 @@ It never touches bank data directly. Every lookup and action is a request to the
 """
 import re
 import time
+from datetime import date
 import uuid
 from dataclasses import dataclass, field
 
-from . import llm, nlu
+from . import details, llm, nlu
 from . import responses as R
 from .config import LOW_CONFIDENCE_LIMIT, MAX_AUTH_ATTEMPTS
 from .control import ControlLayer
 
-PERSONAL = {"balance", "fd", "loan_emi", "credit_card", "txn_history", "summary", "card_block", "card_controls"}
+PERSONAL = {"balance", "fd", "loan_emi", "credit_card", "txn_history", "summary", "card_block", "card_controls", "detail"}
 TOPIC_DEPT = {"card_block": "cards", "card_controls": "cards", "credit_card": "cards", "loan_emi": "loans",
               "fd": "deposits", "balance": "deposits", "txn_history": "deposits", "summary": "deposits", "dispute": "disputes"}
 INTENT_DESC = {
@@ -20,6 +21,7 @@ INTENT_DESC = {
     "credit_card": "Credit card dues", "txn_history": "Recent transactions", "summary": "Relationship summary",
     "card_block": "Block a card", "card_controls": "Change debit card usage (ATM / POS / online)",
     "kb": "Product or policy question", "dispute": "Report a wrong debit / dispute", "human_agent": "Asked for a person",
+    **details.NAMES,
 }
 REASON_DESC = {
     "caller_asked": "Caller asked for a person", "sensitive_request": "Sensitive request (dispute / fraud / complaint)",
@@ -340,7 +342,7 @@ class Engine:
             return R.say("not_understood", L)
         s.low_conf = 0
         s.offer_dept = None
-        s.intents.append(i)
+        s.intents.append(i if i != "detail" else r.sub)
         if i == "dispute":
             return self._escalate(s, "sensitive_request", "disputes")
         if i == "human_agent":
@@ -373,7 +375,7 @@ class Engine:
         s.again = lambda L: self._redo(s, lambda: self._personal(s, intent, r, slots))
         handler = {"balance": self._balance, "fd": self._fd, "loan_emi": self._loan, "credit_card": self._cc,
                    "txn_history": self._txn, "summary": self._summary, "card_block": self._block,
-                   "card_controls": self._controls}[intent]
+                   "card_controls": self._controls, "detail": self._detail}[intent]
         return handler(s, r, slots or {})
 
     def _read(self, s, tool, **args):
@@ -389,6 +391,33 @@ class Engine:
             except _ServiceDown:
                 return R.say("service_down", s.lang) + self._escalate(s, "service_unavailable", TOPIC_DEPT.get(s.last_topic, "care"))
         return wrapper
+
+    @_guard
+    def _detail(self, s, r, slots):
+        s.last_topic = {"fd": "fd", "cc": "credit_card", "emi": "loan_emi"}.get(r.sub.split("_")[0], s.last_topic if s.last_topic != "detail" else "summary")
+        return details.answer(self, s, r.sub)
+
+    def _fd_text(self, fd, L):
+        key = "fd_matured" if fd["maturity_date"] < date.today().isoformat() else "fd_details"
+        return R.say(key, L, amount=R.inr(fd["balance"]), rate=fd["rate"], date=R.spoken_date(fd["maturity_date"], L))
+
+    def _loan_text(self, loan, L):
+        key = "loan_was_due" if loan["due_date"] < date.today().isoformat() else "loan"
+        return R.say(key, L, emi=R.inr(loan["emi"]), date=R.spoken_date(loan["due_date"], L), paid=loan["emis_paid"], left=loan["emis_left"], balance=R.inr(loan["balance"]))
+
+    def _cc_text(self, cc, L):
+        return R.say("cc", L, type=cc["type"], last4=R.last4_spoken(cc["last4"]), outstanding=R.inr(cc["outstanding"]), due=R.spoken_date(cc["due_date"], L),
+                     available=R.inr(cc["limit"] - cc["outstanding"]), limit=R.inr(cc["limit"]))
+
+    def _summary_text(self, d, L):
+        extra = ""
+        if d["fd"]:
+            extra += R.say("summary_fd", L, v=R.inr(d["fd"]))
+        if d["loan_outstanding"]:
+            extra += R.say("summary_loan", L, v=R.inr(d["loan_outstanding"]))
+        if d["cc_outstanding"] is not None:
+            extra += R.say("summary_cc", L, v=R.inr(d["cc_outstanding"]))
+        return R.say("summary", L, n=d["accounts"], total=R.inr(d["total_balance"]), extra=extra)
 
     @staticmethod
     def _pick_accounts(accs, ents):
@@ -418,10 +447,11 @@ class Engine:
         accs = self._read(s, "get_accounts").data
         chosen = self._pick_accounts(accs, r.entities)
         if chosen is None:
+            wrong = r.entities.get("account_last4")
             s.pending = {"kind": "slot", "slot": "account", "intent": "balance",
                          "ask": lambda L: R.say("which_account", L, n=len(accs), list=self._acc_list(accs, L))}
             self._emit(s, "dialog", "Clarify: which account?", "info", {"accounts": len(accs)})
-            return s.pending["ask"](L)
+            return (R.say("no_such_account", L, last4=R.last4_spoken(wrong)) if wrong else "") + s.pending["ask"](L)
         s.done.append("Shared account balance")
         return " ".join(R.say("balance_one", L, type=a["type"], last4=R.last4_spoken(a["last4"]), amount=R.inr(a["balance"]))
                         for a in chosen) + R.say("anything_else", L)
@@ -433,13 +463,15 @@ class Engine:
         if not fd:
             return R.say("no_fd", L) + R.say("anything_else", L)
         if r.sub == "amount":
-            from datetime import date
+            if fd["maturity_date"] < date.today().isoformat():
+                s.done.append("Shared FD details")
+                return self._fd_text(fd, L) + R.say("anything_else", L)
             days = max(0, (date.fromisoformat(fd["maturity_date"]) - date.today()).days)
             est = fd["balance"] * (1 + fd["rate"] / 400) ** (days / 91.25)
             s.done.append("Shared estimated FD maturity amount")
             return R.say("fd_amount", L, date=R.spoken_date(fd["maturity_date"], L), amount=R.inr(round(est)), rate=fd["rate"]) + R.say("anything_else", L)
         s.done.append("Shared FD details")
-        return R.say("fd_details", L, amount=R.inr(fd["balance"]), rate=fd["rate"], date=R.spoken_date(fd["maturity_date"], L)) + R.say("anything_else", L)
+        return self._fd_text(fd, L) + R.say("anything_else", L)
 
     @_guard
     def _loan(self, s, r, slots):
@@ -448,8 +480,7 @@ class Engine:
         if not loan:
             return R.say("no_loan", L) + R.say("anything_else", L)
         s.done.append("Shared EMI amount and due date")
-        return R.say("loan", L, emi=R.inr(loan["emi"]), date=R.spoken_date(loan["due_date"], L), paid=loan["emis_paid"],
-                     left=loan["emis_left"], balance=R.inr(loan["balance"])) + R.say("anything_else", L)
+        return self._loan_text(loan, L) + R.say("anything_else", L)
 
     @_guard
     def _cc(self, s, r, slots):
@@ -458,14 +489,14 @@ class Engine:
         if not cc:
             return R.say("no_cc", L) + R.say("anything_else", L)
         s.done.append("Shared credit card dues")
-        return R.say("cc", L, type=cc["type"], last4=R.last4_spoken(cc["last4"]), outstanding=R.inr(cc["outstanding"]),
-                     due=R.spoken_date(cc["due_date"], L), available=R.inr(cc["limit"] - cc["outstanding"]),
-                     limit=R.inr(cc["limit"])) + R.say("anything_else", L)
+        return self._cc_text(cc, L) + R.say("anything_else", L)
 
     @_guard
     def _txn(self, s, r, slots):
         L = s.lang
         accs = self._read(s, "get_accounts").data
+        if r.sub == "find":
+            return self._find_txn(s, accs, r.entities["find"])
         chosen = self._pick_accounts(accs, r.entities)
         if chosen is None:
             s.pending = {"kind": "slot", "slot": "account", "intent": "txn_history", "count": r.entities.get("count"),
@@ -486,19 +517,26 @@ class Engine:
         s.done.append("Read out recent transactions")
         return " ".join(parts) + R.say("anything_else", L)
 
+    def _find_txn(self, s, accs, wanted):
+        """"Was my salary credited?", "that 799 debit": look through every account and say what is there, or that it isn't."""
+        L, kinds = s.lang, R.T["txn_kind"].get(s.lang, R.T["txn_kind"]["en"])
+        txns = sorted((t for a in accs for t in self._read(s, "get_transactions", account_last4=a["last4"], n=10).data), key=lambda t: t["date"] or "", reverse=True)
+        line = lambda t: R.say("txn_item", L, date=R.spoken_date(t["date"], L), desc=t["description"], kind=kinds[t["type"]], amount=R.inr(t["amount"]))  # noqa: E731
+        hits = details.find(txns, wanted)
+        s.done.append("Looked for a transaction")
+        if hits:
+            return R.say("txn_found", L, n=len(hits)) + "; ".join(map(line, hits)) + ("।" if L in ("hi", "raj") else ".") + R.say("txn_unclear", L)
+        if not txns:
+            return R.say("no_txn", L) + R.say("anything_else", L)
+        s.offer_dept = "deposits"
+        return R.say("txn_none", L, latest=line(txns[0])) + R.say("anything_else" if wanted.get("type") == "CR" else "txn_unclear", L)
+
     @_guard
     def _summary(self, s, r, slots):
         L = s.lang
         d = self._read(s, "get_summary").data
-        extra = ""
-        if d["fd"]:
-            extra += R.say("summary_fd", L, v=R.inr(d["fd"]))
-        if d["loan_outstanding"]:
-            extra += R.say("summary_loan", L, v=R.inr(d["loan_outstanding"]))
-        if d["cc_outstanding"] is not None:
-            extra += R.say("summary_cc", L, v=R.inr(d["cc_outstanding"]))
         s.done.append("Shared relationship summary")
-        return R.say("summary", L, n=d["accounts"], total=R.inr(d["total_balance"]), extra=extra) + R.say("anything_else", L)
+        return self._summary_text(d, L) + R.say("anything_else", L)
 
     @_guard
     def _block(self, s, r, slots):
@@ -510,6 +548,8 @@ class Engine:
         dc = self._read(s, "get_debit_card").data
         cc = self._read(s, "get_credit_card").data
         kind = slots.get("card_kind")
+        if not kind and r.entities.get("account_last4") and r.entities["account_last4"] in (dc["last4"], (cc or {}).get("last4")):
+            kind = slots["card_kind"] = "debit" if r.entities["account_last4"] == dc["last4"] else "credit"
         if not kind:
             if not cc:
                 kind = slots["card_kind"] = "debit"
@@ -518,6 +558,12 @@ class Engine:
                              "ask": lambda L: R.say("which_card", L, d=R.last4_spoken(dc["last4"]), c=R.last4_spoken(cc["last4"]))}
                 self._emit(s, "dialog", "Clarify: which card?", "info", {})
                 return s.pending["ask"](L)
+        named = r.entities.get("account_last4")
+        if named and named not in (dc["last4"], (cc or {}).get("last4")):
+            slots.pop("card_kind", None)
+            s.pending = {"kind": "slot", "slot": "card_kind", "intent": "card_block", "slots": slots,
+                         "ask": lambda L: R.say("which_card", L, d=R.last4_spoken(dc["last4"]), c=R.last4_spoken(cc["last4"])) if cc else R.say("only_debit", L, last4=R.last4_spoken(dc["last4"]))}
+            return R.say("no_such_card", L, last4=R.last4_spoken(named)) + s.pending["ask"](L)
         card = dc if kind == "debit" else cc
         if not card:
             return R.say("no_cc", L) + R.say("anything_else", L)
@@ -595,6 +641,10 @@ class Engine:
 
     def _on_confirm(self, s, r):
         p, L = s.pending, s.lang
+        if r.intent == "detail":  # "wait, which card are you going to block?": stop, then answer
+            self.control.cancel(s, p["token"])
+            s.pending = None
+            return self._route(s, r)
         changed = any(k in r.entities for k in ("block_type", "card_kind", "channels"))
         if r.affirm and not r.deny and not changed:
             s.pending = None

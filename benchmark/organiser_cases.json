@@ -1,0 +1,808 @@
+[
+ {
+  "topic": "1",
+  "said": "I just made a payment of ₹2,500. Can you tell me how much balance is left in my account?",
+  "expect": "balance"
+ },
+ {
+  "topic": "1",
+  "said": "मैंने अभी ₹2,500 का payment किया है। अब मेरे account में कितना balance बचा है?",
+  "expect": "balance"
+ },
+ {
+  "topic": "1",
+  "said": "I have two accounts with your bank. Please tell me the balance in both accounts separately.",
+  "expect": "balance"
+ },
+ {
+  "topic": "1",
+  "said": "मेरे bank में दो accounts हैं। दोनों का balance अलग-अलग बता दीजिए।",
+  "expect": "balance"
+ },
+ {
+  "topic": "1",
+  "said": "Which one is my salary account, the account ending in 4521 or the other one?",
+  "expect": "detail/salary_account"
+ },
+ {
+  "topic": "1",
+  "said": "मेरा salary account कौन सा है, 4521 पर खत्म होने वाला या दूसरा वाला?",
+  "expect": "detail/salary_account"
+ },
+ {
+  "topic": "1",
+  "said": "I can see some money in my account, but the available balance is lower. Why is that?",
+  "expect": "detail/available_lower"
+ },
+ {
+  "topic": "1",
+  "said": "Account में पैसे दिख रहे हैं, लेकिन available balance कम दिखा रहा है। ऐसा क्यों?",
+  "expect": "detail/available_lower"
+ },
+ {
+  "topic": "1",
+  "said": "How much minimum balance am I supposed to maintain in this account?",
+  "expect": "detail/account_info"
+ },
+ {
+  "topic": "1",
+  "said": "इस account में मुझे minimum balance कितना रखना होता है?",
+  "expect": "detail/account_info"
+ },
+ {
+  "topic": "1",
+  "said": "Did I maintain the required balance this month, or will I be charged?",
+  "expect": "detail/min_charge"
+ },
+ {
+  "topic": "1",
+  "said": "क्या मैंने इस महीने required balance maintain किया है, या कोई charge लगेगा?",
+  "expect": "detail/min_charge"
+ },
+ {
+  "topic": "1",
+  "said": "I think a minimum-balance charge was deducted from my account. Can you check it?",
+  "expect": "detail/min_charge"
+ },
+ {
+  "topic": "1",
+  "said": "मेरे account से शायद minimum balance का charge कटा है। आप check कर सकते हैं?",
+  "expect": "detail/min_charge"
+ },
+ {
+  "topic": "1",
+  "said": "What benefits do I get with this account? I don’t remember which account variant I have.",
+  "expect": "detail/account_info"
+ },
+ {
+  "topic": "1",
+  "said": "मेरे इस account में क्या-क्या benefits मिलते हैं? मुझे इसका variant याद नहीं है।",
+  "expect": "detail/account_info"
+ },
+ {
+  "topic": "1",
+  "said": "Which debit card is connected to my salary account?",
+  "expect": "detail/account_info"
+ },
+ {
+  "topic": "1",
+  "said": "मेरे salary account के साथ कौन सा debit card linked है?",
+  "expect": "detail/account_info"
+ },
+ {
+  "topic": "1",
+  "said": "I don’t use my second savings account anymore. Is there any balance or charge pending in it?",
+  "expect": "balance"
+ },
+ {
+  "topic": "1",
+  "said": "मैं अपना दूसरा savings account use नहीं करता। उसमें कोई balance या pending charge है क्या?",
+  "expect": "balance"
+ },
+ {
+  "topic": "2",
+  "said": "I made an FD sometime last year. Is it still active?",
+  "expect": "fd/details"
+ },
+ {
+  "topic": "2",
+  "said": "मैंने पिछले साल कोई FD करवाई थी। क्या वह अभी active है?",
+  "expect": "fd/details"
+ },
+ {
+  "topic": "2",
+  "said": "I have more than one FD. Can you tell me their current values and maturity dates?",
+  "expect": "fd/details"
+ },
+ {
+  "topic": "2",
+  "said": "मेरी एक से ज्यादा FDs हैं। सभी की current value और maturity date बता दीजिए।",
+  "expect": "fd/details"
+ },
+ {
+  "topic": "2",
+  "said": "Which of my FDs is maturing first?",
+  "expect": "fd/details"
+ },
+ {
+  "topic": "2",
+  "said": "मेरी कौन सी FD सबसे पहले mature होने वाली है?",
+  "expect": "fd/details"
+ },
+ {
+  "topic": "2",
+  "said": "My FD is maturing next month. How much money will I receive?",
+  "expect": "fd/amount"
+ },
+ {
+  "topic": "2",
+  "said": "मेरी FD अगले महीने mature हो रही है। मुझे कुल कितने पैसे मिलेंगे?",
+  "expect": "fd/amount"
+ },
+ {
+  "topic": "2",
+  "said": "What interest rate am I getting on the FD ending in 7824?",
+  "expect": "fd/details"
+ },
+ {
+  "topic": "2",
+  "said": "7824 पर खत्म होने वाली FD पर मुझे कितना interest मिल रहा है?",
+  "expect": "fd/details"
+ },
+ {
+  "topic": "2",
+  "said": "Will this FD renew automatically when it matures?",
+  "expect": "detail/fd_renew"
+ },
+ {
+  "topic": "2",
+  "said": "Maturity के बाद क्या यह FD अपने आप renew हो जाएगी?",
+  "expect": "detail/fd_renew"
+ },
+ {
+  "topic": "2",
+  "said": "If I break this FD today, approximately how much will I receive?",
+  "expect": "detail/fd_break"
+ },
+ {
+  "topic": "2",
+  "said": "अगर मैं यह FD आज तोड़ दूँ, तो मुझे लगभग कितने पैसे मिलेंगे?",
+  "expect": "detail/fd_break"
+ },
+ {
+  "topic": "2",
+  "said": "I’m a senior citizen. What is the best FD rate currently available for one year?",
+  "expect": "kb/rate"
+ },
+ {
+  "topic": "2",
+  "said": "मैं senior citizen हूँ। एक साल की FD पर अभी सबसे अच्छा interest rate कितना है?",
+  "expect": "kb/rate"
+ },
+ {
+  "topic": "2",
+  "said": "I want to invest ₹2 lakh for three years. What FD options are available?",
+  "expect": "kb/rate"
+ },
+ {
+  "topic": "2",
+  "said": "मुझे ₹2 लाख तीन साल के लिए invest करने हैं। कौन-कौन से FD options available हैं?",
+  "expect": "kb/rate"
+ },
+ {
+  "topic": "2",
+  "said": "Don’t close the FD. I only want to know the premature-closure charges.",
+  "expect": "kb",
+  "file": "Closing a fixed deposit early"
+ },
+ {
+  "topic": "2",
+  "said": "FD बंद नहीं करनी है। मुझे सिर्फ premature closure charges जानने हैं।",
+  "expect": "kb",
+  "file": "Closing a fixed deposit early"
+ },
+ {
+  "topic": "3",
+  "said": "How much is still outstanding on my loan?",
+  "expect": "loan_emi"
+ },
+ {
+  "topic": "3",
+  "said": "मेरे loan का अभी कितना amount बाकी है?",
+  "expect": "loan_emi"
+ },
+ {
+  "topic": "3",
+  "said": "My EMI was supposed to be deducted yesterday. Has it been paid successfully?",
+  "expect": "detail/emi_problem"
+ },
+ {
+  "topic": "3",
+  "said": "मेरी EMI कल कटनी थी। क्या वह successfully debit हो गई?",
+  "expect": "detail/emi_problem"
+ },
+ {
+  "topic": "3",
+  "said": "I have a home loan and a personal loan. Tell me the outstanding amount for both separately.",
+  "expect": "loan_emi"
+ },
+ {
+  "topic": "3",
+  "said": "मेरा home loan और personal loan दोनों हैं। दोनों का outstanding अलग-अलग बताइए।",
+  "expect": "loan_emi"
+ },
+ {
+  "topic": "3",
+  "said": "When is my next EMI due, and how much will be deducted?",
+  "expect": "loan_emi"
+ },
+ {
+  "topic": "3",
+  "said": "मेरी अगली EMI कब है और कितने रुपये कटेंगे?",
+  "expect": "loan_emi"
+ },
+ {
+  "topic": "3",
+  "said": "How many EMIs have I paid, and how many are still left?",
+  "expect": "loan_emi"
+ },
+ {
+  "topic": "3",
+  "said": "मेरी कितनी EMIs भर चुकी हैं और कितनी बाकी हैं?",
+  "expect": "loan_emi"
+ },
+ {
+  "topic": "3",
+  "said": "My EMI has increased this month. Can you explain why?",
+  "expect": "detail/emi_problem"
+ },
+ {
+  "topic": "3",
+  "said": "इस महीने मेरी EMI बढ़ गई है। ऐसा क्यों हुआ?",
+  "expect": "detail/emi_problem"
+ },
+ {
+  "topic": "3",
+  "said": "I had enough balance, but my EMI still failed. Can you check what happened?",
+  "expect": "detail/emi_problem"
+ },
+ {
+  "topic": "3",
+  "said": "Account में पूरा balance था, फिर भी EMI fail हो गई। क्या हुआ था?",
+  "expect": "detail/emi_problem"
+ },
+ {
+  "topic": "3",
+  "said": "Was any late-payment or bounce charge added to my loan?",
+  "expect": "detail/emi_problem"
+ },
+ {
+  "topic": "3",
+  "said": "क्या मेरे loan में कोई late-payment या bounce charge लगा है?",
+  "expect": "detail/emi_problem"
+ },
+ {
+  "topic": "3",
+  "said": "I want to repay my loan early. What is the current foreclosure amount?",
+  "expect": "detail/foreclosure"
+ },
+ {
+  "topic": "3",
+  "said": "मैं loan जल्दी बंद करना चाहता हूँ। अभी foreclosure amount कितना है?",
+  "expect": "detail/foreclosure"
+ },
+ {
+  "topic": "3",
+  "said": "Don’t make any payment. I just want to know the amount required to close the loan.",
+  "expect": "detail/foreclosure"
+ },
+ {
+  "topic": "3",
+  "said": "कोई payment मत करना। मुझे सिर्फ loan बंद करने का amount जानना है।",
+  "expect": "detail/foreclosure"
+ },
+ {
+  "topic": "4",
+  "said": "How much do I need to pay on my credit card this month?",
+  "expect": "credit_card"
+ },
+ {
+  "topic": "4",
+  "said": "इस महीने मुझे credit card का कितना payment करना है?",
+  "expect": "credit_card"
+ },
+ {
+  "topic": "4",
+  "said": "Tell me the total amount due, minimum amount due, and payment date.",
+  "expect": "detail/cc_min_due"
+ },
+ {
+  "topic": "4",
+  "said": "Total amount due, minimum due और payment की last date बता दीजिए।",
+  "expect": "detail/cc_min_due"
+ },
+ {
+  "topic": "4",
+  "said": "I made a payment yesterday, but my outstanding amount has not changed.",
+  "expect": "detail/cc_payment"
+ },
+ {
+  "topic": "4",
+  "said": "मैंने कल payment किया था, लेकिन outstanding amount अभी भी कम नहीं हुआ।",
+  "expect": "detail/cc_payment"
+ },
+ {
+  "topic": "4",
+  "said": "How much credit limit do I have left after my recent purchases?",
+  "expect": "credit_card"
+ },
+ {
+  "topic": "4",
+  "said": "Recent purchases के बाद मेरी available credit limit कितनी बची है?",
+  "expect": "credit_card"
+ },
+ {
+  "topic": "4",
+  "said": "I don’t recognise a transaction of ₹8,499 on my card. What should I do?",
+  "expect": "dispute>disputes"
+ },
+ {
+  "topic": "4",
+  "said": "मेरे card पर ₹8,499 का transaction दिख रहा है जो मैंने नहीं किया। अब क्या करना चाहिए?",
+  "expect": "dispute>disputes"
+ },
+ {
+  "topic": "4",
+  "said": "My card is missing. Please block it immediately.",
+  "expect": "card_block"
+ },
+ {
+  "topic": "4",
+  "said": "मेरा credit card नहीं मिल रहा है। इसे तुरंत block कर दीजिए।",
+  "expect": "card_block"
+ },
+ {
+  "topic": "4",
+  "said": "Wait, don’t block it yet. First tell me which card you are referring to.",
+  "expect": "detail/hold_block"
+ },
+ {
+  "topic": "4",
+  "said": "रुकिए, अभी block मत कीजिए। पहले बताइए आप किस card की बात कर रहे हैं।",
+  "expect": "detail/hold_block"
+ },
+ {
+  "topic": "4",
+  "said": "I have two credit cards. Block only the card ending in 6712.",
+  "expect": "card_block"
+ },
+ {
+  "topic": "4",
+  "said": "मेरे पास दो credit cards हैं। सिर्फ 6712 पर खत्म होने वाला card block करना है।",
+  "expect": "card_block"
+ },
+ {
+  "topic": "4",
+  "said": "Can I use my card for an international transaction of around ₹50,000?",
+  "expect": "detail/international"
+ },
+ {
+  "topic": "4",
+  "said": "क्या मैं अपने card से लगभग ₹50,000 का international transaction कर सकता हूँ?",
+  "expect": "detail/international"
+ },
+ {
+  "topic": "4",
+  "said": "How many airport lounge visits do I have left this quarter?",
+  "expect": "detail/lounge_left"
+ },
+ {
+  "topic": "4",
+  "said": "इस quarter में मेरे कितने airport lounge visits बाकी हैं?",
+  "expect": "detail/lounge_left"
+ },
+ {
+  "topic": "4",
+  "said": "Why was I charged an annual fee? I thought this card was free.",
+  "expect": "detail/cc_fee"
+ },
+ {
+  "topic": "4",
+  "said": "मेरे card पर annual fee क्यों लगी? मुझे लगा था यह card free है।",
+  "expect": "detail/cc_fee"
+ },
+ {
+  "topic": "4",
+  "said": "When was my latest statement generated, and was the previous bill fully paid?",
+  "expect": "detail/cc_statement"
+ },
+ {
+  "topic": "4",
+  "said": "मेरा latest statement कब generate हुआ था और क्या पिछला bill पूरा pay हो गया था?",
+  "expect": "detail/cc_statement"
+ },
+ {
+  "topic": "5",
+  "said": "My debit card payment is getting declined at shops. Are POS transactions disabled?",
+  "expect": "detail/card_status"
+ },
+ {
+  "topic": "5",
+  "said": "दुकान पर मेरा debit card decline हो रहा है। क्या POS transactions बंद हैं?",
+  "expect": "detail/card_status"
+ },
+ {
+  "topic": "5",
+  "said": "Enable online transactions on my debit card. I need to make a payment now.",
+  "expect": "card_controls"
+ },
+ {
+  "topic": "5",
+  "said": "मेरे debit card पर online transactions चालू कर दीजिए। मुझे अभी payment करना है।",
+  "expect": "card_controls"
+ },
+ {
+  "topic": "5",
+  "said": "I only want domestic online transactions enabled, not international transactions.",
+  "expect": "detail/international"
+ },
+ {
+  "topic": "5",
+  "said": "सिर्फ domestic online transactions चालू करने हैं, international नहीं।",
+  "expect": "detail/international"
+ },
+ {
+  "topic": "5",
+  "said": "Disable online and contactless payments, but keep ATM withdrawals active.",
+  "expect": "card_controls"
+ },
+ {
+  "topic": "5",
+  "said": "Online और contactless payments बंद कर दीजिए, लेकिन ATM withdrawal चालू रहने दीजिए।",
+  "expect": "card_controls"
+ },
+ {
+  "topic": "5",
+  "said": "I’m travelling abroad next week. Can I use my debit card internationally?",
+  "expect": "detail/international"
+ },
+ {
+  "topic": "5",
+  "said": "मैं अगले हफ्ते विदेश जा रहा हूँ। क्या मेरा debit card international use के लिए enabled है?",
+  "expect": "detail/international"
+ },
+ {
+  "topic": "5",
+  "said": "My card was retained by an ATM. Please block it.",
+  "expect": "card_block"
+ },
+ {
+  "topic": "5",
+  "said": "मेरा card ATM में फँस गया है। इसे block कर दीजिए।",
+  "expect": "card_block"
+ },
+ {
+  "topic": "5",
+  "said": "I temporarily blocked my card yesterday. Can I enable it again?",
+  "expect": "detail/unblock"
+ },
+ {
+  "topic": "5",
+  "said": "मैंने कल card temporarily block किया था। क्या इसे दोबारा चालू कर सकते हैं?",
+  "expect": "detail/unblock"
+ },
+ {
+  "topic": "5",
+  "said": "Before you disable anything, tell me which transactions are currently enabled.",
+  "expect": "detail/card_status"
+ },
+ {
+  "topic": "5",
+  "said": "कुछ बंद करने से पहले बताइए कि अभी card पर कौन-कौन से transactions enabled हैं।",
+  "expect": "detail/card_status"
+ },
+ {
+  "topic": "5",
+  "said": "I lost my wallet, but I’m not sure whether the card is inside it. Can you temporarily block it?",
+  "expect": "card_block"
+ },
+ {
+  "topic": "5",
+  "said": "मेरा wallet खो गया है, लेकिन पता नहीं card उसमें है या नहीं। क्या इसे temporarily block कर सकते हैं?",
+  "expect": "card_block"
+ },
+ {
+  "topic": "5",
+  "said": "My card was declined twice, but I received only one transaction message. Please check.",
+  "expect": "dispute>disputes"
+ },
+ {
+  "topic": "5",
+  "said": "मेरा card दो बार decline हुआ, लेकिन सिर्फ एक transaction message आया। कृपया check कीजिए।",
+  "expect": "dispute>disputes"
+ },
+ {
+  "topic": "6",
+  "said": "I paid ₹1,250 at a restaurant last night. Was the transaction successful?",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "मैंने कल रात restaurant में ₹1,250 का payment किया था। वह successful हुआ था क्या?",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "I received a message saying money was debited, but the merchant says payment failed.",
+  "expect": "dispute>disputes"
+ },
+ {
+  "topic": "6",
+  "said": "पैसे debit होने का message आया है, लेकिन merchant बोल रहा है payment fail हो गया।",
+  "expect": "dispute>disputes"
+ },
+ {
+  "topic": "6",
+  "said": "I transferred ₹10,000 this morning. Has the other person received it?",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "मैंने आज सुबह ₹10,000 transfer किए थे। सामने वाले को मिले या नहीं?",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "Show me all transactions above ₹5,000 from the last seven days.",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "पिछले सात दिनों में ₹5,000 से ज्यादा के सभी transactions बताइए।",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "What was that ₹799 debit from yesterday? I don’t remember making it.",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "कल ₹799 किस चीज के कटे थे? मुझे यह transaction याद नहीं है।",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "Was my salary credited this month? If yes, on which date?",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "क्या इस महीने मेरी salary credit हुई है? हुई है तो किस तारीख को?",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "I was supposed to receive a refund from an online shopping website. Has it arrived?",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "Online shopping का refund आना था। क्या वह account में आ गया है?",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "Was any money credited from Rajesh today?",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "क्या आज Rajesh के नाम से कोई पैसा credit हुआ है?",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "How much did I spend through UPI this week?",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "मैंने इस हफ्ते UPI से कुल कितना खर्च किया है?",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "Tell me my last transaction. Actually, only tell me the last debit transaction.",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "मेरा last transaction बताइए। नहीं, सिर्फ last debit transaction बताइए।",
+  "expect": "txn_history/find"
+ },
+ {
+  "topic": "6",
+  "said": "I think I was charged twice for the same purchase. Can you check?",
+  "expect": "dispute>disputes"
+ },
+ {
+  "topic": "6",
+  "said": "मुझे लगता है एक ही purchase के पैसे दो बार कटे हैं। आप check कर सकते हैं?",
+  "expect": "dispute>disputes"
+ },
+ {
+  "topic": "6",
+  "said": "The ATM did not dispense cash, but ₹10,000 was debited from my account.",
+  "expect": "dispute>disputes"
+ },
+ {
+  "topic": "6",
+  "said": "ATM से cash नहीं निकला, लेकिन account से ₹10,000 debit हो गए।",
+  "expect": "dispute>disputes"
+ },
+ {
+  "topic": "7",
+  "said": "Give me a quick summary of all the products I have with the bank.",
+  "expect": "summary"
+ },
+ {
+  "topic": "7",
+  "said": "Bank में मेरे जितने भी products हैं, उनका एक छोटा सा summary बता दीजिए।",
+  "expect": "summary"
+ },
+ {
+  "topic": "7",
+  "said": "How much money do I have across my savings accounts and FDs?",
+  "expect": "detail/totals"
+ },
+ {
+  "topic": "7",
+  "said": "मेरे savings accounts और FDs में कुल मिलाकर कितना पैसा है?",
+  "expect": "detail/totals"
+ },
+ {
+  "topic": "7",
+  "said": "Tell me my total deposits and total outstanding loans separately.",
+  "expect": "detail/totals"
+ },
+ {
+  "topic": "7",
+  "said": "मेरे total deposits और total outstanding loans अलग-अलग बताइए।",
+  "expect": "detail/totals"
+ },
+ {
+  "topic": "7",
+  "said": "Do I have any inactive account, card, FD, or loan that I may have forgotten about?",
+  "expect": "detail/inactive"
+ },
+ {
+  "topic": "7",
+  "said": "क्या मेरा कोई पुराना account, card, FD या loan है जो inactive है और शायद मुझे याद नहीं?",
+  "expect": "detail/inactive"
+ },
+ {
+  "topic": "7",
+  "said": "Which of my accounts has the highest balance, and which loan has the highest outstanding amount?",
+  "expect": "detail/highest"
+ },
+ {
+  "topic": "7",
+  "said": "मेरे किस account में सबसे ज्यादा balance है और किस loan का outstanding सबसे ज्यादा है?",
+  "expect": "detail/highest"
+ },
+ {
+  "topic": "7",
+  "said": "Do I have any payment, EMI, card bill, or FD maturity coming up in the next seven days?",
+  "expect": "detail/upcoming"
+ },
+ {
+  "topic": "7",
+  "said": "अगले सात दिनों में मेरी कोई EMI, card payment या FD maturity आने वाली है क्या?",
+  "expect": "detail/upcoming"
+ },
+ {
+  "topic": "7",
+  "said": "Give me a quick financial summary, but don’t read out complete account or card numbers.",
+  "expect": "summary"
+ },
+ {
+  "topic": "7",
+  "said": "मेरा एक quick financial summary दीजिए, लेकिन पूरे account या card numbers मत बोलिए।",
+  "expect": "summary"
+ },
+ {
+  "topic": "8",
+  "said": "I’m opening my first bank account and cannot maintain a monthly balance. Which account would suit me?",
+  "expect": "kb",
+  "file": "Zero balance savings account"
+ },
+ {
+  "topic": "8",
+  "said": "मैं पहली बार bank account खोल रहा हूँ और monthly balance maintain नहीं कर सकता। मेरे लिए कौन सा account सही रहेगा?",
+  "expect": "kb",
+  "file": "Zero balance savings account"
+ },
+ {
+  "topic": "8",
+  "said": "I receive a salary of around ₹40,000 per month. Which savings or salary account is suitable for me?",
+  "expect": "kb",
+  "file": "Choosing a savings or salary account"
+ },
+ {
+  "topic": "8",
+  "said": "मेरी salary करीब ₹40,000 महीने की है। मेरे लिए कौन सा savings या salary account suitable रहेगा?",
+  "expect": "kb",
+  "file": "Choosing a savings or salary account"
+ },
+ {
+  "topic": "8",
+  "said": "I want to keep ₹5 lakh safely for one year. What deposit options are available?",
+  "expect": "kb/rate"
+ },
+ {
+  "topic": "8",
+  "said": "मुझे ₹5 लाख एक साल के लिए सुरक्षित रखने हैं। कौन से deposit options available हैं?",
+  "expect": "kb/rate"
+ },
+ {
+  "topic": "8",
+  "said": "I may need the money before maturity. Which FD option gives me more flexibility?",
+  "expect": "kb",
+  "file": "Money from a fixed deposit without closing it"
+ },
+ {
+  "topic": "8",
+  "said": "मुझे maturity से पहले पैसे की जरूरत पड़ सकती है। कौन सी FD ज्यादा flexible रहेगी?",
+  "expect": "kb",
+  "file": "Money from a fixed deposit without closing it"
+ },
+ {
+  "topic": "8",
+  "said": "I travel by air four or five times a year. Which card offers lounge access without very high charges?",
+  "expect": "kb",
+  "file": "Cards with airport lounge access"
+ },
+ {
+  "topic": "8",
+  "said": "मैं साल में चार-पाँच बार flight से travel करता हूँ। कम charges में lounge access वाला कौन सा card है?",
+  "expect": "kb",
+  "file": "Cards with airport lounge access"
+ },
+ {
+  "topic": "8",
+  "said": "I frequently shop online. Which card offers benefits for online purchases?",
+  "expect": "kb",
+  "file": "Cards for online shopping and cashback"
+ },
+ {
+  "topic": "8",
+  "said": "मैं online shopping ज्यादा करता हूँ। उसके लिए कौन सा card बेहतर benefits देता है?",
+  "expect": "kb",
+  "file": "Cards for online shopping and cashback"
+ },
+ {
+  "topic": "8",
+  "said": "I need a personal loan of ₹3 lakh. What interest rate, processing fee, and documents would be required?",
+  "expect": "kb",
+  "file": "Personal loan"
+ },
+ {
+  "topic": "8",
+  "said": "मुझे ₹3 लाख का personal loan चाहिए। Interest rate, processing fee और required documents क्या होंगे?",
+  "expect": "kb",
+  "file": "Personal loan"
+ },
+ {
+  "topic": "8",
+  "said": "Is this interest rate fixed for everyone, or will my actual rate depend on my profile?",
+  "expect": "kb",
+  "file": "Does the rate depend on me"
+ },
+ {
+  "topic": "8",
+  "said": "क्या यह interest rate सभी के लिए fixed है, या मेरा actual rate मेरी profile पर depend करेगा?",
+  "expect": "kb",
+  "file": "Does the rate depend on me"
+ }
+]

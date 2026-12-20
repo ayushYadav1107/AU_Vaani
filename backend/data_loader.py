@@ -9,6 +9,7 @@ The Excel column names in the real file may differ from what this loader guesses
 and adjust COLUMN_HINTS below if a field isn't picked up.
 """
 import json
+import os
 import re
 import sys
 from datetime import date, datetime
@@ -66,7 +67,7 @@ def _num(v):
     if v is None or v == "":
         return None
     try:
-        return float(str(v).replace(",", "").replace("₹", "").strip())
+        return float(str(v).replace(",", "").replace("₹", "").replace("%", "").strip())
     except ValueError:
         return None
 
@@ -101,7 +102,7 @@ def map_columns(headers):
     # Savings accounts: headers mentioning an index 1-3 plus number/type/balance.
     accounts = {}
     for idx, h in enumerate(normed):
-        m = re.search(r"(?:sa|acc|account|savings)\D*([123])\b|([123])\s*(?:st|nd|rd)?\s*(?:sa|acc|account)", h)
+        m = re.search(r"(?:sa|acc|account|savings|balance)\D*([123])\b|([123])\s*(?:st|nd|rd)?\s*(?:sa|acc|account)", h)
         if not m:
             continue
         n = int(m.group(1) or m.group(2))
@@ -110,7 +111,7 @@ def map_columns(headers):
             slot["type"] = idx
         elif "bal" in h:
             slot["balance"] = idx
-        elif "no" in h.split() or "num" in h or "number" in h:
+        elif "number" not in slot:  # "Savings Acct 1", "SA1 No", "Account 1 Number"
             slot["number"] = idx
     return mapping, accounts
 
@@ -131,6 +132,11 @@ def load_excel(path):
     def g(row, field):
         i = mapping.get(field)
         return row[i] if i is not None and i < len(row) else None
+
+    cards = {}  # account type -> debit card, from the mapping sheet
+    map_name = next((v for k, v in sheet_names.items() if "mapping" in k), None)
+    if map_name:
+        cards = {str(r[0]).strip().lower(): str(r[1]).strip() for r in list(wb[map_name].iter_rows(values_only=True))[1:] if r[0] and r[1]}
 
     customers = []
     for row in data:
@@ -153,7 +159,7 @@ def load_excel(path):
             loan = {"balance": _num(g(row, "loan_balance")) or 0.0, "emi": _num(g(row, "emi")),
                     "emis_paid": int(_num(g(row, "emis_paid")) or 0), "emis_left": int(_num(g(row, "emis_left")) or 0),
                     "due_date": _to_date(g(row, "emi_due"))}
-        debit = {"last4": _last4(g(row, "dc_last4")) or "0000", "type": "Debit Card", "status": "Active",
+        debit = {"last4": _last4(g(row, "dc_last4")) or "0000", "type": cards.get(accounts[0]["type"].lower(), "Debit Card") if accounts else "Debit Card", "status": "Active",
                  "ecom": _status(g(row, "dc_ecom")), "pos": _status(g(row, "dc_pos")), "atm": _status(g(row, "dc_atm"))}
         credit = None
         if _last4(g(row, "cc_last4")):
@@ -187,6 +193,8 @@ def load_excel(path):
 
 
 def find_excel():
+    if os.environ.get("DATA_SOURCE", "").lower() == "synthetic":  # tests and the benchmark need customers that don't change
+        return None
     for p in sorted(DATA_DIR.glob("*.xlsx")):
         n = p.name.lower()
         if "dummy" in n or "voice" in n or "customer" in n:
@@ -194,9 +202,9 @@ def find_excel():
     return None
 
 
-def load():
+def load(synthetic=False):
     """Returns (customers, transactions, source_label)."""
-    xl = find_excel()
+    xl = None if synthetic else find_excel()
     if xl:
         try:
             c, t = load_excel(xl)

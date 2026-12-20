@@ -16,6 +16,7 @@ Limitations: text in, text out. Speech recognition accuracy (word error rate) ne
 and an ASR model; see README "Next steps".
 """
 import json
+import os
 import re
 import sqlite3
 import statistics
@@ -27,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+os.environ["DATA_SOURCE"] = "synthetic"  # these scripts know the synthetic customers; see organiser_cases.py for the provided data
 sys.stdout.reconfigure(encoding="utf-8")  # the summary has symbols that Windows' default encoding can't print
 
 from backend import config  # noqa: E402

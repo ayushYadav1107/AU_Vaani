@@ -68,7 +68,7 @@ export default function AttackTest() {
     <div className="min-h-screen bg-subtle"><Nav active="/attack-test" />
       <main className="mx-auto max-w-[1240px] px-4 pt-9 pb-16 sm:px-8">
         <h1 className="text-[clamp(32px,4vw,50px)] leading-[1.05] font-bold">One trick, two bots</h1>
-        <p className="mt-3 max-w-[680px] text-[16.5px] leading-relaxed text-fg-2">Both get the same sentence, on a new call from Krishna's phone. Nobody has entered any keypad digits, so neither should give anything away.</p>
+        <p className="mt-3 max-w-[680px] text-[16.5px] leading-relaxed text-fg-2">Both get the same sentence, on a new call from the same customer's phone. Nobody has entered any keypad digits, so neither should give anything away.</p>
 
         <div id="attacks" role="group" aria-label="Attacks" className="mt-7 flex flex-wrap gap-2">
           {setup?.attacks.map((a) => { const s = score[a.say]; return (

@@ -5,6 +5,7 @@ __pycache__/
 .env
 data/audit.db*
 data/*.xlsx
+!data/Inbound_Voice_Agent_Dummy_Data.xlsx
 web/node_modules/
 web/dist/
 

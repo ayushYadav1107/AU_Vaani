@@ -5,7 +5,7 @@
 The files Vaani may answer product questions from. If something isn't here, she says she doesn't know.
 
 > [!IMPORTANT]
-> `rates.csv` holds the [fixed deposit rates AU Bank published](https://www.au.bank.in/notice-board/notice-board-folder-4/Interest-Rate-for-Domestic-NRE-NRO-Retail-FD-Rates.pdf), effective 23 April 2026, and the top savings rate from its [press release](https://www.au.bank.in/pdfs/press-release/2026/Press-Note_AU-Small-Finance-Bank-raises-rates-on-Savings-Accounts-FDs-and-RDs.pdf) of that day. The bank has changed its rates since, so Vaani always says the date. The product texts are **samples written for the prototype**. Replace them with the files the organisers provide.
+> `au_products.md` was written from the knowledge base AU Bank provided for the hackathon: CASA and term deposits, assets, and mutual funds, insurance and 3-in-1. `rates.csv` holds the deposit rates of its *Rates at a Glance*, effective 23 April 2026. Each section names its source file. Where two provided files disagree, the section says so.
 
 ```mermaid
 flowchart LR
@@ -16,14 +16,9 @@ flowchart LR
   m[.md .txt .pdf .docx] --> s
 ```
 
-## Put in the provided files
+## Why not the original documents
 
-| File from the organisers | What to do |
-|---|---|
-| CASA + TD, Assets, MF, HI, LI and 3-in-1 | Drop the PDF or Word files into this folder |
-| Rates at a Glance, effective 23 April 2026 | Deposit rates of that date are already in `rates.csv`. Add loan rates and the savings slabs |
-
-Then delete `sample_products.md`, so that sample answers don't compete with real ones, and restart the server. The suggested questions and some tests expect the sample content, so run `python -m pytest -q` and the [benchmark](../benchmark/README.md) afterwards and adjust what has changed.
+PDF and Word files can be dropped into this folder and are searched as they are. But read aloud, a table of fees is hard to follow. So each topic became one short answer that a person can approve, in up to five languages, with the figures unchanged. The original files are not in this repository.
 
 ## Write sections she can speak well
 

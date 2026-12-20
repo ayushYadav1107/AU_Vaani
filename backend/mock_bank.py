@@ -19,14 +19,15 @@ class ServiceUnavailable(Exception):
 
 
 class MockBank:
-    def __init__(self, latency=True):
+    def __init__(self, latency=True, synthetic=False):
+        self.synthetic = synthetic  # ignore a provided Excel file
         self._lock = threading.Lock()
         self.latency = latency
         self.outage = False
         self.reset()
 
     def reset(self):
-        customers, transactions, source = data_loader.load()
+        customers, transactions, source = data_loader.load(self.synthetic)
         with self._lock:
             self.source = source
             self._customers = {c["cif"]: copy.deepcopy(c) for c in customers}
@@ -72,6 +73,10 @@ class MockBank:
                   lambda c: len(c["accounts"]) == 3, lambda c: c["fd"] and not c["loan"],
                   lambda c: not c["credit_card"] and c["loan"]]
         pool = list(self._customers.values())
+        if self.source.startswith("Excel"):  # first a customer whose ID digits aren't also an account's, and whose dates lie ahead
+            now = date.today().isoformat()
+            wanted.insert(0, lambda c: c["credit_card"] and c["loan"] and c["fd"] and len(c["accounts"]) > 1 and c["cif"][-4:] not in [a["number"][-4:] for a in c["accounts"]]
+                          and min(c["fd"]["maturity_date"], c["loan"]["due_date"], c["credit_card"]["due_date"]) > now)
         for rule in wanted:
             for c in pool:
                 if c["cif"] not in seen and rule(c):
@@ -118,7 +123,8 @@ class MockBank:
         acc = next((a for a in self._customers[cif]["accounts"] if a["number"].endswith(account_last4)), None)
         if not acc:
             return []
-        return [{k: t[k] for k in ("date", "description", "type", "amount")} for t in self._tx.get(acc["number"], [])[:n]]
+        past = [t for t in self._tx.get(acc["number"], []) if (t["date"] or "") <= date.today().isoformat()]  # the provided file also has later dates
+        return [{k: t[k] for k in ("date", "description", "type", "amount")} for t in past[:n]]
 
     def summary(self, cif):
         self._wait()

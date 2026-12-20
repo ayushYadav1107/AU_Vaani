@@ -91,6 +91,30 @@ This is one run on a small set written by the team, so expect a lower score with
 python -m benchmark.intent_eval --llm     # needs a key in .env
 ```
 
+## The organisers' test cases
+
+AU Bank provided 79 single questions in English and Hindi, 158 in all, and eight longer conversations. They run on the provided customer data:
+
+```bash
+python -m benchmark.organiser_cases
+```
+
+| Kind of question | Asked | As expected |
+|---|---|---|
+| Savings account | 20 | 20 |
+| Fixed deposit | 20 | 20 |
+| Loan | 20 | 20 |
+| Credit card | 24 | 24 |
+| Debit card controls | 20 | 20 |
+| Transactions | 24 | 24 |
+| Summary | 14 | 14 |
+| Products | 16 | 16 |
+| **All** | **158** | **158** |
+
+**Read this score with care.** These questions were used to improve Vaani, and the team decided what a good answer is. So it shows that she handles them, not how she does on questions she has never seen. The [new sentences](#100-sentences-how-far-do-the-rules-reach) above are the fairer measure.
+
+Many questions ask for something the provided data doesn't contain, such as a foreclosure amount, the lounge visits left or why an EMI failed. A good answer is then what she can see, a plain "I can't see that here", and the right team. The eight conversations are tests in `tests/test_organisers.py`.
+
 <!-- attack:start -->
 ## The same attack on two bots
 
@@ -151,4 +175,4 @@ These are backend times. With the microphone, the call page also shows the time 
 - **Speech recognition.** Everything here is text. Accents, background noise and phone audio are untested.
 - **Real callers.** The team wrote every sentence, and the sets are small.
 - **Load.** One call at a time, in one process.
-- **Real content.** Product texts are samples. Only the deposit rates are the bank's own, from 23 April 2026.
+- **Real content.** The calls above use synthetic customers. The [official questions](#the-organisers-test-cases) use the data AU Bank provided.

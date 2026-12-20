@@ -36,6 +36,7 @@ flowchart TB
 | `audit.py` | Calls and events in SQLite, dashboard totals | [Data and storage](../docs/guide/data-storage.md) |
 | `responses.py` | Every sentence Vaani says, in five languages | [Adding a language](../docs/guide/extending.md#adding-a-language) |
 | `gujarati.py`, `rajasthani.py` | All replies and words of one language in one file, easy to review | [Adding a language](../docs/guide/extending.md#adding-a-language) |
+| `details.py` | Specific questions about the caller's own products, and finding a transaction | [Understanding the caller](../docs/guide/understanding.md) |
 | `desk.py` | What an agent sees after a transfer, and the next steps | [The agent desk](../docs/guide/using-the-app.md#the-agent-desk) |
 | `compare.py` | The plain LLM bot of the attack test, and the code that judges both | [The attack test](../benchmark/README.md#the-same-attack-on-two-bots) |
 | `config.py` | Settings and their defaults | [Configuration](../docs/guide/configuration.md#settings) |

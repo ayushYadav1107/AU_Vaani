@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { btn, cx } from "./ui";
 
 const STEPS = [
-  { sel: "#callers", title: "Choose who is calling", body: "Each person is a made-up customer with their own accounts, loans and cards. Krishna has one of everything, so start there. Try \"Unknown number\" later." },
+  { sel: "#callers", title: "Choose who is calling", body: "Each person is a made-up customer with their own accounts, loans and cards. Amit has one of everything, so start there. Try \"Unknown number\" later." },
   { sel: "#callBtn", title: "Start the call", body: "Vaani greets you in the language you last used. You can also skip this: click any suggested question and the call starts by itself." },
   { sel: "#composer", title: "Talk, type or use the keypad", body: "Click the microphone to speak (Chrome or Edge), or type. When Vaani needs to verify you, the keypad opens here. The digits she wants are shown under the caller list." },
   { sel: "#flow", title: "See how she reached the answer", body: "After every sentence this strip shows what she understood, whether the control layer allowed it, and which bank call or file the answer came from." },

@@ -30,6 +30,7 @@ Safety flags are found by rules before any model is consulted. Digits are replac
 | `card_block` | Block a card | yes, plus a yes before acting |
 | `card_controls` | Turn card uses on or off | yes, plus a yes before acting |
 | `kb` | Product, rate or policy question | no |
+| `detail` | A specific question, such as "will my FD renew?" or "are shop payments off?" | yes |
 | `dispute` | Fraud, wrong debit, complaint | no, goes to a person |
 | `human_agent` | Wants a person | no |
 | `repeat`, `slower`, `faster`, `hold`, `language` | About the conversation: again, slower, another language | no |

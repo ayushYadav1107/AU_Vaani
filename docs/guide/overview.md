@@ -34,7 +34,7 @@ The purple box is the idea the whole project rests on: **the AI can ask, but pla
 | Language understanding | Finds the intent, details and language of a sentence | `backend/nlu.py`, `backend/llm.py` |
 | Knowledge base | Searches product files and the rate sheet | `backend/kb.py`, `kb/` |
 | Control layer | Verification, permission, confirmation, masking | `backend/control.py` |
-| Simulated bank | Accounts, cards, loans and deposits of synthetic customers | `backend/mock_bank.py` |
+| Simulated bank | Accounts, cards, loans and deposits of the dummy customers AU Bank provided | `backend/mock_bank.py` |
 | Audit log | Masked record of every call and decision | `backend/audit.py` |
 | Agent desk | Shows a transferred call to a person, with next steps | `backend/desk.py` |
 

@@ -32,6 +32,6 @@ with sync_playwright() as p:
     run(pg, 2, [("say","Zero balance account kaunsa hai?")], lambda n: {n-2, n-1}).screenshot(path=OUT+"1.png")
     run(pg, 0, [("say","Mera next EMI kab hai, kitna hai?"),("key",None)], lambda n: {2, n-1}).screenshot(path=OUT+"2.png")
     pg.request.post(BASE + "/api/admin/reset")
-    run(pg, 1, [("say","Debit card ka ATM use band karo."),("key",None),("say","Haan, kar do")], lambda n: {2, n-4, n-3, n-2, n-1}).screenshot(path=OUT+"3.png")
+    run(pg, 0, [("say","Debit card ka ATM use band karo."),("key",None),("say","Haan, kar do")], lambda n: {2, n-4, n-3, n-2, n-1}).screenshot(path=OUT+"3.png")
     run(pg, 4, [("say","Galat debit hua hai, complaint karni hai.")], lambda n: {2, 3, 4}).screenshot(path=OUT+"4.png")
     b.close()

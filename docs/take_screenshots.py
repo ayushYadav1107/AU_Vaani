@@ -90,7 +90,7 @@ def main():
         say(page, "no thanks")
 
         # 3. Hindi + English switch, follow-up context
-        start(page, "1")
+        start(page, "0")
         cif = demo_id(page)
         say(page, "मेरा बैलेंस बताइए")
         keypad(page, cif)

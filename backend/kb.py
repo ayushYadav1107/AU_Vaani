@@ -42,6 +42,7 @@ SYNONYMS.update(GUJARATI)
 SYNONYMS.update(RAJASTHANI)
 YEAR = re.compile(r"y(ea)?r|saal|sal|baras|साल|वर्ष|बरस|વર્ષ")
 TENURE = re.compile(r"(?<!\S)(\d+(?:\.\d+)?|" + "|".join(sorted(NUMWORD, key=len, reverse=True)) + r")\s*(years?|yrs?|saal|sal|baras|months?|mahin[aeo]|साल|वर्ष|बरस|महीन\S*|વર્ષ\S*|મહિન\S*)")
+NOT_OURS = re.compile(r"crypto|bitcoin|क्रिप्टो|ક્રિપ્ટો|बिटकॉइन|\bnft\b", re.I)
 SENIOR = re.compile(r"senior|bujurg|वरिष्ठ|सीनियर|बुज़ुर्ग|બુઝુર્ગ|વરિષ્ઠ|સિનિયર")
 TOKEN = re.compile(r"[a-z0-9]+|[ऀ-ॿ]+|[઀-૿]+")
 
@@ -139,6 +140,8 @@ class KnowledgeBase:
         self.tf = [Counter(d) for d in self.docs]
 
     def search(self, query, k=3, k1=1.4, b=0.75):
+        if NOT_OURS.search(query):  # words like "trading" or "penalty" would still match something
+            return []
         q = tokens(query)
         scores = []
         for i, tf in enumerate(self.tf):

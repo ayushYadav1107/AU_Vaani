@@ -6,6 +6,7 @@ Three checks, each run with one command. They also run on every push through Git
 python -m pytest -q                 # rules, safety, suggested questions
 python -m benchmark.run_benchmark   # 56 complete calls
 python -m benchmark.intent_eval     # 100 labelled sentences
+python -m benchmark.organiser_cases # the organisers' 158 questions
 ```
 
 ## 56 complete calls
