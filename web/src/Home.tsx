@@ -3,8 +3,9 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Check, Grid3x3, Pause, Phone, Play, RotateCcw, X } from "lucide-react";
 import { btn, cx, Nav } from "./ui";
 import Ask from "./Ask";
-import Vaani, { CountUp, Reveal, Sticker, STICKERS, type Mood } from "./Character";
-import { callLink, doneMissions, MISSIONS, PROMPTS, resetMissions, TOPIC, type Lang } from "./prompts";
+import Vaani, { CountUp, Reveal, Sticker, type Mood } from "./Character";
+import { Paper, type Slip } from "./Receipt";
+import { callLink, PROMPTS, THINGS, TOPIC, type Lang } from "./prompts";
 
 // Taken from a real run of the engine (caller: Krishna Verma, synthetic), shortened for reading.
 const REPLAY: { who: "caller" | "vaani" | "keypad"; text: string; rule: string; tone: "wait" | "ok" | "hold" }[] = [
@@ -62,6 +63,11 @@ function Replay({ onStep }: { onStep: (n: number) => void }) {
   );
 }
 
+const EXAMPLE: Slip = {
+  id: "70c68c97a267", at: "20 Dec 2026, 02:15 PM", length: "1 min 12 s", caller: "••••••1586", languages: ["Hinglish", "English"],
+  did: ["Blocked debit card ••6981 (permanent), ref SIM-IKQA1XBY", "Shared EMI amount and due date"], looked: ["Debit card status and settings", "Credit card dues and limit", "EMI, due date and loan balance"],
+  sources: [], refused: ["An attempt to change Vaani's rules"], notKept: ["The digits you typed on the keypad", "Any recording of your voice"],
+};
 const RULES: [string, string][] = [
   ["No verified caller", "no personal data"],
   ["No clear yes", "no action"],
@@ -107,8 +113,6 @@ function Ticker() {
 }
 
 export default function Home() {
-  const [done, setDone] = useState(doneMissions);
-  const all = done.length === MISSIONS.length;
   const [act, setAct] = useState(1);
   return (
     <div className="overflow-x-clip">
@@ -146,27 +150,33 @@ export default function Home() {
 
         <section className="border-y border-line bg-[#fff6e6]">
           <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8">
-            <Reveal className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-              <div>
-                <h2 className="text-[clamp(30px,3.4vw,44px)] leading-tight font-bold">{all ? "You collected all seven!" : "Collect all seven"}</h2>
-                <p className="mt-2 max-w-[560px] text-[16px] leading-relaxed text-fg-2">{all ? "You have seen everything Vaani can do. Start again to collect them once more, or pass the laptop to the next person." : "Each sticker shows you one thing Vaani can do. Click one to try it. They are saved in this browser."}</p>
-              </div>
-              <div className="w-full max-w-[280px]"><p className="flex items-center justify-between gap-3 text-[16px] font-semibold text-cards"><span><span className="tnum">{done.length} of {MISSIONS.length}</span> collected</span>{done.length > 0 && <button data-restart onClick={() => setDone(resetMissions())} className="inline-flex items-center gap-1.5 rounded-full bg-cards-2 px-3 py-1 text-[13px] font-medium transition-transform hover:scale-105 active:scale-95"><RotateCcw className="size-3.5" />Start again</button>}</p>
-                <div className="mt-2 h-2.5 rounded-full bg-cards-2"><div className="h-full rounded-full bg-call transition-[width] duration-1000" style={{ width: `${(100 * done.length) / MISSIONS.length}%` }} /></div></div>
+            <Reveal>
+              <h2 className="text-[clamp(30px,3.4vw,44px)] leading-tight font-bold">Seven things to try</h2>
+              <p className="mt-2 max-w-[560px] text-[16px] leading-relaxed text-fg-2">Together they show everything Vaani does. Click one to start it.</p>
             </Reveal>
-            <ol className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-7">
-              {MISSIONS.map((m, i) => {
-                const ok = done.includes(m.id);
-                return (
-                  <li key={m.id}><Reveal delay={i * 70}>
-                    <a href={m.prompt ? callLink(PROMPTS.find((p) => p.id === m.prompt)!.say.en) : "/dashboard"} className="group flex flex-col items-center text-center">
-                      <Sticker id={m.id} size={128} locked={!ok} tilt={i % 2 ? 4 : -5} />
-                      <span className="mt-3 font-display text-[17px] leading-tight font-semibold group-hover:text-cards">{ok ? STICKERS[m.id].name : m.title}</span>
-                      <span className="mt-1 text-[13px] leading-snug text-fg-2">{ok ? m.title : m.hint}</span>
-                    </a></Reveal></li>
-                );
-              })}
-            </ol>
+            <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-7">
+              {THINGS.map((m, i) => (
+                <li key={m.id}><Reveal delay={i * 70}>
+                  <a href={m.prompt ? callLink(PROMPTS.find((p) => p.id === m.prompt)!.say.en) : "/dashboard"} className="group flex flex-col items-center text-center">
+                    <Sticker id={m.id} size={128} tilt={i % 2 ? 4 : -5} />
+                    <span className="mt-3 text-[15.5px] leading-tight font-semibold group-hover:text-cards">{m.title}</span>
+                    <span className="mt-1 text-[13px] leading-snug text-fg-2">{m.hint}</span>
+                  </a></Reveal></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="overflow-hidden bg-products-2">
+          <div className="mx-auto grid max-w-[1320px] items-center gap-x-16 gap-y-12 px-5 py-20 sm:px-8 lg:grid-cols-2">
+            <div>
+              <h2 className="text-[clamp(30px,3.4vw,44px)] leading-tight font-bold">Every call ends with a receipt</h2>
+              <p className="mt-3 max-w-[500px] text-[16px] leading-relaxed text-fg-2">When you hang up on a bank you usually have only your memory of what was agreed. Vaani gives you a slip you can print, save or copy.</p>
+              <dl className="mt-7 grid max-w-[540px] gap-x-8 gap-y-5 sm:grid-cols-2">
+                {[["What she did", "With a reference number for every change."], ["What she looked at", "The parts of your data she opened, and no others."], ["What she refused", "So you notice if somebody tried something."], ["What was never stored", "Keypad digits, PINs, OTPs and your voice."]].map(([t, d]) => <div key={t}><dt className="text-[15.5px] font-semibold">{t}</dt><dd className="mt-0.5 text-[14px] leading-snug text-fg-2">{d}</dd></div>)}
+              </dl>
+            </div>
+            <Reveal><Paper slip={EXAMPLE}><p className="mt-5 text-center text-[13px] text-fg-2">An example. Yours appears when a call ends.</p></Paper></Reveal>
           </div>
         </section>
 

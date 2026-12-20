@@ -13,5 +13,5 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
-      # Optional LLM fallback: add LLM_PROVIDER=openai and OPENAI_API_KEY in the Render dashboard
+      # Optional LLM fallback: add LLM_PROVIDER=groq and GROQ_API_KEY (or openai) in the Render dashboard
       # (Environment tab), never in this file.

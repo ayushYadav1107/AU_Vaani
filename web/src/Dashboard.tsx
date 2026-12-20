@@ -1,11 +1,11 @@
 // Audit & analytics: every call leaves a masked, explainable record.
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronRight, Download, PlayCircle, Search, X } from "lucide-react";
+import { ChevronRight, CircleCheckBig, Clock3, Download, FileCheck2, MessagesSquare, PlayCircle, Search, Timer, X, type LucideIcon } from "lucide-react";
 import { api, btn, cx, INTENT, intentName, LANG, Segmented, Shell, Status, type Tone } from "./ui";
 import { CallsOverTime, ReplyTime } from "./charts";
+import { Feed, Flow, Friction, Ring, SafetyChecks, Split, Unanswered } from "./panels";
 import { runSampleCalls, SAMPLE_COUNT } from "./sample";
-import { completeMissions, doneMissions, MISSIONS } from "./prompts";
-import Vaani, { CountUp, StickerToast } from "./Character";
+import Vaani, { CountUp, type Mood } from "./Character";
 
 const REASON: Record<string, string> = {
   caller_asked: "Caller asked for a person", sensitive_request: "Dispute, fraud or complaint", frustration: "Frustration detected",
@@ -25,6 +25,20 @@ function when(ts: number) {
 const duration = (c: any) => { const s = Math.round((c.ended_at ?? c.started_at) - c.started_at); return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`; };
 const SMALL_TALK = ["affirm", "deny", "greet", "goodbye"];
 const FILTERS = ["All", "Resolved", "Transferred"] as const;
+const PERIODS: [string, string][] = [["all", "All time"], ["week", "7 days"], ["day", "24 hours"]];
+const SECONDS: Record<string, number> = { week: 7 * 86400, day: 86400 };
+
+/** The most useful thing to know right now, in one sentence each. Only says what the numbers show. */
+function headline(s: any): [string, string] {
+  const n = s.total_calls;
+  if (!n) return ["Waiting for the first finished conversation", "It appears here as soon as a call ends."];
+  const [top, second] = Object.entries<number>(s.escalation_reasons), [most, next] = s.journeys, bits: string[] = [];
+  // "most" needs a clear leader, not one call or a tie
+  if (top && top[1] > 1 && top[1] > (second?.[1] ?? 0)) bits.push(`Most calls handed to a person: ${(REASON[top[0]] ?? top[0]).toLowerCase()} (${top[1]}).`);
+  if (most && most.calls > 1 && most.calls > (next?.calls ?? 0)) bits.push(`Asked for most: ${(INTENT[most.intent] ?? most.intent).toLowerCase()} (${most.calls}).`);
+  if (s.unanswered.length) bits.push(`${s.unanswered.length === 8 ? "At least 8" : s.unanswered.length} sentence${s.unanswered.length === 1 ? "" : "s"} she couldn't answer.`);
+  return [`${s.resolved_by_vaani} of ${n} caller${n === 1 ? "" : "s"} got what they needed without a person`, bits.join(" ")];
+}
 
 function provenance(e: any) {  // how each decision was made, so the trail is explainable
   const d = e.detail || {};
@@ -42,24 +56,25 @@ export default function Dashboard() {
   const [detail, setDetail] = useState<any>(null);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const [q, setQ] = useState("");
-  const [sticker, setSticker] = useState<string | null>(null);
   const [view, setView] = useState<"talk" | "all">("talk");
+  const [period, setPeriod] = useState("all");
   const [sample, setSample] = useState<string | null>(null);
   const refreshRef = useRef<() => void>(() => {});
 
   useEffect(() => {
-    const refresh = () => Promise.all([api("/api/stats"), api("/api/calls")])
-      .then(([st, c]) => { setS(st); setCalls(c); setOk(true); setUpdated(new Date().toLocaleTimeString()); })
+    const since = () => (SECONDS[period] ? Math.floor(Date.now() / 1000 - SECONDS[period]) : 0);
+    const refresh = () => Promise.all([api(`/api/stats${since() ? `?since=${since()}` : ""}`), api<any[]>("/api/calls")])
+      .then(([st, c]) => { setS(st); setCalls(c.filter((x) => x.started_at >= since())); setOk(true); setUpdated(new Date().toLocaleTimeString()); })
       .catch(() => setOk(false));
     document.title = "Dashboard · AU Vaani";
     refreshRef.current = refresh;
     refresh();
-    setSelected(new URLSearchParams(location.search).get("call"));
-    const id = setInterval(refresh, 5000);
+    const id = setInterval(refresh, 3000);
     return () => clearInterval(id);
-  }, []);
+  }, [period]);
+  useEffect(() => setSelected(new URLSearchParams(location.search).get("call")), []);
 
-  useEffect(() => { if (selected) { api(`/api/calls/${selected}`).then(setDetail).catch(() => setSelected(null)); if (!doneMissions().includes("audit")) { completeMissions(["audit"]); setSticker("audit"); } } }, [selected]);
+  useEffect(() => { if (selected) { api(`/api/calls/${selected}`).then(setDetail).catch(() => setSelected(null)); } }, [selected]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setSelected(null); };
     addEventListener("keydown", onKey);
@@ -69,11 +84,12 @@ export default function Dashboard() {
   // The conversation view keeps the words, the keypad, anything refused and the hand-over.
   const inView = (ev: any) => view === "all" || ["caller", "bot", "dtmf", "escalation", "action"].includes(ev.kind) || ev.status === "blocked";
   const e = s?.effort, a = e?.assumptions;
-  const intents: Record<string, number> = s ? Object.fromEntries(Object.entries<number>(s.intents).filter(([k]) => !SMALL_TALK.includes(k))) : {};
+  const [title, detailLine] = s ? headline(s) : ["Loading…", ""];
+  const mood: Mood = !s || sample ? "thinking" : s.live.length ? "listening" : s.total_calls ? "idle" : "asleep";
   const describe = (c: any) => {
     const langs = JSON.parse(c.languages || "[]").map((l: string) => LANG[l] || l).join(", ");
     const its = [...new Set<string>(JSON.parse(c.intents || "[]").filter((i: string) => !SMALL_TALK.includes(i)))].map((i) => INTENT[i] || i).join(", ");
-    return { langs, its, outcome: (OUTCOME[c.outcome] || [c.outcome])[0], reason: c.escalation_reason ? REASON[c.escalation_reason] || c.escalation_reason : "" };
+    return { langs, its, outcome: c.outcome === "ended" && !c.ended_at ? "Cut off" : (OUTCOME[c.outcome] || [c.outcome])[0], reason: c.escalation_reason ? REASON[c.escalation_reason] || c.escalation_reason : "" };
   };
   const shown = calls.filter((c) => (filter === "All" || c.outcome === filter.toLowerCase())
     && (!q || `${Object.values(describe(c)).join(" ")} ${c.customer_ref || ""} ${c.caller_masked} ${c.call_id}`.toLowerCase().includes(q.toLowerCase())));
@@ -96,11 +112,12 @@ export default function Dashboard() {
   return (
     <Shell active="/dashboard" title="Dashboard" sub="Every call leaves a record. Only masked values are stored."
       actions={<>
-        <span id="updated" className="hidden md:inline"><Status plain tone={ok === null ? "neutral" : ok ? "ok" : "bad"} pulse={!!ok}>{ok === false ? "Server not reachable" : updated ? `Updated ${updated}` : "Connecting…"}</Status></span>
+        <Segmented label="Period" value={period} options={PERIODS} onChange={setPeriod} />
+        <span id="updated" className="hidden xl:inline"><Status plain tone={ok === null ? "neutral" : ok ? "ok" : "bad"} pulse={!!ok}>{ok === false ? "Server not reachable" : updated ? `Updated ${updated}` : "Connecting…"}</Status></span>
         <button id="samples" onClick={addSamples} disabled={sample !== null} className={btn.secondary}><PlayCircle className="size-4" />{sample ?? "Run sample calls"}</button>
       </>}>
-      <main className="scroll-thin flex-1 overflow-auto">
-        <div className="mx-auto max-w-[1360px] px-4 pt-6 pb-16 sm:px-6">
+      <main className="scroll-thin flex-1 overflow-auto bg-subtle">
+        <div className="mx-auto max-w-[1440px] px-4 pt-5 pb-14 sm:px-6">
           {s && calls.length === 0 && (
             <div className="mb-6 flex flex-wrap items-center gap-5 rounded-xl bg-[#fff6e6] px-5 py-4"><Vaani mood={sample ? "thinking" : "asleep"} size={104} />
               <p className="mr-auto max-w-[640px] text-[15px] text-fg"><span className="font-semibold">Nothing here yet.</span> Make a call, or run {SAMPLE_COUNT} scripted ones through the real engine to see what this page looks like in use.</p>
@@ -108,49 +125,52 @@ export default function Dashboard() {
             </div>
           )}
 
-          {/* metrics */}
-          <div aria-busy={!s} className="grid grid-cols-2 overflow-hidden rounded-lg border border-line aria-busy:animate-pulse md:grid-cols-3 xl:grid-cols-6 [&>*]:-mt-px [&>*]:-ml-px [&>*]:border-t [&>*]:border-l [&>*]:border-line">
-            <Metric hue="money" label="Resolved by Vaani" value={s?.total_calls ? `${s.containment_pct}%` : "–"} sub={s ? `of ${s.total_calls} finished call${s.total_calls === 1 ? "" : "s"}` : ""} />
-            <Metric hue="products" label="Calls completed" value={s?.total_calls ?? "–"} />
-            <Metric hue="cards" label="Warm transfers" value={s?.transferred ?? "–"} />
-            <Metric hue="safety" label="Blocked by control layer" value={s?.control_blocks ?? "–"} tone={s?.control_blocks ? "text-bad" : ""} />
-            <Metric hue="people" label="Avg turns per call" value={s?.avg_turns ?? "–"} />
-            <Metric hue="brand" label="Backend time per turn" value={s?.avg_turn_ms ? `${s.avg_turn_ms} ms` : "–"} />
-          </div>
+          {s && (
+            <>
+              <section aria-label="At a glance" className="relative overflow-hidden rounded-2xl bg-ink text-on-ink">
+                <i aria-hidden className="absolute -top-32 left-[30%] block size-[420px] rounded-full bg-[#27173f]" />
+                <div className="relative grid gap-x-8 gap-y-8 p-6 max-lg:grid-cols-1 sm:p-7 lg:grid-cols-[minmax(0,1.05fr)_auto_minmax(0,1.05fr)] lg:items-center">
+                  <div className="flex min-w-0 items-center gap-4"><Vaani mood={mood} size={118} className="max-sm:hidden" /><div className="min-w-0"><p className="font-display text-[25px] leading-[1.15] font-semibold text-balance text-white">{title}</p><p className="mt-2 text-[14px] leading-relaxed text-on-ink-2">{detailLine}</p>
+                    {(s.cut_off > 0 || s.never_spoke > 0) && <p className="mt-2 text-[12.5px] text-on-ink-2">Not counted: {[s.cut_off && `${s.cut_off} cut off`, s.never_spoke && `${s.never_spoke} where nobody spoke`].filter(Boolean).join(", ")}.</p>}</div></div>
+                  <Ring s={s} />
+                  <Feed s={s} onOpen={setSelected} />
+                </div>
+              </section>
 
-          {/* effort */}
-          <Heading title="Agent effort saved" note="Estimate" />
-          <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-line md:grid-cols-5 [&>*]:-mt-px [&>*]:-ml-px [&>*]:border-t [&>*]:border-l [&>*]:border-line">
-            <Metric hue="money" label="Agent minutes saved" value={e ? `${e.agent_minutes_saved_est} min` : "–"} />
-            <Metric hue="products" label="Handled end to end" value={e?.handled_end_to_end ?? "–"} />
-            <Metric hue="cards" label="Actions done and verified" value={e?.actions_completed_and_verified ?? "–"} />
-            <Metric hue="people" label="Answers with a cited source" value={e?.kb_answers_with_citation ?? "–"} />
-            <Metric hue="brand" label="Transfers with summary" value={e?.warm_transfers_with_summary ?? "–"} sub={e ? `${e.transfers_already_verified} already verified` : ""} />
-          </div>
-          {e && (
-            <p className="mt-2.5 text-[12px] leading-relaxed text-fg-3">
-              {e.handled_end_to_end} resolved calls × {a.agent_aht_min} min average handle time + {e.warm_transfers_with_summary} warm transfers × {a.handoff_saved_min} min saved by not re-verifying or re-explaining.
-              Both figures are assumptions; set <code className="font-mono text-fg-2">AGENT_AHT_MIN</code> and <code className="font-mono text-fg-2">HANDOFF_SAVED_MIN</code> to the bank's own.
-            </p>
+              <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+                <Kpi icon={Clock3} hue="money" label="Agent minutes saved" value={e.agent_minutes_saved_est} sub={`Estimate: ${e.handled_end_to_end} × ${a.agent_aht_min} + ${e.warm_transfers_with_summary} × ${a.handoff_saved_min} min`} />
+                <Kpi icon={CircleCheckBig} hue="products" label="Changes made and checked" value={e.actions_completed_and_verified} sub="Read back from the bank" />
+                <Kpi icon={FileCheck2} hue="people" label="Answers with a source" value={e.kb_answers_with_citation} sub="From the bank's files" />
+                <Kpi icon={MessagesSquare} hue="cards" label="Turns per call" value={s.avg_turns} sub="What a caller has to say" />
+                <Kpi icon={Timer} hue="brand" label="Time per reply" value={s.avg_turn_ms ? `${s.avg_turn_ms} ms` : "–"} sub="Backend, with bank delay" />
+              </div>
+
+              <div className="mt-4"><SafetyChecks s={s} /></div>
+
+              <div className="mt-4 grid gap-4 xl:grid-cols-[1.55fr_1fr]">
+                <Panel title="What callers wanted, and how it ended"><Flow journeys={s.journeys} /></Panel>
+                <div className="grid content-start gap-4">
+                  <Panel title="How she understood them" note="Sentences"><Split parts={[["Rules", s.understood_by.rules, "var(--color-s1)"], ["LLM", s.understood_by.llm, "var(--color-s2)"], ["Had to ask again", s.understood_by.asked_again, "var(--color-s3)"]]} /></Panel>
+                  <Panel title="Languages" note="Conversations"><Bars data={s.languages} labels={LANG} /></Panel>
+                  <Panel title="Why a person took over"><Bars data={s.escalation_reasons} labels={REASON} /></Panel>
+                </div>
+              </div>
+
+              <div className="mt-4 grid gap-4 xl:grid-cols-[1.55fr_1fr]">
+                <Panel title="Where callers struggle" note="Hardest first"><Friction journeys={s.journeys} /></Panel>
+                <Panel title="What she couldn't answer" note="Latest"><Unanswered items={s.unanswered} onOpen={setSelected} /></Panel>
+              </div>
+
+              <div className="mt-4 grid gap-4 lg:grid-cols-3">
+                <Panel title="Calls over time" className="lg:col-span-1"><CallsOverTime calls={calls.filter((c) => c.ended_at && c.turns)} /></Panel>
+                <Panel title="Reply time"><ReplyTime calls={calls} /></Panel>
+                <Panel title="What she refused"><Bars data={s.block_reasons} labels={{}} hue="bg-bad" /></Panel>
+              </div>
+            </>
           )}
 
-          {/* charts */}
-          <div className="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-2">
-            <section><h2 className="mb-3 text-[18px] font-semibold">Calls and how they ended</h2><CallsOverTime calls={calls} /></section>
-            <section><h2 className="mb-3 text-[18px] font-semibold">Backend reply time</h2><ReplyTime calls={calls} /></section>
-          </div>
-
-          {/* breakdowns */}
-          <Heading title="Breakdown" />
-          <div className="grid overflow-hidden rounded-lg border border-line sm:grid-cols-2 xl:grid-cols-4 [&>*]:-mt-px [&>*]:-ml-px [&>*]:border-t [&>*]:border-l [&>*]:border-line">
-            <Bars title="What callers asked for" data={intents} labels={INTENT} />
-            <Bars title="Why calls were transferred" data={s?.escalation_reasons ?? {}} labels={REASON} />
-            <Bars title="What the control layer refused" data={s?.block_reasons ?? {}} labels={{}} />
-            <Bars title="Languages" data={s?.languages ?? {}} labels={LANG} />
-          </div>
-
           {/* calls */}
-          <div className="mt-10 mb-1 flex flex-wrap items-center gap-x-6 border-b border-line">
+          <div className="rounded-2xl border border-line bg-bg px-5 pt-4 pb-2 mt-4"><div className="mb-1 flex flex-wrap items-center gap-x-6 border-b border-line">
             <h2 className="pb-2 text-[18px] font-semibold">Calls</h2>
             <div className="flex gap-4">
               {FILTERS.map((f) => (
@@ -168,7 +188,7 @@ export default function Dashboard() {
           <div className="overflow-x-auto"><table className="calls w-full text-left text-[13px]">
             <thead>
               <tr className="text-[12px] text-fg-3">
-                {["Started", "Caller", "Customer", "Languages", "Intents", "Outcome", "Turns", ""].map((h, i) => <th key={i} className={cx("py-2 pr-4 font-normal whitespace-nowrap", h === "Turns" && "text-right")}>{h}</th>)}
+                {["Started", "Caller", "Customer", "Languages", "Needs", "Outcome", "Turns", ""].map((h, i) => <th key={i} className={cx("py-2 pr-4 font-normal whitespace-nowrap", h === "Turns" && "text-right")}>{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -194,11 +214,9 @@ export default function Dashboard() {
                 );
               })}
             </tbody>
-          </table></div>
+          </table></div></div>
         </div>
       </main>
-
-      <StickerToast id={sticker} left={MISSIONS.length - doneMissions().length} onDone={() => setSticker(null)} />
 
       {/* audit trail drawer */}
       <div onClick={() => setSelected(null)} className={cx("fixed inset-0 z-40 bg-fg/[0.06] transition-opacity duration-200", selected ? "opacity-100" : "pointer-events-none opacity-0")} />
@@ -264,48 +282,29 @@ function TransferSummary({ json }: { json?: string | null }) {
   );
 }
 
-function Heading({ title, note }: { title: string; note?: string }) {
+function Panel({ title, note, className, children }: { title: string; note?: string; className?: string; children: ReactNode }) {
+  return <section className={cx("min-w-0 rounded-2xl border border-line bg-bg p-5", className)}><div className="mb-4 flex items-baseline justify-between gap-3"><h2 className="text-[18px] font-semibold">{title}</h2>{note && <span className="text-[13px] text-fg-3">{note}</span>}</div>{children}</section>;
+}
+
+const HUE: Record<string, [string, string]> = { money: ["bg-money-2", "text-money"], products: ["bg-products-2", "text-products"], cards: ["bg-cards-2", "text-cards"], people: ["bg-people-2", "text-people"], brand: ["bg-brand-2", "text-brand"] };
+function Kpi({ icon: Icon, hue, label, value, sub }: { icon: LucideIcon; hue: string; label: string; value: number | string; sub: string }) {
   return (
-    <div className="mt-10 mb-3 flex items-baseline gap-2">
-      <h2 className="text-[18px] font-semibold">{title}</h2>
-      {note && <span className="text-[12px] text-fg-3">{note}</span>}
+    <div className={cx("rounded-2xl p-4 transition-transform duration-300 hover:-translate-y-0.5", HUE[hue][0])}>
+      <div className={cx("flex items-center gap-2", HUE[hue][1])}><Icon className="size-4.5 shrink-0" strokeWidth={2} /><p className="text-[13.5px] leading-tight font-medium">{label}</p></div>
+      <p className="mt-3 text-[30px] leading-none font-semibold text-fg"><CountUp text={String(value)} /></p>
+      <p className="mt-2 text-[12.5px] leading-snug text-fg-2">{sub}</p>
     </div>
   );
 }
 
-const HUE: Record<string, string> = { money: "bg-money", products: "bg-products", cards: "bg-cards", safety: "bg-safety", people: "bg-people", brand: "bg-brand" };
-function Metric({ label, value, sub, tone, hue }: { label: string; value: ReactNode; sub?: string; tone?: string; hue: string }) {
-  return (
-    <div className="relative flex flex-col gap-1.5 px-4 pt-5 pb-4 transition-colors hover:bg-subtle">
-      <i aria-hidden className={cx("absolute inset-x-0 top-0 block h-[3px]", HUE[hue])} />
-      <p className="text-[13px] text-fg-2">{label}</p>
-      <p className={cx("tnum trim mt-1.5 mb-1 font-display text-[28px] leading-none font-semibold", tone)}>{typeof value === "string" || typeof value === "number" ? <CountUp text={String(value)} /> : value}</p>
-      {sub && <p className="text-[12px] text-fg-3">{sub}</p>}
-    </div>
-  );
-}
-
-function Bars({ title, data, labels }: { title: string; data: Record<string, number>; labels: Record<string, string> }) {
+function Bars({ data, labels, hue = "bg-s1" }: { data: Record<string, number>; labels: Record<string, string>; hue?: string }) {
   const [grown, setGrown] = useState(false);
   useEffect(() => { const id = requestAnimationFrame(() => setGrown(true)); return () => cancelAnimationFrame(id); }, []);
-  const entries = Object.entries(data).sort((x, y) => y[1] - x[1]).slice(0, 7);
-  const max = Math.max(1, ...entries.map(([, v]) => v));
+  const entries = Object.entries(data).sort((x, y) => y[1] - x[1]).slice(0, 6), max = Math.max(1, ...entries.map(([, v]) => v));
+  if (!entries.length) return <p className="py-3 text-[14px] text-fg-3">Nothing in this period.</p>;
   return (
-    <div className="px-4 py-4">
-      <p className="mb-3 text-[13px] font-medium">{title}</p>
-      {entries.length === 0 ? <p className="py-6 text-[13px] text-fg-3">No data yet.</p> : (
-        <div className="space-y-2.5">
-          {entries.map(([k, v]) => (
-            <div key={k} className="grid grid-cols-[minmax(0,1fr)_32px] items-center gap-x-3 gap-y-1">
-              <span className="truncate text-[12.5px] text-fg-2">{labels[k] || k}</span>
-              <span className="tnum text-right font-mono text-[12px]">{v}</span>
-              <div className="col-span-2 h-1 rounded-full bg-muted">
-                <div className="h-full rounded-full bg-s1 transition-[width] duration-700 ease-out" style={{ width: grown ? `${(100 * v) / max}%` : 0 }} />
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
+    <div className="space-y-2.5">{entries.map(([k, v]) => (
+      <div key={k}><div className="flex justify-between gap-3 text-[13.5px]"><span className="truncate text-fg-2" title={labels[k] || k}>{labels[k] || k}</span><b className="font-semibold">{v}</b></div>
+        <div className="mt-1 h-2 rounded-full bg-muted"><div className={cx("h-full rounded-full transition-[width] duration-700 ease-out", hue)} style={{ width: grown ? `${(100 * v) / max}%` : 0 }} /></div></div>))}</div>
   );
 }

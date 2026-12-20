@@ -2,22 +2,25 @@
 // Layout follows support-inbox products: callers list · transcript with composer · details pane.
 // Element ids (#callBtn, #textIn, #sendBtn, #keys, #transcript, #callerHint, #ttsToggle ...) are used by docs/*.py.
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ArrowUp, Check, CornerDownLeft, Delete, FileText, Grid3x3, Headphones, MessageCircleQuestion, Mic, Phone, PhoneOff, RotateCcw, Search, Square } from "lucide-react";
+import { ArrowRight, ArrowUp, Check, CornerDownLeft, Delete, FileText, Grid3x3, Headphones, MessageCircleQuestion, Mic, Phone, PhoneOff, Search, Square } from "lucide-react";
 import { api, Avatar, btn, cx, initials, Kbd, intentName, LANG, Prop, Section, Shell, Status, type Ev, type Tone } from "./ui";
 import Ask from "./Ask";
 import Tour from "./Tour";
-import Vaani, { Confetti, StickerToast, Sticker, type Mood } from "./Character";
+import Vaani, { Sticker, type Mood } from "./Character";
+import ChangeCard, { changeFrom, type Change } from "./ChangeCard";
+import Receipt, { makeSlip } from "./Receipt";
 import { ALL, canListen, Voice, type Heard } from "./voice";
-import { completeMissions, doneMissions, GROUPS, MISSIONS, PROMPTS, resetMissions, suggest, type Lang } from "./prompts";
+import { GROUPS, PROMPTS, suggest, THINGS, type Lang } from "./prompts";
 
 type Caller = { name: string; mobile: string; cif_last4: string; products: string[] };
-type CallState = { language: string; auth: string; auth_step?: string | null; customer?: string | null; action_stage?: string | null; pending?: string | null; slot?: string | null; offer?: string | null };
+type CallState = { language: string; auth: string; auth_step?: string | null; customer?: string | null; action_stage?: string | null; pending?: string | null; slot?: string | null; offer?: string | null; done?: string[] };
 type Cite = { file: string; section: string; mode: string; bm25?: number | null; excerpt?: string; provenance?: string };
 type Transfer = { dept: string; summary: { who: string; need: string; done: string[]; why_transferred: string; language: string } };
 type Turn = { events: Ev[]; reply: string; lang: string; latency_ms: number; citation?: Cite | null; state: CallState; transfer?: Transfer | null; ended?: boolean };
 type Item =
   | { kind: "sys"; text: string }
   | { kind: "msg"; who: "bot" | "caller"; text: string; lang: string; at: string; meta?: string; nlu?: { source: string; confidence: number }; ms?: number; cite?: Cite | null }
+  | { kind: "change"; c: Change }
   | { kind: "transfer"; t: Transfer };
 
 const SCENARIOS = GROUPS.flatMap((g) => PROMPTS.filter((p) => p.group === g.id).flatMap((p) =>
@@ -69,7 +72,7 @@ function summarise(ev: Ev) {
   if (ev.kind === "kb" && d.file) return `${d.file} › ${d.section} · ${d.mode}${d.bm25 != null ? ` · BM25 ${d.bm25} (next ${d.runner_up ?? "–"})` : ""}`;
   if (ev.kind === "kb") return d.top ? d.top.slice(0, 2).join(" | ") : d.source || "";
   if (ev.kind === "confirm") return [d.token ? `token ${d.token}` : "", d.expires_in_s ? `expires ${d.expires_in_s}s` : "", d.block_type || "", d.changes ? JSON.stringify(d.changes).replace(/["{}]/g, "") : ""].filter(Boolean).join(" · ");
-  if (ev.kind === "action") return d.reference ? `ref ${d.reference}` : d.latency_ms != null ? `${d.latency_ms} ms · ${d.result || ""}` : "";
+  if (ev.kind === "action") return d.reference ? `ref ${d.reference}` : d.latency_ms != null ? `${d.latency_ms} ms · ${typeof d.result === "object" ? Object.entries(d.result ?? {}).map(([k, v]) => `${k} ${String(v).toLowerCase()}`).join(", ") : d.result || ""}` : "";
   if (ev.kind === "auth") return d.method || d.caller || d.mobile || "";
   return "";
 }
@@ -119,11 +122,8 @@ export default function Simulator() {
   const [steps, setSteps] = useState<Step[]>([]);
   const [flash, setFlash] = useState<Mood | null>(null);  // a short reaction to what just happened
   const [ringing, setRinging] = useState(false);
-  const [party, setParty] = useState(0);
-  const [newSticker, setNewSticker] = useState<string | null>(null);
-  const [lastCall, setLastCall] = useState<string | null>(null);
+  const [ended, setEnded] = useState<{ id: string; at: Date } | null>(null);  // the call that just finished
   const [left, setLeft] = useState<"callers" | "try">("callers");
-  const [done, setDone] = useState(doneMissions);
   const [tour, setTour] = useState(() => {
     const q = new URLSearchParams(location.search);
     if (q.has("tour")) return q.get("tour") === "1";
@@ -169,7 +169,10 @@ export default function Simulator() {
     const warm = (e?: Event) => { if (ttsRef.current && !(e?.target as Element | null)?.closest?.("#callBtn, [data-ask]")) voice.warm(); };
     warm();
     addEventListener("pointerdown", warm, true); addEventListener("keydown", warm, true);
-    return () => { removeEventListener("pointerdown", warm, true); removeEventListener("keydown", warm, true); voice.hush(); voice.closeMic(); };
+    const leave = () => { if (callRef.current) { navigator.sendBeacon(`/api/call/${callRef.current}/end`); callRef.current = null; } };
+    const back = (e: PageTransitionEvent) => { if (e.persisted) location.reload(); };  // restored by the Back button: that call is over
+    addEventListener("pagehide", leave); addEventListener("pageshow", back);
+    return () => { removeEventListener("pagehide", leave); removeEventListener("pageshow", back); removeEventListener("pointerdown", warm, true); removeEventListener("keydown", warm, true); voice.hush(); voice.closeMic(); };
   }, []);
 
   // Arriving from a question on the home page: start the call and say it.
@@ -185,6 +188,10 @@ export default function Simulator() {
   // Scroll only the pane itself (scrollIntoView would also scroll the page in the stacked layout).
   const toBottom = (el: HTMLElement | null) => void el?.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   useEffect(() => { if (items.length) toBottom(transcriptBox.current); }, [items]);
+  useEffect(() => {  // a finished call shows its receipt from the top (runs after the effect above)
+    const box = transcriptBox.current, el = ended && box?.querySelector("#receipt");
+    if (box && el) box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - 12, behavior: "smooth" });
+  }, [ended]);
   useEffect(() => { toBottom(timelineBox.current); }, [events]);
 
   useEffect(() => {
@@ -216,7 +223,7 @@ export default function Simulator() {
   }
 
   async function startCall(quiet = false) {
-    setItems([]); setEvents([]); setKp(""); setKpOpen(false); setIntent("–"); setLatency("–"); setSt(null); setSteps([]); setLastCall(null);
+    setItems([]); setEvents([]); setKp(""); setKpOpen(false); setIntent("–"); setLatency("–"); setSt(null); setSteps([]); setEnded(null);
     // The greeting is always the same, so it starts with the click. The phone rings until her voice is really there.
     const g = greeting.current, early = !quiet && ttsRef.current && !!g;
     if (early) { voice.ring(); setRinging(true); const t0 = performance.now(); voice.speak(g!.text, g!.lang, () => { voice.stopRing(); setRinging(false); (window as any).vaaniStartMs = Math.round(performance.now() - t0); }, () => { setRinging(false); resume(); }); }
@@ -236,11 +243,12 @@ export default function Simulator() {
     handsRef.current = false; setHandsFree(false); setListening(false); setRinging(false); voice.closeMic();
     if (id && !byVaani) {  // Vaani's own goodbye is left to finish speaking
       voice.hush();
+      clearTimeout(flashTimer.current); setFlash(null);  // whatever she was reacting to is over
       if (ttsRef.current) voice.chime("hangup");
       await api(`/api/call/${id}/end`, {}).catch(() => {});  // hanging up always works for the caller
       setItems((x) => [...x, { kind: "sys", text: "Caller hung up" }]);
     }
-    if (id) setLastCall(id);
+    if (id) setEnded({ id, at: new Date() });
     callRef.current = null; setCallId(null);
   }
 
@@ -300,6 +308,8 @@ export default function Simulator() {
     const nlu = r.events.filter((e) => e.kind === "nlu").at(-1);
     newItems.push({ kind: "msg", who: "bot", text: r.reply, lang: r.lang, at: clock(), ms: r.latency_ms, cite: r.citation,
       nlu: nlu ? { source: nlu.detail.source, confidence: Number(nlu.detail.confidence) } : undefined });
+    const change = changeFrom(r.events, r.reply);
+    if (change) newItems.push({ kind: "change", c: change });
     if (r.transfer) newItems.push({ kind: "transfer", t: r.transfer });
     if (r.ended) newItems.push({ kind: "sys", text: r.transfer ? "Call transferred" : "Call ended by Vaani" });
     setItems((x) => [...x, ...newItems]);
@@ -308,21 +318,10 @@ export default function Simulator() {
     setSt(r.state);
     if (!r.state.auth_step) setKpOpen(false);
     setSteps(flow(r));
-    const won: Record<string, boolean> = {
-      ask: r.events.some((e) => e.kind === "kb" && e.status === "ok"), verify: r.events.some((e) => e.kind === "auth" && e.label === "Caller verified"),
-      action: r.events.some((e) => e.kind === "action" && e.label.startsWith("Outcome verified")), switch: turns > 0 && r.events.some((e) => e.kind === "lang"),
-      trick: r.events.some((e) => e.kind === "control" && e.status === "blocked"), transfer: !!r.transfer,
-    };
-    const ids = Object.keys(won).filter((k) => won[k]);
-    if (ids.length) {
-      const fresh = ids.filter((k) => !doneMissions().includes(k));
-      setDone(completeMissions(ids));
-      if (fresh.length) { setNewSticker(fresh.at(-1)!); if (ttsRef.current && !voice.isTalking) voice.chime("sticker"); }
-    }
-    const react: Mood | null = won.trick ? "refused" : won.action ? "happy" : r.transfer ? "transfer" : won.ask ? "reading" : null;
-    if (won.action) setParty((n) => n + 1);
+    const refused = r.events.some((e) => e.kind === "control" && e.status === "blocked");
+    const react: Mood | null = refused ? "refused" : change ? "happy" : r.transfer ? "transfer" : r.events.some((e) => e.kind === "kb" && e.status === "ok") ? "reading" : null;
     if (react) { setFlash(react); clearTimeout(flashTimer.current); flashTimer.current = window.setTimeout(() => setFlash(null), 3600); }
-    if (ttsRef.current && (won.action || won.trick)) voice.chime(won.action ? "done" : "refused");
+    if (ttsRef.current && (change || refused)) voice.chime(refused ? "refused" : "done");
     langRef.current = r.lang;
     if (!quiet) speak(r.reply, r.lang);
     if (r.ended) endCall(true);
@@ -403,10 +402,14 @@ export default function Simulator() {
   }, []);
 
   // ---------------------------------------------------------------- view
+  const slip = useMemo(() => ended && items.length ? makeSlip({
+    id: ended.id, at: ended.at, events, done: st?.done ?? [], languages: items.flatMap((i) => (i.kind === "msg" && i.who === "caller" ? [i.lang] : [])),
+    caller: caller ? "••••••" + caller.mobile.slice(-4) : "an unregistered number", seconds: elapsed, dept: items.flatMap((i) => (i.kind === "transfer" ? [`The ${i.t.dept} team, with a summary`] : []))[0],
+  }) : null, [ended, items, events, st, elapsed]);
   const chips = inCall ? suggest(st, (st?.language as Lang) ?? "hinglish", intent.split(" ")[0]) : [];
   const mood: Mood = !inCall && !ringing ? (flash ?? "idle") : ringing ? "ringing" : flash ? flash : busy ? "thinking" : st?.auth_step && !speaking ? "keypad" : speaking ? "speaking" : listening ? "listening" : "idle";
   const hint = mood === "transfer" ? ["Handing you over", "The agent gets a summary, so you don't start again."]
-    : !inCall && !ringing ? (lastCall && items.length ? ["Call finished", "Every decision is in the audit trail."] : ["Ready when you are", "Pick a question below or press Start call."])
+    : !inCall && !ringing ? (slip ? ["Call finished", "Here is your receipt."] : ["Ready when you are", "Pick a question below or press Start call."])
     : ringing ? ["Ringing…", "Vaani is picking up."]
       : mood === "refused" ? ["Not allowed", "The control layer said no. Nothing was shared or changed."] : mood === "happy" ? ["Done and checked", "She read the card back from the bank before saying so."]
         : busy ? ["Thinking…", "Understanding, checking, then answering."]
@@ -436,28 +439,26 @@ export default function Simulator() {
         {/* ------------------------------------------------ callers */}
         <aside id="callers" className="order-2 flex flex-col border-t border-line bg-bg lg:order-none lg:min-h-0 lg:border-t-0 lg:border-r">
           <div role="group" aria-label="Left panel" className="flex h-11 shrink-0 items-stretch gap-5 border-b border-line px-4 text-[13.5px]">
-            {([["callers", "Who is calling"], ["try", "Stickers"]] as const).map(([k, t]) => (
+            {([["callers", "Who is calling"], ["try", "Things to try"]] as const).map(([k, t]) => (
               <button key={k} aria-pressed={left === k} onClick={() => setLeft(k)}
                 className={cx("-mb-px border-b-2 transition-colors", left === k ? "border-brand font-medium text-fg" : "border-transparent text-fg-3 hover:text-fg")}>
-                {t}{k === "try" && <span className="tnum ml-1.5 text-fg-3">{done.length}/{MISSIONS.length}</span>}
+                {t}
               </button>
             ))}
           </div>
           {left === "try" && (
-            <ul id="missions" className="scroll-thin flex-1 overflow-auto px-2 py-2">
-              {MISSIONS.map((m) => {
-                const ok = done.includes(m.id);
+            <ul id="things" className="scroll-thin flex-1 overflow-auto px-2 py-2">
+              {THINGS.map((m) => {
                 const say = m.prompt && PROMPTS.find((p) => p.id === m.prompt)!.say[m.id === "switch" && inCall ? "hi" : "en"];
                 return (
                   <li key={m.id}>
                     <button onClick={() => (say ? ask(say) : location.assign("/dashboard"))} className="flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-muted">
-                      <span className={ok ? "bg-ok rounded-full" : ""}><Sticker id={m.id} size={46} locked={!ok} /></span>
-                      <span><span className={cx("block text-[13.5px] font-medium", ok ? "text-fg-3" : "text-fg")}>{m.title}</span><span className="block text-[12.5px] leading-snug text-fg-3">{m.hint}</span></span>
+                      <Sticker id={m.id} size={46} />
+                      <span><span className={"block text-[13.5px] font-medium text-fg"}>{m.title}</span><span className="block text-[12.5px] leading-snug text-fg-3">{m.hint}</span></span>
                     </button>
                   </li>
                 );
               })}
-              {done.length > 0 && <li className="px-2 pt-3 pb-1"><button data-restart onClick={() => { setDone(resetMissions()); setNewSticker(null); }} className={cx(btn.secondary, "w-full")}><RotateCcw className="size-3.5" />{done.length === MISSIONS.length ? "All collected. Start again" : "Start again"}</button></li>}
             </ul>
           )}
           {left === "callers" && <ul className="scroll-thin max-h-[300px] flex-1 overflow-auto px-2 py-2 lg:max-h-none">
@@ -539,13 +540,7 @@ export default function Simulator() {
               )}
               {items.map((it, i) => <TranscriptItem key={i} it={it} caller={caller} speaking={speaking && i === lastBot} />)}
               {busy && items.length > 0 && <div className="thinking flex items-center gap-3 py-2.5" role="status"><Vaani mood="thinking" size={34} /><span className="flex gap-1"><i /><i /><i /></span><span className="sr-only">Vaani is replying</span></div>}
-              {!inCall && lastCall && items.length > 0 && (
-                <div className="mt-3 flex animate-in flex-wrap items-center gap-2 rounded-xl bg-brand-2 px-4 py-3.5">
-                  <p className="mr-auto text-[14px] text-fg"><span className="font-medium">Call finished.</span> {turns} turn{turns === 1 ? "" : "s"}, {blocks ? `${blocks} request${blocks === 1 ? "" : "s"} refused` : "nothing refused"}.</p>
-                  <button onClick={() => { setItems([]); setEvents([]); setSt(null); setSteps([]); }} className={btn.secondary}>Ask something else</button>
-                  <a href={`/dashboard?call=${lastCall}`} className={btn.primary}>See the audit trail</a>
-                </div>
-              )}
+              {!inCall && slip && <Receipt slip={slip} onAgain={() => { setItems([]); setEvents([]); setSt(null); setSteps([]); setEnded(null); }} />}
             </div>
           </div>
 
@@ -675,8 +670,6 @@ export default function Simulator() {
       </main>
 
       <Palette open={palette} onClose={() => setPalette(false)} onPick={(say) => { setPalette(false); ask(say); }} />
-      <Confetti run={party} />
-      <StickerToast id={newSticker} left={MISSIONS.length - done.length} onDone={() => setNewSticker(null)} />
       {tour && callers.length > 0 && <Tour onClose={closeTour} />}
     </Shell>
   );
@@ -706,6 +699,7 @@ function TranscriptItem({ it, caller, speaking }: { it: Item; caller: Caller | n
   if (it.kind === "sys") {
     return <div className="sysline my-3 flex animate-in items-center gap-3 text-[12px] text-fg-3"><span className="h-px flex-1 bg-line" />{it.text}<span className="h-px flex-1 bg-line" /></div>;
   }
+  if (it.kind === "change") return <ChangeCard c={it.c} />;
   if (it.kind === "transfer") {
     const s = it.t.summary;
     return (

@@ -64,9 +64,17 @@ When the bank's system is down she doesn't guess.
 
 ## 7. The record
 
+The dashboard shows how calls end, checks the safety rules against every logged event, and points to what needs work.
+
+![Dashboard with a ring chart, latest decisions, key figures and safety checks](16_dashboard.png)
+
 Every call, with each decision in order and only masked values.
 
 ![Dashboard with one call's audit trail open](11_audit_dashboard.png)
+
+When the call ends, the caller gets a receipt.
+
+![Call receipt with what was done, what was looked at and what was never stored](15_receipt.png)
 
 ## 8. Docs and API
 

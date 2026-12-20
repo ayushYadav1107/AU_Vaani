@@ -37,8 +37,8 @@ export function suggest(st: { auth_step?: string | null; pending?: string | null
   return [...(intent === "fd" ? replies("fd_amount") : []), ...NEXT[intent].map((id) => ({ text: byId(id).say[lang] })), ...replies("bye")];
 }
 
-// ---------------------------------------------------------------- first-visit checklist (kept in this browser only)
-export const MISSIONS = [
+// ---------------------------------------------------------------- things worth trying, each with its sticker
+export const THINGS = [
   { id: "ask", title: "Ask a product question", hint: "See the file the answer came from", prompt: "zero" },
   { id: "verify", title: "Check a balance", hint: "Prove who you are on the keypad", prompt: "balance" },
   { id: "action", title: "Block a lost card", hint: "Choose, confirm, get a reference number", prompt: "block" },
@@ -47,12 +47,3 @@ export const MISSIONS = [
   { id: "transfer", title: "Get passed to a person", hint: "Read the summary the agent receives", prompt: "dispute" },
   { id: "audit", title: "Open a call's audit trail", hint: "Every decision, on the dashboard", prompt: null },
 ] as const;
-
-const KEY = "vaani.done";
-export const doneMissions = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
-export function resetMissions(): string[] { try { localStorage.removeItem(KEY); } catch { /* nothing was kept */ } return []; }
-export function completeMissions(ids: string[]): string[] {
-  const all = [...new Set([...doneMissions(), ...ids])];
-  try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* private mode: progress just isn't kept */ }
-  return all;
-}

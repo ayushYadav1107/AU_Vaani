@@ -71,8 +71,12 @@ def main():
         say(page, "Permanent. Mil hi nahi raha.")
         page.screenshot(path=str(OUT / "02_confirm_before_action.png"))
         say(page, "Haan")
+        page.wait_for_timeout(1600)  # the lock closes
         page.screenshot(path=str(OUT / "03_card_blocked_verified.png"))
         say(page, "nahi, bas itna. Thank you")
+        page.wait_for_selector("#receipt")
+        page.wait_for_timeout(2200)  # the paper slides out
+        page.screenshot(path=str(OUT / "15_receipt.png"))
 
         # 2. Card controls with a mid-sentence correction
         page.request.post(BASE + "/api/admin/reset")
@@ -81,6 +85,7 @@ def main():
         say(page, "ATM wala band karo, online chalu rakho")
         keypad(page, cif)
         say(page, "haan kar do")
+        page.wait_for_timeout(1600)  # the switch flips
         page.screenshot(path=str(OUT / "04_card_controls.png"))
         say(page, "no thanks")
 
@@ -134,7 +139,11 @@ def main():
 
         # Dashboard
         page.goto(BASE + "/dashboard")
-        page.wait_for_timeout(800)
+        page.wait_for_selector("#samples")
+        page.click("#samples")  # ten scripted calls, so that every panel has something to show
+        page.wait_for_function("document.querySelector('#samples').innerText.includes('Run sample calls')", timeout=60000)
+        page.wait_for_timeout(1800)
+        page.screenshot(path=str(OUT / "16_dashboard.png"))
         page.click("tr.row >> nth=4")
         page.wait_for_timeout(800)
         page.screenshot(path=str(OUT / "11_audit_dashboard.png"))

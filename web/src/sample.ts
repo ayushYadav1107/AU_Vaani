@@ -10,11 +10,14 @@ const SCRIPTS: [number, string[]][] = [
   [4, ["Galat debit hua hai, complaint karni hai"]],
   [5, ["ATM wala band karo, online chalu rakho", KEYPAD, "Haan, kar do", "Nahi, bas itna. Thank you"]],
   [6, ["मेरी अगली ईएमआई कब है?", KEYPAD, "My OTP is 482913", "बस इतना, धन्यवाद"]],
+  [0, ["મારું બેલેન્સ કેટલું છે?", KEYPAD, "બધા ખાતા", "બસ એટલું જ, આભાર"]],
+  [8, ["What is the penalty for crypto trading?", "No, that's all. Thank you"]],
   [7, ["What is the FD interest rate for 1 year?", "I want to talk to a human agent"]],
 ];
 export const SAMPLE_COUNT = SCRIPTS.length;
 
 export async function runSampleCalls(onProgress: (n: number) => void) {
+  await api("/api/admin/reset", {});  // a card blocked by an earlier call would change how a sample ends
   const callers = await api<{ mobile: string; cif_last4: string }[]>("/api/demo/callers");
   for (const [i, [who, lines]] of SCRIPTS.entries()) {
     onProgress(i + 1);

@@ -6,8 +6,10 @@ Everything works without any configuration. To change something, copy `.env.exam
 
 | Setting | Default | What it does |
 |---|---|---|
-| `LLM_PROVIDER` | empty | `openai`, `anthropic` or `bedrock`. Empty means rules only |
+| `LLM_PROVIDER` | empty | `groq`, `openai`, `anthropic` or `bedrock`. Empty means rules only |
+| `GROQ_API_KEY`, `GROQ_MODEL` | empty, `openai/gpt-oss-120b` | For Groq, which has a free plan |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | empty, `gpt-4o-mini` | For OpenAI |
+| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | For other services that use the OpenAI format |
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | empty, `claude-haiku-4-5` | For Anthropic |
 | `LLM_MAX_CALLS` | 2000 | Stops using the LLM after this many calls, to limit cost |
 | `CONFIRM_TTL_SECONDS` | 90 | How long a confirmation stays valid |
@@ -19,6 +21,26 @@ Everything works without any configuration. To change something, copy `.env.exam
 
 > [!WARNING]
 > Keep API keys in `.env`, which Git ignores, or in your host's environment settings. Never put them in code, commits, screenshots or slides.
+
+## A free LLM
+
+Vaani works without one. With one, she also understands many sentences her rules don't know. [Groq](https://console.groq.com) has a free plan that fits, because only the sentences the rules miss are sent.
+
+1. Create a key at [console.groq.com/keys](https://console.groq.com/keys).
+2. Put it into a file named `.env` in the project folder:
+
+   ```bash
+   LLM_PROVIDER=groq
+   GROQ_API_KEY=your-key
+   ```
+
+3. Check it, then restart the server:
+
+   ```bash
+   python -m backend.llm "account details dikhao"
+   ```
+
+In December 2026 Groq listed 10 requests a minute and 100 a day for this model. When the limit is used up, Vaani carries on with her rules and asks the caller again. Groq states that it doesn't keep requests by default. Digits are removed before anything is sent.
 
 ## Hosting on Render
 

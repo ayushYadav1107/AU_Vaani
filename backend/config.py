@@ -33,11 +33,14 @@ HANDOFF_SAVED_MIN = float(os.environ.get("HANDOFF_SAVED_MIN", 1))
 SIMULATED_BANK_LATENCY_MS = (int(os.environ.get("BANK_LATENCY_MIN_MS", 30)), int(os.environ.get("BANK_LATENCY_MAX_MS", 90)))
 
 # Optional LLM. Leave unset to run fully offline on the rule-based engine.
-LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "").lower()  # "bedrock" | "anthropic" | "openai" | ""
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "").lower()  # "groq" | "openai" | "anthropic" | "bedrock" | ""
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-haiku-4-5")
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
 OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
+OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")  # any service that speaks the OpenAI format
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")  # free keys: https://console.groq.com/keys
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 # Amazon Bedrock (on-demand). Credentials come from the AWS SSO profile (AWS_PROFILE) locally or the Lambda role
 # in AWS: no keys in code or .env. Any Converse-capable model ID or inference profile works.
 AWS_REGION = os.environ.get("AWS_REGION", "ap-south-1")

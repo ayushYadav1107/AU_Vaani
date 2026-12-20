@@ -1,7 +1,7 @@
 """Intent understanding: rules vs LLM vs hybrid, with confidence calibration.
 
     python -m benchmark.intent_eval          # rules only (offline)
-    python -m benchmark.intent_eval --llm    # also LLM-only and hybrid (needs LLM_PROVIDER, e.g. bedrock)
+    python -m benchmark.intent_eval --llm    # also LLM-only and hybrid (needs a key in .env; about 9 minutes on Groq's free plan)
 
 Two utterance sets:
   * tuned:    the 29 labelled turns from benchmark/run_benchmark.py. The rules were written against these.
@@ -117,9 +117,24 @@ def tuned_set():
     return out
 
 
+_answers, _last = {}, [0.0]
+_ask = llm.classify
+
+
+def classify_once(text, last_topic=None):
+    """One request per sentence, shared by the LLM and hybrid modes. On Groq at most 10 a minute, the free limit."""
+    key = (text, last_topic)
+    if key not in _answers:
+        if llm.config.LLM_PROVIDER == "groq":
+            time.sleep(max(0.0, _last[0] + 6.2 - time.monotonic()))
+            _last[0] = time.monotonic()
+        _answers[key] = _ask(text, last_topic)
+    return _answers[key]
+
+
 def predict(mode, text, last_topic):
     if mode == "llm":
-        g = llm.classify(text, last_topic)
+        g = classify_once(text, last_topic)
         return (g["intent"], float(g.get("confidence", 0))) if g else ("unknown", 0.0)
     r = nlu.parse(text, "hinglish", last_topic)
     if mode == "hybrid" and r.intent == "unknown":
@@ -161,6 +176,7 @@ def summarise(rows):
 def run(use_llm=False):
     modes = ["rules"]
     if use_llm:
+        llm.classify = classify_once  # llm.fallback, used by the hybrid mode, then shares the answers
         if not llm.available():
             sys.exit("--llm needs LLM_PROVIDER set (and AWS SSO login or an API key). See README > Optional LLM.")
         modes += ["llm", "hybrid"]
@@ -173,7 +189,7 @@ def run(use_llm=False):
 
     md = ["# Intent understanding: rules vs LLM vs hybrid", "",
           f"Run: {time.strftime('%Y-%m-%d %H:%M')} · modes: {', '.join(modes)}"
-          + (f" · model: {llm.config.BEDROCK_MODEL_ID if llm.config.LLM_PROVIDER == 'bedrock' else llm.config.LLM_PROVIDER}" if use_llm else
+          + (f" · model: {llm.model()}" if use_llm else
              " · LLM modes not run (needs `--llm` and model access)"), "",
           "*Tuned* = turns the rules were written against. *Held-out* = paraphrases written and labelled before being run, "
           "never used to tune the rules. *Abstained* = said \"unknown\" so Vaani asks again (safe). "

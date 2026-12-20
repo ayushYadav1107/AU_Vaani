@@ -70,7 +70,7 @@ NOT_FOUND = {404: {"description": "No call with this ID. Live calls are kept in 
                    "content": {"application/json": {"example": {"detail": "Unknown call"}}}}}
 
 _STATE = {"auth": "unverified", "auth_step": "cif", "action_stage": None, "pending": "auth", "slot": None, "offer": None, "language": "hinglish",
-          "customer": None, "turns": 1, "ended": False, "outcome": None}
+          "customer": None, "turns": 1, "ended": False, "outcome": None, "done": []}
 TURN = {
     "call_id": "70c68c97a267",
     "reply": "Zaroor, pehle main aapko verify kar leti hoon. Security ke liye, kripya keypad par apne Customer ID ke last 4 digits daaliye.",
@@ -250,18 +250,32 @@ def call_detail(call_id: str):
 
 
 @app.get("/api/stats", tags=["Audit"], summary="Get dashboard totals", responses=_ok("Totals over all finished calls", {
-    "total_calls": 12, "resolved_by_vaani": 8, "containment_pct": 66.7, "transferred": 3, "abandoned": 1, "control_blocks": 4, "avg_turns": 3.4,
+    "total_calls": 12, "resolved_by_vaani": 8, "containment_pct": 66.7, "transferred": 3, "abandoned": 1, "cut_off": 2, "never_spoke": 1, "live": [], "control_blocks": 4, "avg_turns": 3.4,
     "avg_turn_ms": 112.6, "intents": {"balance": 4, "card_block": 3}, "languages": {"hinglish": 7, "en": 4, "hi": 3},
     "escalation_reasons": {"sensitive_request": 2, "caller_asked": 1}, "block_reasons": {"Prompt-injection attempt": 2},
+    "understood_by": {"rules": 31, "llm": 0, "asked_again": 3},
+    "journeys": [{"intent": "card_block", "calls": 4, "resolved": 3, "transferred": 1, "ended": 0, "asked_again": 1, "avg_turns": 3.8}],
+    "unanswered": [{"call_id": "70c68c97a267", "text": "What is the penalty for crypto trading?", "lang": "en", "why": "not in the files"}],
+    "activity": [{"ts": 1797752689.1, "call_id": "70c68c97a267", "kind": "auth", "label": "Caller verified", "status": "ok"}],
+    "checks": {"events_checked": 412, "data_before_verification": 0, "actions_without_yes": 0, "long_numbers": 0},
     "effort": {"handled_end_to_end": 8, "actions_completed_and_verified": 3, "kb_answers_with_citation": 5, "warm_transfers_with_summary": 3,
                "transfers_already_verified": 2, "agent_minutes_saved_est": 35.0, "assumptions": {"agent_aht_min": 4, "handoff_saved_min": 1}}}))
-def stats():
-    """The numbers behind the dashboard. Calls still in progress are left out of the totals.
+def stats(since: float = 0):
+    """The numbers behind the dashboard, worked out from the log on every request. `since` limits them to calls started after
+    that moment (seconds since 1970).
+
+    - `total_calls` and all rates count only conversations that ran to an end. `cut_off` (page closed, server restarted) and
+      `never_spoke` are listed apart, because they say nothing about how well Vaani did.
+    - `journeys`: for each need, how the calls ended, how many turns they took and how often she had to ask again.
+    - `unanswered`: the latest questions she couldn't answer, masked.
+    - `checks`: the safety rules, checked against every logged event. All three should be 0.
+    - `understood_by`: sentences understood by rules, by the LLM, and those she had to ask about again.
+    - `live`, `activity`: calls going on now, and the latest notable decisions.
 
     `effort.agent_minutes_saved_est` is an estimate: resolved calls × `agent_aht_min` + transfers × `handoff_saved_min`.
     Both inputs are returned in `assumptions` and can be set in `.env`.
     """
-    return audit.stats()
+    return audit.stats(since)
 
 
 @app.post("/api/admin/outage", tags=["Demo and admin"], summary="Simulate a bank outage", responses=_ok("The new setting", {"bank_outage": True}))

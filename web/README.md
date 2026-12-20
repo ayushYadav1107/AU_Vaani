@@ -19,15 +19,17 @@ flowchart LR
 
 | File in `src/` | What it is |
 |---|---|
-| `Home.tsx` | What Vaani does, a replay of a real call, questions to click, a checklist for first-time visitors |
+| `Home.tsx` | What Vaani does, a replay of a real call, questions to click, seven things to try, an example receipt |
 | `Simulator.tsx` | The live call: callers, conversation, keypad, microphone, every decision as it happens |
-| `Dashboard.tsx`, `charts.tsx` | Totals, charts, calls table, audit trail, CSV export |
+| `Dashboard.tsx`, `panels.tsx`, `charts.tsx` | Safety checks, what callers wanted and how it ended, friction, unanswered questions, audit trail, CSV export |
 | `Docs.tsx`, `ApiReference.tsx` | The guide, its diagrams, search, and a form that sends real API requests |
 | `Ask.tsx`, `prompts.json` | The suggested questions in four languages |
 | `voice.ts` | Microphone, language detection, interruptions, her voice. See [listening and speaking](../docs/guide/voice.md) |
-| `Character.tsx` | Vaani as an animated character, stickers, confetti and small effects |
+| `Character.tsx` | Vaani as an animated character, her stickers and small effects |
+| `ChangeCard.tsx` | The card that locks, or whose switches flip, when a change is confirmed |
+| `Receipt.tsx` | The receipt at the end of a call |
 | `Tour.tsx` | The guided tour |
-| `sample.ts` | The eight calls behind **Run sample calls** |
+| `sample.ts` | The ten calls behind **Run sample calls** |
 | `ui.tsx`, `index.css` | Navigation, small components, colours and type |
 
 ## Build it

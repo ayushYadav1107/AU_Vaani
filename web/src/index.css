@@ -169,16 +169,43 @@ dialog::backdrop { background: rgba(28, 15, 48, 0.6); }
 .sticker .vaani * { animation: none !important; }
 .sticker:hover { rotate: 5deg !important; scale: 1.07; }
 .sticker:hover .vaani .v-body { animation: v-breathe 0.8s ease-in-out infinite !important; }
-.sticker.is-locked { box-shadow: none; border: 2px dashed var(--color-line-2); }
-.sticker.is-locked .vaani { filter: brightness(0); opacity: 0.1; }
-.sticker-toast { animation: toast 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) both, fade-out 0.4s 4.8s forwards; }
-.sticker-toast .sticker { animation: slap 0.5s 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-@media (width < 64rem) { .sticker-toast { translate: -50% 0; } }
-@keyframes toast { from { transform: translateX(-130%); } }
-@keyframes slap { from { transform: scale(2.2) rotate(30deg); opacity: 0; } }
-@keyframes fade-out { to { opacity: 0; transform: translateX(-24px); } }
-.confetti i { position: absolute; top: -20px; width: 9px; animation: confetti 1.9s cubic-bezier(0.2, 0.5, 0.6, 1) both; }
-@keyframes confetti { to { transform: translate(var(--dx), 105vh) rotate(var(--r)); opacity: 0.6; } }
+
+/* The call receipt: paper that slides out of a slot, with a torn lower edge. */
+.receipt-slot { position: relative; }
+.receipt-slot::before { content: ""; position: absolute; z-index: 1; top: -5px; left: -10px; right: -10px; height: 10px; border-radius: 9999px; background: var(--color-ink); }
+.receipt { padding: 26px 26px 30px; background: white; filter: drop-shadow(0 8px 14px rgba(28, 15, 48, 0.16)); clip-path: inset(0 -20px -30px); animation: receipt 1.5s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 14px 7px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7px) no-repeat; }
+@keyframes receipt { from { transform: translateY(-100%); clip-path: inset(100% -20px -30px); } }
+@media print {
+  @page { margin: 14mm; }
+  *, *::before, *::after { animation: none !important; transform: none !important; transition: none !important; }
+  body:has(#receipt) * { visibility: hidden; }
+  body:has(#receipt) #receipt [data-receipt], body:has(#receipt) #receipt [data-receipt] * { visibility: visible; }
+  body:has(#receipt) #receipt [data-receipt] { position: fixed; top: 0; left: 0; width: 100mm; filter: none; mask: none; clip-path: none; }
+}
+
+.flow-band { transition: opacity 0.25s; animation: band 0.7s var(--ease-out) both; }
+@keyframes band { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* A finished change, shown on the card: colour drains, the lock closes, a ring confirms it. Settings flip instead. */
+.change-card { animation: bubble-in 0.45s var(--ease-out) both; }
+.change-card .plastic { box-shadow: 0 6px 16px -6px rgba(28, 15, 48, 0.45); }
+.change-card.is-block .plastic { animation: drain 0.7s 0.5s ease-out both; }
+.lock-disc, .lock-body { transform-box: fill-box; transform-origin: center; animation: lock-in 0.4s 0.35s var(--ease-out) both; }
+.lock-shackle { transform-origin: 49px 40px; animation: lock-in 0.4s 0.35s var(--ease-out) both, shackle 0.28s 0.95s cubic-bezier(0.5, 0, 0.75, 0) both; }
+.lock-ring { transform-origin: 40px 42px; animation: lock-ring 0.8s 1.2s ease-out both; }
+.change-seal { animation: fade-in 0.4s 1.25s var(--ease-out) both; }
+@keyframes drain { to { filter: grayscale(1) brightness(0.92); } }
+@keyframes lock-in { from { opacity: 0; transform: scale(0.6); } }
+@keyframes shackle { from { transform: translateY(-7px) rotate(24deg); } to { transform: none; } }
+@keyframes lock-ring { 0% { opacity: 0; } 15% { opacity: 0.9; } 100% { opacity: 0; transform: scale(2.6); } }
+.flip { position: relative; display: block; flex-shrink: 0; width: 34px; height: 20px; border-radius: 9999px; background: #b9b2c6; }
+.flip::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 9999px; background: white; }
+.flip.is-on { background: var(--color-ok); } .flip.is-on::after { transform: translateX(14px); }
+.flip.is-moved { animation: flip-off 0.35s 0.7s ease both; } .flip.is-moved::after { animation: knob-off 0.35s 0.7s var(--ease-out) both; }
+.flip.is-on.is-moved { animation-name: flip-on; } .flip.is-on.is-moved::after { animation-name: knob-on; }
+@keyframes flip-off { from { background: var(--color-ok); } } @keyframes knob-off { from { transform: translateX(14px); } }
+@keyframes flip-on { from { background: #b9b2c6; } } @keyframes knob-on { from { transform: none; } }
 
 .appear { opacity: 0; transform: translateY(22px); transition: opacity 0.6s var(--ease-out), transform 0.7s var(--ease-out); }
 .appear[data-on="true"] { opacity: 1; transform: none; }
@@ -212,7 +239,6 @@ dialog::backdrop { background: rgba(28, 15, 48, 0.6); }
   @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
   .ticker { animation: none !important; }
-  .confetti { display: none; }
   .appear { opacity: 1; transform: none; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

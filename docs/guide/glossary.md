@@ -23,7 +23,7 @@
 | BM25 | A standard way to rank texts by how well their words match a question |
 | Citation | The file and section behind an answer |
 | Confidence | How sure the understanding step is, from 0 to 1 |
-| Containment | The share of calls finished without a person. "Resolved by Vaani" on the dashboard |
+| Containment | The share of calls finished without a person. "Without a person" on the dashboard |
 | Control layer | The code that allows or refuses every lookup and action |
 | Hinglish | Hindi written in Latin letters and mixed with English |
 | Hands-free | The microphone stays open, and Vaani takes turns by herself |

@@ -62,7 +62,8 @@ Copy `.env.example` to `.env`, choose one provider and restart. Without one, Vaa
 
 | Provider | Settings | Default model |
 |---|---|---|
-| OpenAI | `LLM_PROVIDER=openai`, `OPENAI_API_KEY` | `gpt-4o-mini` |
+| Groq, free plan | `LLM_PROVIDER=groq`, `GROQ_API_KEY` | `openai/gpt-oss-120b` |
+| OpenAI, or a service in the same format with `OPENAI_BASE_URL` | `LLM_PROVIDER=openai`, `OPENAI_API_KEY` | `gpt-4o-mini` |
 | Anthropic | `LLM_PROVIDER=anthropic`, `ANTHROPIC_API_KEY` | `claude-haiku-4-5` |
 | Amazon Bedrock | `LLM_PROVIDER=bedrock`, no key: AWS sign-in or the server's role. Uncomment `boto3` in `requirements.txt` | `apac.amazon.nova-lite-v1:0` |
 
@@ -70,9 +71,10 @@ What the model is given, and what keeps it in bounds:
 
 - It never sees account data or keypad digits, and runs of 3 or more digits are removed from a sentence before it is classified.
 - It can only pick from a fixed list of intents, or rephrase one passage. It can't call anything.
-- Answers are short: at most 60 tokens for an intent and 200 for a phrase.
+- Answers are short: at most 60 tokens for an intent and 200 for a phrase, plus up to 400 for models that think first.
 - `/api/health` shows calls and tokens used. `LLM_MAX_CALLS` (2000) is a hard stop, after which she carries on with rules.
-- On an error or a slow reply, she falls back to rules.
+- On an error, a slow reply or a used-up free limit, she falls back to rules.
+- `python -m backend.llm "account details dikhao"` checks that your key works.
 
 > [!WARNING]
 > Keys go in `.env`, which Git ignores, or in your host's environment settings. Never in code, commits, screenshots or slides.

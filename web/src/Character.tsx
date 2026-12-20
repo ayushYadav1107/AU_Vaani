@@ -73,44 +73,15 @@ export default function Vaani({ mood = "idle", size = 160, level, follow, classN
 }
 
 // ---------------------------------------------------------------- stickers
-export const STICKERS: Record<string, { mood: Mood; name: string; bg: string }> = {
-  ask: { mood: "reading", name: "Bookworm", bg: "#c9f0ec" }, verify: { mood: "keypad", name: "Key holder", bg: "#ffe2b8" }, action: { mood: "happy", name: "Card saver", bg: "#c8f2db" },
-  switch: { mood: "languages", name: "Polyglot", bg: "#ffd3e2" }, trick: { mood: "refused", name: "Unfoolable", bg: "#ffd2cf" }, transfer: { mood: "transfer", name: "Good hands", bg: "#d5e2ff" },
-  audit: { mood: "search", name: "Detective", bg: "#e4d8fb" },
+const STICKERS: Record<string, { mood: Mood; bg: string }> = {
+  ask: { mood: "reading", bg: "#c9f0ec" }, verify: { mood: "keypad", bg: "#ffe2b8" }, action: { mood: "happy", bg: "#c8f2db" }, switch: { mood: "languages", bg: "#ffd3e2" },
+  trick: { mood: "refused", bg: "#ffd2cf" }, transfer: { mood: "transfer", bg: "#d5e2ff" }, audit: { mood: "search", bg: "#e4d8fb" },
 };
 
-/** A die-cut sticker. Locked ones show only the outline. */
-export function Sticker({ id, size = 96, locked, tilt = -4 }: { id: string; size?: number; locked?: boolean; tilt?: number }) {
+/** Vaani as a die-cut sticker: a picture for one of the THINGS to try. */
+export function Sticker({ id, size = 96, tilt = -4 }: { id: string; size?: number; tilt?: number }) {
   const s = STICKERS[id];
-  return (
-    <span role="img" aria-label={locked ? `${s.name} sticker, not earned yet` : `${s.name} sticker`} style={{ width: size, height: size, background: locked ? "var(--color-muted)" : s.bg, rotate: `${tilt}deg` }}
-      className={cx("sticker relative grid shrink-0 place-items-center rounded-full", locked && "is-locked")}>
-      <Vaani mood={s.mood} size={size * 0.8} />
-    </span>
-  );
-}
-
-/** Confetti over the whole window, once. */
-export function Confetti({ run }: { run: number }) {
-  if (!run) return null;
-  const colours = ["#6b3fc0", "#ff8a3d", "#0f8f86", "#d6336c", "#ffc24b", "#2f6fd6"];
-  return (
-    <div key={run} aria-hidden className="confetti pointer-events-none fixed inset-0 z-[60] overflow-hidden">
-      {Array.from({ length: 46 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, background: colours[i % colours.length], animationDelay: `${(i % 9) * 45}ms`, ["--dx" as any]: `${((i * 53) % 160) - 80}px`, ["--r" as any]: `${(i * 97) % 720}deg`, borderRadius: i % 3 ? 2 : 99, height: i % 3 ? 14 : 9 }} />)}
-    </div>
-  );
-}
-
-/** "You earned a sticker", slides in and leaves by itself. */
-export function StickerToast({ id, left, onDone }: { id: string | null; left: number; onDone: () => void }) {
-  useEffect(() => { if (!id) return; const t = setTimeout(onDone, 5200); return () => clearTimeout(t); }, [id]);
-  if (!id) return null;
-  return (
-    <div key={id} role="status" className="sticker-toast fixed top-[68px] left-1/2 z-50 flex items-center gap-3 rounded-2xl bg-ink py-2.5 pr-5 pl-2.5 lg:top-auto lg:bottom-[190px] lg:left-3 text-on-ink shadow-pop">
-      <Sticker id={id} size={76} />
-      <div><p className="text-[13px] text-on-ink-2">New sticker</p><p className="font-display text-[21px] leading-tight font-semibold">{STICKERS[id].name}</p><p className="mt-0.5 text-[13px] text-on-ink-2">{left ? `${left} more to collect` : "That's all of them!"}</p></div>
-    </div>
-  );
+  return <span aria-hidden style={{ width: size, height: size, background: s.bg, rotate: `${tilt}deg` }} className="sticker relative grid shrink-0 place-items-center rounded-full"><Vaani mood={s.mood} size={size * 0.8} /></span>;
 }
 
 /** Fades and lifts its children in when they scroll into view. */

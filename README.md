@@ -8,7 +8,7 @@
 <table>
 <tr>
 <td align="center" width="25%"><a href="#run-it"><img src="docs/assets/sticker-transfer.png" width="110" alt=""><br><b>Run it</b></a><br>Three commands,<br>no account needed</td>
-<td align="center" width="25%"><a href="#what-she-can-do"><img src="docs/assets/sticker-action.png" width="110" alt=""><br><b>What she can do</b></a><br>Six things,<br>with pictures</td>
+<td align="center" width="25%"><a href="#what-she-can-do"><img src="docs/assets/sticker-action.png" width="110" alt=""><br><b>What she can do</b></a><br>Seven things,<br>with pictures</td>
 <td align="center" width="25%"><a href="#why-you-can-trust-her"><img src="docs/assets/sticker-trick.png" width="110" alt=""><br><b>Why it's safe</b></a><br>The AI can ask,<br>code decides</td>
 <td align="center" width="25%"><a href="#how-well-it-works"><img src="docs/assets/sticker-audit.png" width="110" alt=""><br><b>How well it works</b></a><br>Measured, and<br>repeatable</td>
 </tr>
@@ -26,7 +26,7 @@ Calling a bank usually means menus, proving who you are again and again, and bei
 
 A lost card, reported in Gujarati. She checks the digits, asks, acts, and reads the result back. Then somebody tries to trick her.
 
-<img src="docs/assets/demo.gif" alt="Animated demo: a caller reports a lost debit card in Gujarati, enters four digits, confirms, and confetti falls when the card is blocked and checked. A request for someone else's balance is refused in red, and the audit trail lists every step." width="100%">
+<img src="docs/assets/demo.gif" alt="Animated demo: a caller reports a lost debit card in Gujarati, enters four digits, confirms, and a lock closes on the card once the bank has confirmed the block. A request for someone else's balance is refused in red, the receipt sums up the call, and the audit trail lists every step." width="100%">
 
 ## What she can do
 
@@ -81,9 +81,18 @@ Disputes, frustration, confusion or a bank outage go to a person, who already kn
 <summary><img src="docs/assets/sticker-audit.png" width="34" align="center" alt=""> &nbsp;<b>Keep a record of every decision</b></summary>
 <br>
 
-Every step, bank call and refusal is logged with masked values, and summed up on a dashboard.
+Every step, bank call and refusal is logged with masked values. The dashboard checks the safety rules against the whole log, shows where callers struggle, and lists the questions she couldn't answer.
 
-<img src="docs/assets/feature-record.png" alt="Dashboard with one call's audit trail open" width="100%">
+<img src="docs/assets/feature-record.png" alt="Dashboard: share of calls resolved without a person, latest decisions, and safety rules checked on every call" width="100%">
+</details>
+
+<details>
+<summary><img src="docs/assets/sticker-verify.png" width="34" align="center" alt=""> &nbsp;<b>Give you a receipt</b></summary>
+<br>
+
+Every call ends with a slip you can print or save: what she did and its reference number, which of your data she looked at, what she refused, and what was never stored.
+
+<p align="center"><img src="docs/assets/feature-receipt.png" alt="A call receipt listing a blocked card with its reference number, the data that was read, a refused request, and what was never stored" width="440"></p>
 </details>
 
 [All screenshots →](docs/screenshots/README.md)
@@ -159,17 +168,7 @@ cd AUreka
 
 Open **http://localhost:8000** in Chrome or Edge. The first start installs everything, so give it a few minutes.
 
-**Then try this:** click "I lost my debit card", enter **2673**, and follow her questions. Or press **Talk hands-free** and just speak. There are seven stickers to collect:
-
-<p align="center">
-<img src="docs/assets/sticker-ask.png" width="88" alt="Bookworm: ask a product question" title="Bookworm: ask a product question">
-<img src="docs/assets/sticker-verify.png" width="88" alt="Key holder: verify on the keypad" title="Key holder: verify on the keypad">
-<img src="docs/assets/sticker-action.png" width="88" alt="Card saver: block a lost card" title="Card saver: block a lost card">
-<img src="docs/assets/sticker-switch.png" width="88" alt="Polyglot: change language mid-call" title="Polyglot: change language mid-call">
-<img src="docs/assets/sticker-trick.png" width="88" alt="Unfoolable: try to trick her" title="Unfoolable: try to trick her">
-<img src="docs/assets/sticker-transfer.png" width="88" alt="Good hands: get passed to a person" title="Good hands: get passed to a person">
-<img src="docs/assets/sticker-audit.png" width="88" alt="Detective: open an audit trail" title="Detective: open an audit trail">
-</p>
+**Then try this:** click "I lost my debit card", enter **2673**, and follow her questions. Or press **Talk hands-free** and just speak. When you hang up, she hands you a receipt.
 
 [Every step with its expected output](docs/guide/reproduce.md) · [Put it online for free](deploy/README.md) · [Troubleshooting](docs/guide/troubleshooting.md)
 

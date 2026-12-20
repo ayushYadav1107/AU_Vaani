@@ -6,7 +6,7 @@ You play the caller and Vaani answers. Nothing you do here reaches a real bank, 
 
 | Where | What it is for |
 |---|---|
-| Left | Pick who is calling, or switch to **Stickers** for seven things worth trying, each with a sticker to collect |
+| Left | Pick who is calling, or switch to **Things to try** for seven ideas that show everything she does |
 | Top strip | How the last reply was made: what was heard, what was understood, what the control layer decided, where the answer came from |
 | Middle | Vaani, showing whose turn it is, and the conversation with suggested next things to say |
 | Bottom | Type, press the microphone, or open the keypad |
@@ -14,7 +14,24 @@ You play the caller and Vaani answers. Nothing you do here reaches a real bank, 
 
 Press **Show me around** for a guided tour of these.
 
-Stickers are saved in your browser, not on the server. **Start again** clears them, for example for the next person on the same computer.
+## When something is changed
+
+After a block, a lock closes on a picture of the card. After a change of settings, the switches flip. Both appear only once Vaani has read the new state back from the bank, with the reference number next to it.
+
+## The receipt
+
+When a call ends, Vaani gives you a receipt. You can print it, save it as a PDF or copy it.
+
+| On the receipt | Where it comes from |
+|---|---|
+| What Vaani did | Completed requests, with the reference number of every change |
+| What she looked at | The kinds of data she read for you |
+| Answers came from | File and section behind each product answer |
+| What she refused | Requests stopped by the [control layer](control-layer.md) |
+| Never stored | Keypad digits, spoken PINs and OTPs, your voice |
+| Passed on to | The team that takes over, if there is one |
+
+It is made in your browser from the events of that call, and isn't kept anywhere. The full record is in the [audit trail](audit-privacy.md).
 
 ## What you can ask
 
@@ -64,4 +81,15 @@ The microphone needs Chrome or Edge, and either `localhost` or an HTTPS address.
 
 ## The dashboard
 
-Each call becomes a row. Click one to see a summary and its audit trail, as a conversation or with every decision. **Run sample calls** sends eight scripted calls through the real engine, which is useful right after a fresh start when the page is empty. **Export CSV** saves the rows you are looking at.
+| Panel | The question it answers |
+|---|---|
+| The dark panel at the top | How many callers got what they needed without a person, and what is happening right now |
+| Safety rules | Has any rule been broken? Every logged event is checked again each time the page updates. Green means zero |
+| What callers wanted, and how it ended | Where do calls come from and where do they go? Point at a need or an ending to follow it |
+| How she understood them | How much was understood by rules, how much by an LLM, and how often she had to ask again |
+| Where callers struggle | Which needs end badly, take many turns or need repeating? Hardest first |
+| What she couldn't answer | Which sentences should be added to the product files or the rules? Click one to read the call |
+
+Rates count only conversations that ran to an end. Calls that were cut off, and calls in which nobody spoke, are shown separately. Choose **7 days** or **24 hours** to look at a shorter period.
+
+Each call becomes a row. Click one to see a summary and its audit trail, as a conversation or with every decision. **Run sample calls** sends ten scripted calls through the real engine, which is useful right after a fresh start when the page is empty. **Export CSV** saves the rows you are looking at.

@@ -1,4 +1,4 @@
-"""Optional LLM helpers. Used only when configured in .env (LLM_PROVIDER, plus a key for anthropic/openai;
+"""Optional LLM helpers. Used only when configured in .env (LLM_PROVIDER, plus a key for groq/openai/anthropic;
 bedrock uses the AWS SSO profile or Lambda role, so no key is stored anywhere).
 
 * classify(): a fallback when the rules return "unknown". It returns an intent name from a fixed list;
@@ -6,7 +6,9 @@ bedrock uses the AWS SSO profile or Lambda role, so no key is stored anywhere).
 * ground(): rephrases a knowledge-base passage into a short spoken answer in the caller's language,
   using only that passage.
 
-Every call has a short timeout and falls back to the rule-based path on any error.
+Every call has a short timeout and falls back to the rule-based path on any error, such as a used-up free limit.
+
+Check your key:  python -m backend.llm "account details dikhao"
 """
 import json
 import re
@@ -30,7 +32,14 @@ def available():
         return bool(config.ANTHROPIC_API_KEY)
     if config.LLM_PROVIDER == "openai":
         return bool(config.OPENAI_API_KEY)
+    if config.LLM_PROVIDER == "groq":
+        return bool(config.GROQ_API_KEY)
     return False
+
+
+def model():
+    """Name of the model in use, for the audit trail and reports."""
+    return {"bedrock": config.BEDROCK_MODEL_ID, "anthropic": config.ANTHROPIC_MODEL, "openai": config.OPENAI_MODEL, "groq": config.GROQ_MODEL}.get(config.LLM_PROVIDER, "")
 
 
 _bedrock = None
@@ -73,13 +82,16 @@ def _chat(system, user, max_tokens=300):
         data = r.json()
         _count(config.ANTHROPIC_MODEL, data.get("usage", {}).get("input_tokens"), data.get("usage", {}).get("output_tokens"))
         return "".join(b.get("text", "") for b in data.get("content", []))
-    r = httpx.post("https://api.openai.com/v1/chat/completions", timeout=8.0,
-                   headers={"Authorization": f"Bearer {config.OPENAI_API_KEY}"},
-                   json={"model": config.OPENAI_MODEL, "max_completion_tokens": max_tokens,
-                         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
+    groq = config.LLM_PROVIDER == "groq"
+    body = {"model": model(), "max_completion_tokens": max_tokens,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    if groq and "gpt-oss" in body["model"]:  # thinks before it answers, and the thinking counts towards the limit
+        body |= {"reasoning_effort": "low", "include_reasoning": False, "max_completion_tokens": max_tokens + REASONING_ROOM}
+    r = httpx.post(("https://api.groq.com/openai/v1" if groq else config.OPENAI_BASE_URL.rstrip("/")) + "/chat/completions", timeout=8.0,
+                   headers={"Authorization": f"Bearer {config.GROQ_API_KEY if groq else config.OPENAI_API_KEY}"}, json=body)
     r.raise_for_status()
     data = r.json()
-    _count(config.OPENAI_MODEL, data.get("usage", {}).get("prompt_tokens"), data.get("usage", {}).get("completion_tokens"))
+    _count(body["model"], data.get("usage", {}).get("prompt_tokens"), data.get("usage", {}).get("completion_tokens"))
     return data["choices"][0]["message"]["content"]
 
 
@@ -102,6 +114,7 @@ def classify(text, last_topic=None):
 
 
 FALLBACK_MIN_CONFIDENCE = 0.6
+REASONING_ROOM = 400  # extra tokens for models that think first
 
 
 def fallback(text, last_topic=None):
@@ -129,3 +142,15 @@ def ground(question, passage, lang):
     except Exception as exc:
         print(f"[llm] ground fallback: {exc}")
         return None
+
+
+if __name__ == "__main__":
+    import sys
+
+    sys.stdout.reconfigure(encoding="utf-8")
+    if not available():
+        sys.exit("No LLM is set up. Put LLM_PROVIDER and its key in .env, for example LLM_PROVIDER=groq and GROQ_API_KEY=...")
+    said = " ".join(sys.argv[1:]) or "account details dikhao"
+    answer = classify(said)
+    print(f"{said!r} -> {answer}" if answer else "No answer. The line above says why; 401 means the key is wrong, 429 that the free limit is used up.")
+    sys.exit(answer is None)

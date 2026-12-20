@@ -83,7 +83,7 @@ class Engine:
     def state(self, s):
         return {"auth": s.auth, "auth_step": s.auth_step, "action_stage": s.action_stage,
                 "pending": (s.pending or {}).get("kind"), "slot": (s.pending or {}).get("slot"), "offer": s.offer_dept, "language": s.lang, "customer": s.name if s.auth == "verified" else None,
-                "turns": s.turns, "ended": s.ended, "outcome": s.outcome}
+                "turns": s.turns, "ended": s.ended, "outcome": s.outcome, "done": list(s.done)}
 
     def _result(self, s, reply, t0):
         ms = round((time.perf_counter() - t0) * 1000, 1)
@@ -254,8 +254,7 @@ class Engine:
             if guess:
                 r.intent, r.confidence = guess
                 self._emit(s, "nlu", f"LLM fallback → {r.intent} · confidence {r.confidence:.2f}", "ok",
-                           {"source": "llm", "confidence": round(r.confidence, 2), "model": llm.config.BEDROCK_MODEL_ID if llm.config.LLM_PROVIDER == "bedrock"
-                            else llm.config.LLM_PROVIDER})
+                           {"source": "llm", "confidence": round(r.confidence, 2), "model": llm.model()})
         return self._route(s, r)
 
     def _names_someone_else(self, s, norm):

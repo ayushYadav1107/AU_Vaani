@@ -6,11 +6,11 @@
 python -m pytest -q
 ```
 
-22 tests, a few seconds, no network and no API key. They run on every push, together with the benchmark and the web build.
+27 tests, a few seconds, no network and no API key. They run on every push, together with the benchmark and the web build.
 
 ```mermaid
 flowchart LR
-  push([git push]) --> t[22 tests]
+  push([git push]) --> t[27 tests]
   t --> b[47 benchmark calls]
   b --> i[86 sentences]
   i --> w[Web type check<br/>and build]
@@ -36,7 +36,8 @@ flowchart LR
 | Product answers name their source | `test_kb_answer_cites_its_source_and_effort_is_counted` |
 | The log survives restarts and eight writers at once | `test_audit_log_survives_restart_and_parallel_writes` |
 | With several recognisers, the caller's own language is kept and the rest is dropped | `test_speech.py` (3 tests) |
-| LLM calls are counted, capped, and never contain digits | `test_llm.py` (2 tests, with stand-ins for the providers) |
+| The dashboard counts fairly, shows unanswered questions, and notices a broken safety rule | `test_stats.py` (4 tests) |
+| LLM calls are counted, capped, and never contain digits | `test_llm.py` (3 tests, with stand-ins for the providers) |
 | Every suggested question and reply is understood, in four languages | `test_prompts.py` (2 tests) |
 | Links and images in these documents lead somewhere | `test_docs.py` |
 

@@ -45,6 +45,7 @@ sequenceDiagram
 | `state.pending` | `auth`, `slot`, `confirm` or null | What she is waiting for |
 | `state.slot` | `account`, `card_kind`, `block_type`, `channels`, `onoff` or null | Which detail she asked about |
 | `state.action_stage` | `proposed`, `confirmed`, `executed`, `verified` or null | Progress of an action |
+| `state.done` | list | What has been completed so far, in words, with reference numbers |
 | `events` | list | Every decision in this turn, in order |
 | `citation` | object or null | File and section behind a knowledge answer |
 | `transfer` | object or null | Department and summary when the call goes to a person |

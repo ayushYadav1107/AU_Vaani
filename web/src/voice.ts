@@ -110,8 +110,8 @@ export class Voice {
   }
   stopRing() { this.ringing?.stop(); this.ringing = null; }
 
-  chime(kind: "done" | "refused" | "sticker" | "hangup") {
-    const notes = { done: [659, 988], refused: [233, 185], sticker: [784, 988, 1319], hangup: [480, 360] }[kind];
+  chime(kind: "done" | "refused" | "hangup") {
+    const notes = { done: [659, 988], refused: [233, 185], hangup: [480, 360] }[kind];
     const c = this.audio();
     notes.forEach((f, i) => {
       const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + i * 0.11;

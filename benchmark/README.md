@@ -93,7 +93,7 @@ These are backend times. With the microphone, the call page also shows the time 
 
 ## Numbers on the dashboard
 
-- **Resolved by Vaani** is the share of finished calls in which something was completed and no person was needed.
+- **Without a person** is the share of finished conversations in which something was completed and nobody had to take over. Calls that were cut off, or in which nobody spoke, are left out and shown separately.
 - **Agent minutes saved** is an estimate: resolved calls × 4 minutes, plus transfers × 1 minute. Both are assumptions, shown on the page, and can be set with `AGENT_AHT_MIN` and `HANDOFF_SAVED_MIN`.
 
 ## What this doesn't tell you
