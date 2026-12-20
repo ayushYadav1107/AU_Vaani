@@ -649,6 +649,8 @@ class Engine:
                 text = " ".join(R.say("rate", L, product=x["product"], variant=x["variant"], rate=x["rate_pct_pa"]) for x in rows)
                 if any("ILLUSTRATIVE" in (x.get("source") or "") for x in rows):
                     text += R.say("rate_illustrative", L)
+                elif any("23 April 2026" in (x.get("source") or "") for x in rows):
+                    text += R.say("rate_dated", L)
                 s.done.append("Shared rate from rate sheet")
                 return text + R.say("anything_else", L)
         hits = self.kb.search(r.norm)

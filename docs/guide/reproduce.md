@@ -24,8 +24,8 @@ You also need about 300 MB of free disk space and an internet connection for ste
 ## 1. Get the code
 
 ```bash
-git clone https://github.com/ayushYadav1107/AUreka.git
-cd AUreka
+git clone https://github.com/ayushYadav1107/AU_Vaani.git
+cd AU_Vaani
 ```
 
 ## 2. Install and build
@@ -62,8 +62,8 @@ python -m pytest -q
 Expected:
 
 ```text
-.........................................................                                                  [100%]
-57 passed
+.................................................................                                                  [100%]
+65 passed
 ```
 
 ## 4. Run it

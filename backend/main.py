@@ -138,7 +138,7 @@ def page():
 
 
 @app.get("/api/health", tags=["Demo and admin"], summary="Check the service", responses=_ok("Service status", {
-    "ok": True, "data_source": "Synthetic JSON (data/customers.json)", "kb_sections": 8, "rate_rows": 6, "llm": False, "llm_provider": None,
+    "ok": True, "data_source": "Synthetic JSON (data/customers.json)", "kb_sections": 8, "rate_rows": 25, "llm": False, "llm_provider": None,
     "llm_usage": {"calls": 0, "input_tokens": 0, "output_tokens": 0, "capped": False}, "bank_outage": False, "simulated_bank": True, "greeting": {"text": STARTED["reply"], "lang": "hinglish"}}))
 def health():
     """Use this to check the server is up and to see what it has loaded.

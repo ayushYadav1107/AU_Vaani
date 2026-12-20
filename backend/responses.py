@@ -159,6 +159,9 @@ T = {
     "rate_illustrative": {"en": " Note: this is an illustrative figure in the demo, not a live rate.",
                           "hinglish": " Dhyaan dein: demo mein yeh illustrative figure hai, live rate nahi.",
                           "hi": " ध्यान दें: डेमो में यह उदाहरण के लिए आंकड़ा है, असली दर नहीं।"},
+    "rate_dated": {"en": " These are the rates of 23 April 2026. They can change, so please check before you book.",
+                   "hinglish": " Yeh 23 April 2026 ke rates hain. Yeh badal sakte hain, isliye book karne se pehle check kar lijiye.",
+                   "hi": " ये 23 अप्रैल 2026 की दरें हैं। ये बदल सकती हैं, इसलिए बुक करने से पहले जाँच लीजिए।"},
     "profile_note": {"en": " Exact terms depend on your profile.", "hinglish": " Exact terms aapke profile par depend karte hain.",
                      "hi": " सटीक शर्तें आपकी प्रोफ़ाइल पर निर्भर करती हैं।"},
     # escalation

@@ -41,7 +41,7 @@ export function highlight(text: string, lang = "") {
   return out + esc(text.slice(at));
 }
 // Guide pages open in the app; other files of the repository (../../kb/README.md, ../screenshots/...) open on GitHub.
-const REPO = "https://github.com/ayushYadav1107/AUreka/blob/main/";
+const REPO = "https://github.com/ayushYadav1107/AU_Vaani/blob/main/";
 const pageHref = (href: string) => (href.startsWith("../") ? new URL(href, REPO + "docs/guide/").href : href.replace(/^([\w-]+)\.md/, "/docs/$1"));
 
 // Only this repository's own Markdown is rendered here, never user input.

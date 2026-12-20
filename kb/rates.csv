@@ -1,7 +1,26 @@
-product,variant,rate_pct_pa,source
-Savings account,balance up to 1 lakh,3.50,ILLUSTRATIVE - replace with Rates at a Glance
-Savings account,balance above 1 lakh,6.00,ILLUSTRATIVE - replace with Rates at a Glance
-Fixed deposit,1 year,7.00,ILLUSTRATIVE - replace with Rates at a Glance
-Fixed deposit,2 years,7.25,ILLUSTRATIVE - replace with Rates at a Glance
-Fixed deposit,5 years,7.10,ILLUSTRATIVE - replace with Rates at a Glance
-Fixed deposit senior citizen,1 year,7.50,ILLUSTRATIVE - replace with Rates at a Glance
+product,variant,rate_pct_pa,over_months,up_to_months,source
+Fixed deposit,7 days to 1 month 15 days,3.50,0,1.5,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit,1 month 16 days to 3 months,4.75,1.5,3,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit,over 3 and up to 6 months,5.25,3,6,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit,over 6 and up to 12 months,6.35,6,12,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit,over 12 and up to 15 months,7.10,12,15,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit,over 15 and up to 18 months,7.00,15,18,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit,over 18 and up to 24 months,7.00,18,24,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit,over 24 and up to 30 months,7.10,24,30,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit,over 30 and up to 36 months,7.25,30,36,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit,over 36 and up to 45 months,7.00,36,45,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit,over 45 and under 60 months,6.75,45,59.9,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit,60 to 120 months,6.75,59.9,120,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit for senior citizens,7 days to 1 month 15 days,4.00,0,1.5,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit for senior citizens,1 month 16 days to 3 months,5.25,1.5,3,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit for senior citizens,over 3 and up to 6 months,5.75,3,6,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit for senior citizens,over 6 and up to 12 months,6.85,6,12,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit for senior citizens,over 12 and up to 15 months,7.60,12,15,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit for senior citizens,over 15 and up to 18 months,7.50,15,18,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit for senior citizens,over 18 and up to 24 months,7.50,18,24,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit for senior citizens,over 24 and up to 30 months,7.60,24,30,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit for senior citizens,over 30 and up to 36 months,7.75,30,36,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit for senior citizens,over 36 and up to 45 months,7.50,36,45,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit for senior citizens,over 45 and under 60 months,7.25,45,59.9,"AU Bank retail FD rates, effective 23 April 2026"
+Fixed deposit for senior citizens,60 to 120 months,7.25,59.9,120,"AU Bank retail FD rates, effective 23 April 2026"
+Savings account,highest balance slab,6.75,,,"AU Bank press release, 23 April 2026"

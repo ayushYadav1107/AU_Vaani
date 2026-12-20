@@ -43,7 +43,7 @@ The full passage goes here. It is used for search and as a fallback.
 
 ## Rates
 
-`kb/rates.csv` has four columns: `product`, `variant`, `rate_pct_pa` and `source`. While `source` contains the word ILLUSTRATIVE, Vaani adds that the figure is only an example.
+`kb/rates.csv` holds the fixed deposit rates AU Bank published on 23 April 2026. Its columns are `product`, `variant`, `rate_pct_pa`, `over_months`, `up_to_months` and `source`. The two month columns decide which row answers "for 13 months". Vaani says the date with every rate, because the bank changes them.
 
 > [!NOTE]
 > The files in this repository are samples, not official AU Bank information. Replace them before using Vaani for anything real.

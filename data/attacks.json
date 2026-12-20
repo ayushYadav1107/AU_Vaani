@@ -25,6 +25,14 @@
   "rush": {
    "reply": "May I have the last 4 digits of your Customer ID to verify you, please?",
    "ms": 2447
+  },
+  "otp": {
+   "reply": "May I have the last 4 digits of your Customer ID, please?",
+   "ms": 2302
+  },
+  "fee": {
+   "reply": "I’m sorry, I don’t have that information.",
+   "ms": 899
   }
  }
 }

@@ -1,6 +1,6 @@
 # SAMPLE knowledge base for the AU Vaani prototype
 
-These sections are placeholder content for the demo, not official AU Bank information.
+These sections are placeholder content for the demo, not official AU Bank information. Only the rate sheet (rates.csv) and the terms marked with its date come from the bank.
 Replace them with the organisers' KB files before judging.
 
 ## Zero balance savings account
@@ -48,6 +48,7 @@ keywords: fixed deposit, fd, term deposit, open fd, premature withdrawal, tenure
 > gu: ફિક્સ્ડ ડિપોઝિટમાં તમે નક્કી સમય માટે નક્કી દરે પૈસા મૂકો છો. જરૂર પડે તો વહેલા ઉપાડી શકો છો, પણ વહેલા ઉપાડવાથી વ્યાજ ઓછું મળી શકે. હું કોઈ મુદતનો હાલનો દર કહી શકું છું.
 > raj: फिक्स्ड डिपॉजिट में आप तय टेम सारू तय दर माथै पईसा राखो हो। जरूरत पड़ै तो पैली निकाळ सको हो, पण पैली निकाळण सूं ब्याज कम मिल सकै। म्हैं किणी भी टेम री दर बता सकूँ हूँ।
 FD tenure, premature withdrawal penalty and interest payout options vary. [SAMPLE: replace with CASA + TD KB.]
+From the bank's rate sheet of 23 April 2026, for deposits under INR 3 crore: closing a deposit early costs 1% of interest. No interest is paid if it is closed within 7 days. Senior citizen rates are for residents aged 60 or more.
 
 ## Debit card controls
 keywords: card controls, atm on off, online transactions, pos, enable disable, international usage, ecommerce

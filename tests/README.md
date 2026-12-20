@@ -6,11 +6,11 @@
 python -m pytest -q
 ```
 
-57 tests, a few seconds, no network and no API key. They run on every push, together with the benchmark and the web build.
+65 tests, a few seconds, no network and no API key. They run on every push, together with the benchmark and the web build.
 
 ```mermaid
 flowchart LR
-  push([git push]) --> t[57 tests]
+  push([git push]) --> t[65 tests]
   t --> b[56 benchmark calls]
   b --> i[100 sentences]
   i --> w[Web type check<br/>and build]
@@ -41,6 +41,7 @@ flowchart LR
 | Every suggested question and reply is understood, in five languages | `test_prompts.py` (2 tests) |
 | "Say that again", "slower" and "in Hindi" never count as a yes, and a forgotten Customer ID is never read out | `test_habits.py` (27 tests) |
 | A transfer reaches the agent desk and is taken once; Vaani holds against every prepared attack | `test_desk.py` (3 tests) |
+| Rates are the published ones, for the length of time the caller names, and always dated | `test_rates.py` (8 tests) |
 | Links and images in these documents lead somewhere | `test_docs.py` |
 
 ## Add one

@@ -5,7 +5,7 @@
 | Where | Cost | Good for | State |
 |---|---|---|---|
 | Your laptop | Free | Development, and a backup on the day | Tested |
-| **Render** | Free | A public link | Configured in `render.yaml` |
+| **Render** | Free | A public link | Running at [au-vaani.onrender.com](https://au-vaani.onrender.com) |
 | AWS | About USD 0.40 a day | Teams with an AWS account | Template checked, never deployed |
 
 The microphone works only on `localhost` or an `https://` address. Both options below provide one.
@@ -53,7 +53,7 @@ flowchart LR
 In AWS CloudShell, or after `aws sso login`:
 
 ```bash
-git clone https://github.com/ayushYadav1107/AUreka.git && cd AUreka
+git clone https://github.com/ayushYadav1107/AU_Vaani.git && cd AU_Vaani
 bash deploy/deploy.sh "Your name"            # rules only
 bash deploy/deploy.sh "Your name" bedrock    # with the Bedrock fallback
 ```

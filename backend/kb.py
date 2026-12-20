@@ -9,7 +9,7 @@ A section may carry ready-to-speak lines, which Vaani prefers over reading raw t
     > hi: ...
     > gu: ...
     > raj: ...
-Rates come from kb/rates.csv (product, variant, rate_pct_pa, source).
+Rates come from kb/rates.csv (product, variant, rate_pct_pa, over_months, up_to_months, source).
 """
 import csv
 import math
@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 
 from .config import KB_DIR
 from .gujarati import SYNONYMS as GUJARATI
+from .nlu import NUMWORD
 from .rajasthani import SYNONYMS as RAJASTHANI
 
 STOP = {"the", "a", "an", "is", "are", "of", "to", "for", "and", "or", "in", "on", "with", "what", "which", "how", "do",
@@ -39,6 +40,9 @@ SYNONYMS = {
 }
 SYNONYMS.update(GUJARATI)
 SYNONYMS.update(RAJASTHANI)
+YEAR = re.compile(r"y(ea)?r|saal|sal|baras|साल|वर्ष|बरस|વર્ષ")
+TENURE = re.compile(r"(?<!\S)(\d+(?:\.\d+)?|" + "|".join(sorted(NUMWORD, key=len, reverse=True)) + r")\s*(years?|yrs?|saal|sal|baras|months?|mahin[aeo]|साल|वर्ष|बरस|महीन\S*|વર્ષ\S*|મહિન\S*)")
+SENIOR = re.compile(r"senior|bujurg|वरिष्ठ|सीनियर|बुज़ुर्ग|બુઝુર્ગ|વરિષ્ઠ|સિનિયર")
 TOKEN = re.compile(r"[a-z0-9]+|[ऀ-ॿ]+|[઀-૿]+")
 
 
@@ -145,6 +149,8 @@ class KnowledgeBase:
         return [(round(s, 2), self.chunks[i]) for s, i in scores[:k] if s > 0]
 
     def find_rates(self, query):
+        """Rows of the rate sheet for this question. With a length of time ("1 year", "18 mahine"), the row it falls into.
+        Without one, the highest rate on offer. For deposits the senior citizen rate comes along."""
         q = set(tokens(query))
         hits = []
         for row in self.rates:
@@ -154,4 +160,16 @@ class KnowledgeBase:
                 hits.append((overlap, row))
         hits.sort(key=lambda h: -h[0])
         best = hits[0][0] if hits else 0
-        return [row for o, row in hits if o == best][:3]
+        rows = [row for o, row in hits if o == best]
+        if rows and rows[0].get("up_to_months"):
+            senior = [r for r in self.rates if "senior" in r["product"].lower()]
+            rows = [r for r in self.rates if r["product"] == "Fixed deposit"]
+            m = TENURE.search(query)
+            if m:
+                n = float(m.group(1)) if m.group(1)[0].isdigit() else NUMWORD[m.group(1)]
+                months = n * (12 if YEAR.match(m.group(2)) else 1)
+                pick = lambda rs: [r for r in rs if float(r["over_months"]) < months <= float(r["up_to_months"])]  # noqa: E731
+            else:
+                pick = lambda rs: [max(rs, key=lambda r: float(r["rate_pct_pa"]))]  # noqa: E731
+            return pick(senior) if SENIOR.search(query) else pick(rows) + pick(senior)
+        return rows[:3]

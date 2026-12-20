@@ -3,7 +3,11 @@
 
 <img src="docs/assets/banner.gif" alt="AU Vaani. Call your bank, talk like you talk. Vaani, a friendly speech bubble with a headset, hears about a lost card, checks the keypad digits, asks before acting, and confirms the card is blocked." width="100%">
 
-[![tests](https://github.com/ayushYadav1107/AUreka/actions/workflows/tests.yml/badge.svg)](https://github.com/ayushYadav1107/AUreka/actions/workflows/tests.yml)
+[![tests](https://github.com/ayushYadav1107/AU_Vaani/actions/workflows/tests.yml/badge.svg)](https://github.com/ayushYadav1107/AU_Vaani/actions/workflows/tests.yml)
+
+### [Talk to Vaani now: au-vaani.onrender.com](https://au-vaani.onrender.com)
+
+<sub>Use Chrome or Edge. On a free server, so the first visit after a quiet time takes about a minute.</sub>
 
 <table>
 <tr>
@@ -20,7 +24,7 @@
 
 Calling a bank usually means menus, proving who you are again and again, and being passed around. An AI on the phone fixes the conversation and raises a new question: what if somebody talks it into something? Vaani's answer is to let the AI understand and speak, and leave every decision to plain code.
 
-<sub>Built for the AUreka Hackathon by AU Small Finance Bank, use case 3: Multilingual Inbound Voice Agent. The bank is simulated, the customers are made up, and product files and rates are samples.</sub>
+<sub>Built for the AUreka Hackathon by AU Small Finance Bank, use case 3: Multilingual Inbound Voice Agent. The bank is simulated, the customers are made up, and product texts are samples. Deposit rates are the ones AU Bank published on 23 April 2026.</sub>
 
 ## See her work
 
@@ -162,8 +166,8 @@ The calls are tested as text on the simulated bank, with sentences written by th
 You need **Python 3.10+** and **Node.js 22.12+**.
 
 ```bash
-git clone https://github.com/ayushYadav1107/AUreka.git
-cd AUreka
+git clone https://github.com/ayushYadav1107/AU_Vaani.git
+cd AU_Vaani
 ./run.sh          # Windows: run.bat
 ```
 
@@ -171,7 +175,7 @@ Open **http://localhost:8000** in Chrome or Edge. The first start installs every
 
 **Then try this:** click "I lost my debit card", enter **2673**, and follow her questions. Or press **Talk hands-free** and just speak. When you hang up, she hands you a receipt.
 
-[Every step with its expected output](docs/guide/reproduce.md) · [Put it online for free](deploy/README.md) · [Troubleshooting](docs/guide/troubleshooting.md)
+[Every step with its expected output](docs/guide/reproduce.md) · [Try it online](https://au-vaani.onrender.com) · [Put your own copy online](deploy/README.md) · [Troubleshooting](docs/guide/troubleshooting.md)
 
 ## Explore
 

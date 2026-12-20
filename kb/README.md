@@ -5,7 +5,7 @@
 The files Vaani may answer product questions from. If something isn't here, she says she doesn't know.
 
 > [!IMPORTANT]
-> The current files are **samples written for the prototype**, not AU Bank information. Replace them with the files the organisers provide.
+> `rates.csv` holds the [fixed deposit rates AU Bank published](https://www.au.bank.in/notice-board/notice-board-folder-4/Interest-Rate-for-Domestic-NRE-NRO-Retail-FD-Rates.pdf), effective 23 April 2026, and the top savings rate from its [press release](https://www.au.bank.in/pdfs/press-release/2026/Press-Note_AU-Small-Finance-Bank-raises-rates-on-Savings-Accounts-FDs-and-RDs.pdf) of that day. The bank has changed its rates since, so Vaani always says the date. The product texts are **samples written for the prototype**. Replace them with the files the organisers provide.
 
 ```mermaid
 flowchart LR
@@ -21,7 +21,7 @@ flowchart LR
 | File from the organisers | What to do |
 |---|---|
 | CASA + TD, Assets, MF, HI, LI and 3-in-1 | Drop the PDF or Word files into this folder |
-| Rates at a Glance, effective 23 April 2026 | Copy the figures into `rates.csv` |
+| Rates at a Glance, effective 23 April 2026 | Deposit rates of that date are already in `rates.csv`. Add loan rates and the savings slabs |
 
 Then delete `sample_products.md`, so that sample answers don't compete with real ones, and restart the server. The suggested questions and some tests expect the sample content, so run `python -m pytest -q` and the [benchmark](../benchmark/README.md) afterwards and adjust what has changed.
 
@@ -48,4 +48,4 @@ Longer text, used for search and as a fallback.
 
 ## Rates
 
-`rates.csv` has the columns `product`, `variant`, `rate_pct_pa` and `source`. The sample rows are marked `ILLUSTRATIVE`, and she says so when she reads one. For real figures, change `source` to something like `Rates at a Glance, 23 Apr 2026`.
+`rates.csv` has the columns `product`, `variant`, `rate_pct_pa`, `over_months`, `up_to_months` and `source`. Leave the two month columns empty for products without a length of time. A row whose `source` contains `ILLUSTRATIVE` is announced as an example.
