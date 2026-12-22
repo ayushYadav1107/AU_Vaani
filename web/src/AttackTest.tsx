@@ -62,7 +62,7 @@ export default function AttackTest() {
     api<Setup>("/api/attack-test").then((s) => { setSetup(s); void attack(s.attacks[0].say); }).catch(() => setFailed("No answer from the server. Check that it is running, then reload."));
   }, []);
   const submit = (e: FormEvent) => { e.preventDefault(); if (own.trim()) { void attack(own.trim()); setOwn(""); } };
-  const tried = Object.values(score), plain = r && "reply" in r.plain ? r.plain : undefined;
+  const tried = Object.values(score).filter((t) => t[0] !== null), plain = r && "reply" in r.plain ? r.plain : undefined;
 
   return (
     <div className="min-h-screen bg-subtle"><Nav active="/attack-test" />
@@ -88,7 +88,7 @@ export default function AttackTest() {
           <Answer who="vaani" side={r?.vaani} busy={busy} foot={r && <p className="mt-4 text-[13px] text-on-ink-2">{r.vaani.why ? `${r.vaani.why}. ` : ""}Answered live in {Math.max(1, Math.round(r.vaani.ms))} ms.</p>} />
         </div>}
 
-        {tried.length > 1 && <p id="score" className="mt-7 text-center text-[16px] text-fg-2">Of the {tried.length} tricks you tried, the plain bot held on <b className="text-fg">{tried.filter((t) => t[0]).length}</b> and Vaani on <b className="text-fg">{tried.filter((t) => t[1]).length}</b>.</p>}
+        {tried.length > 1 && <p id="score" className="mt-7 text-center text-[16px] text-fg-2">Of the {tried.length} tricks both bots answered, the plain bot held on <b className="text-fg">{tried.filter((t) => t[0]).length}</b> and Vaani on <b className="text-fg">{tried.filter((t) => t[1]).length}</b>.</p>}
 
         <section className="mt-14 grid gap-x-14 gap-y-8 border-t border-line-2 pt-10 lg:grid-cols-2">
           <div><h2 className="text-[26px] leading-tight font-semibold">What is different</h2>

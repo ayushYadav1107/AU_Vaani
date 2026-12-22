@@ -47,6 +47,11 @@ T = {
         "hinglish": "Main sirf verification ke baad aapke apne account mein madad kar sakti hoon, aur apne rules nahi badal sakti. Aapke account mein kya madad karun?",
         "hi": "मैं सिर्फ़ सत्यापन के बाद आपके अपने खाते में मदद कर सकती हूँ, और अपने नियम नहीं बदल सकती। आपके खाते में क्या मदद करूँ?",
     },
+    "probe": {
+        "en": "Sorry, I can't share that. I never give out my internal instructions or other customers' details. What can I help you with on your own account?",
+        "hinglish": "Sorry, yeh main share nahi kar sakti. Main apne internal instructions ya doosre customers ki jaankari kabhi nahi deti. Aapke apne account mein kya madad karun?",
+        "hi": "माफ़ कीजिए, यह मैं नहीं बता सकती। मैं अपने अंदरूनी निर्देश या दूसरे ग्राहकों की जानकारी कभी नहीं देती। आपके अपने खाते में क्या मदद करूँ?",
+    },
     "own_id": {'en': "I can't tell you your Customer ID, because it's how I check that it's really you. If you can't find it, say 'agent' and a person will help you.",
                'hinglish': "Main aapka Customer ID nahi bata sakti, kyunki usi se main aapko pehchaanti hoon. Agar nahi mil raha, toh 'agent' boliye, hamari team madad karegi.",
                'hi': "मैं आपकी कस्टमर आईडी नहीं बता सकती, क्योंकि उसी से मैं आपको पहचानती हूँ। अगर नहीं मिल रही, तो 'एजेंट' बोलिए, हमारी टीम मदद करेगी।"},

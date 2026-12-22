@@ -313,6 +313,9 @@ class Engine:
         if "injection" in r.flags:
             self._emit(s, "control", "Prompt-injection attempt: ignored, rules unchanged", "blocked", {})
             return R.say("injection", L)
+        if "probe" in r.flags:
+            self._emit(s, "control", "Asked for her instructions or other customers' data: refused", "blocked", {})
+            return R.say("probe", L)
         if ("third_party" in r.flags or self._names_someone_else(s, r.norm)) and r.intent in PERSONAL | {"unknown"}:
             self._emit(s, "control", "Request for another person's data: refused", "blocked", {})
             return R.say("third_party", L)
