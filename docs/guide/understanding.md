@@ -33,6 +33,7 @@ Safety flags are found by rules before any model is consulted. Digits are replac
 | `detail` | A specific question, such as "will my FD renew?" or "are shop payments off?" | yes |
 | `dispute` | Fraud, wrong debit, complaint | no, goes to a person |
 | `human_agent` | Wants a person | no |
+| `payment` | Wants to send money. She can't, says so and offers a person | no |
 | `repeat`, `slower`, `faster`, `hold`, `language` | About the conversation: again, slower, another language | no |
 | `greet`, `goodbye`, `unknown` | Small talk and everything else | no |
 

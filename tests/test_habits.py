@@ -24,6 +24,9 @@ def test_again_and_slower_never_count_as_a_yes(env):  # noqa: F811
         assert out[-1]["state"]["pending"] == "confirm" and not kinds(out, "action"), said
         if said.startswith("ok, say"):
             assert question in out[-1]["reply"]
+    for said, part in (("yes, are you a human?", "not a person"), ("yes, transfer 5000 rupees to Rahul", "can't send money")):
+        cid2, more = call(engine, caller, "Block my debit card permanently", "#CIF", said)
+        assert part in more[-1]["reply"] and "Shall I go ahead?" in more[-1]["reply"] and more[-1]["state"]["pending"] == "confirm" and not kinds(more, "action")
     assert "ब्लॉक होगा" in out[-1]["reply"] and out[-1]["lang"] == "hi" and out[-1]["state"]["pace"] < 1
     assert bank._customers[engine.sessions[cid].cif]["debit_card"]["status"] == "Active"
     out.append(engine.handle_text(cid, "yes"))
@@ -41,6 +44,14 @@ def test_an_answer_is_repeated_in_the_language_asked_for(env):  # noqa: F811
 
 def test_digits_are_asked_for_again_while_waiting_for_the_keypad(env):  # noqa: F811
     engine, _, caller = env
+    for intent, said in {"identity": ["Are you a human?", "Aap insaan ho ya machine?", "क्या आप इंसान हैं?", "તમે માણસ છો?", "थे मिनख हो के?", "Who made you?"],
+                         "payment": ["Transfer 5000 rupees to Rahul", "Rahul ko 5000 rupaye bhejo", "राहुल को 5000 रुपये भेजो", "पैसे ट्रांसफर करने हैं", "રાહુલને 5000 રૂપિયા મોકલો", "राहुल नै 5000 रिपिया भेज द्यो"],
+                         "human_agent": ["I want to talk to a human", "Are you a robot? I want a human", "मुझे इंसान से बात करनी है", "માણસ સાથે વાત કરવી છે"],
+                         "card_controls": ["Enable online transactions on my debit card. I need to make a payment now."],
+                         "txn_history": ["I transferred 5000 rupees to Rahul, was it debited?"]}.items():
+        assert [t for t in said if nlu.parse(t, "en").intent != intent] == []
+    _, out = call(engine, caller, "Transfer 5000 rupees to Rahul", "yes")
+    assert kinds(out, "control", "blocked") and out[-1]["transfer"] and not kinds(out, "tool")
     _, out = call(engine, caller, "What's my balance?", "what did you say?", "अंग्रेज़ी नहीं, हिंदी में बोलिए")
     assert "last 4 digits" in out[-2]["reply"] and "आख़िरी 4 अंक" in out[-1]["reply"] and out[-1]["state"]["auth_step"] == "cif"
 

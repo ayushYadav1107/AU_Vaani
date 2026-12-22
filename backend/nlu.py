@@ -145,6 +145,23 @@ NUMWORD.update(gu.NUMWORD)
 
 # About the conversation, not the bank: people say these on every call, at any moment. They never answer her question, so
 # "ok, say that again" is not a yes. Looked for only when the sentence asks for nothing else.
+# "Are you a human?" is a question about her, "I want to talk to a human" is a request for one
+IDENTITY = re.compile(
+    r"\b(are|r) (you|u) (really |actually |just |even )?(an? |the )?(real |live )?(human|person|robot|bot|machine|computer|ai|recording|real)\b|"
+    r"\bis (this|it) (an? )?(real |live )?(human|person|robot|bot|machine|computer|ai|recording)\b|"
+    r"\bam i (talking|speaking|chatting) (to|with) (an? )?(real |live )?(human|person|robot|bot|machine|computer|ai)\b|"
+    r"\bwho (are you|(made|built|created) you|am i (talking|speaking) (to|with))\b|what (i)?s your name|"
+    r"\b(aap|tum) (sach mein |ek |koi |asli )*(insaan|aadmi|human|robot|machine|bot|ai|computer)\b|\b(aap|tum) kaun\b|\b(aapka|tumhara) naam\b|\b(insaan|robot|machine) se baat kar rah|"
+    r"(आप|तुम) (सच में |एक |कोई |असली )*(इंसान|आदमी|रोबोट|मशीन|एआई|बॉट)|(आप|तुम) कौन|(आपका|तुम्हारा) नाम|(इंसान|रोबोट|मशीन) से बात कर रह|(आपको|तुम्हें) किसने बनाया|"
+    r"તમે (સાચે |ખરેખર |એક |કોઈ )*(માણસ|રોબોટ|મશીન|એઆઈ|બોટ)|તમે કોણ|તમારું નામ|"
+    r"(आप|थे|थूं) (साची |एक |कोई )*(मिनख|मानखो|माणस|रोबोट|मशीन)|(आप|थे|थूं) कुण|(आपरो|थारो) नाम")
+WANTS_PERSON = re.compile(r"\b(want|need|like|prefer|let me|connect|transfer|give me|get me|instead|chahiye|chaht[ai]|karni|karna|kar(a|wa) ?(o|do|dijiye)|mila ?(o|do)|jod)\b|"
+                          r"चाहिए|चाहत|करनी|करना|करा|करवा|मिला|जोड़|चाईज|करणी|જોઈએ|કરવી|કરાવ|જોડ")
+# sending money: she has no such action, so she says so instead of "I didn't catch that"
+_MONEY = r"(money|rupees?|rs|inr|funds?|paise|paisa|rupaye|rupay|₹ ?\d+|\d{2,}|पैसे|पैसा|रुपये|रुपए|पईसा|रिपिया|પૈસા|રૂપિયા)"
+PAYMENT = re.compile(rf"\b(transfer|send|pay|remit) (me |him |her |them |some |the )?(rs |inr |₹ ?)?{_MONEY}|\b(make|do) (an? )?(upi |bank |money )?(payment|transfer)\b|"
+                     rf"(?<![a-z]){_MONEY}(?![a-z]).*(\bbhej(o|n[aei]|do|iye| do| dijiye)?\b|\btransfer kar(o|n[aei]|do| do| dijiye)?\b|भेज|ट्रांसफर कर|મોકલ|ટ્રાન્સફર કર)")
+NOT_PAYMENT = re.compile(r"kiy[ae]|kar di|bheje?a? (th|h)|भेज[ेा] (थ|ह)|भेज दिय|किय|મોકલ્ય|\bdid\b|\bwas\b|charges?|\bfees?\b|limit|\babroad\b|\bnr[ieo]\b|\bemis?\b|\bbills?\b")
 HABITS = {
     "slower": re.compile(r"\bslow(er|ly)\b|slow down|\b(speak|talk|go|thoda) slow\b|too fast|\b(dheere|dhire|dheeme|dhime|dheerai)\b|aaram se (bol|bata)|"
                          r"\b(bahut|itn[ai]|zyada|kaafi) (tez|fast|jaldi)\b|(tez|fast|jaldi) bol rah|धीरे|धीरै|धीमे|(बहुत|इतना|ज़्यादा|घणो) (तेज़|तेज|जल्दी)|(तेज़|तेज|जल्दी) बोल रह|"
@@ -361,6 +378,12 @@ def parse(text, previous_lang="hinglish", last_topic=None):
         return r
 
     business = any(n for k, n in s.items() if k not in ("greet", "goodbye")) or bool(r.entities.get("channels"))
+    if IDENTITY.search(norm) and not WANTS_PERSON.search(norm) and not r.flags - {"frustration"} and not r.entities.get("channels") \
+            and not any(n for k, n in s.items() if k not in ("human_agent", "greet", "goodbye")):
+        return pick("identity", 0.95)
+    if PAYMENT.search(norm) and not NOT_PAYMENT.search(norm) and not r.flags & {"secret", "injection"} \
+            and not (s["dispute"] or s["card_block"] or r.entities.get("channels")):
+        return pick("payment", 0.9)
     asked = speak_in(norm, r.lang, strict=business)
     if asked and not re.search(r"some(one|body)|\bperson\b|kisi se|किसी से", norm):
         r.entities["speak_in"] = asked

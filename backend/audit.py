@@ -31,7 +31,7 @@ CREATE INDEX IF NOT EXISTS idx_events_call ON events(call_id);
 _LONG_DIGITS = re.compile(r"\d{5,}")
 
 
-SMALL_TALK = {"affirm", "deny", "greet", "goodbye", "repeat", "slower", "faster", "hold", "language"}
+SMALL_TALK = {"affirm", "deny", "greet", "goodbye", "repeat", "slower", "faster", "hold", "language", "identity"}
 LIVE_FOR = 900  # seconds; a call still open after this was left behind
 NOTABLE = {("control", "blocked"), ("escalation", "warn"), ("kb", "ok"), ("kb", "warn"), ("tool", "warn")}  # shown in the live feed
 

@@ -20,7 +20,7 @@ INTENT_DESC = {
     "balance": "Account balance", "fd": "Fixed deposit details", "loan_emi": "Loan EMI details",
     "credit_card": "Credit card dues", "txn_history": "Recent transactions", "summary": "Relationship summary",
     "card_block": "Block a card", "card_controls": "Change debit card usage (ATM / POS / online)",
-    "kb": "Product or policy question", "dispute": "Report a wrong debit / dispute", "human_agent": "Asked for a person",
+    "kb": "Product or policy question", "dispute": "Report a wrong debit / dispute", "human_agent": "Asked for a person", "payment": "Send money",
     **details.NAMES,
 }
 REASON_DESC = {
@@ -31,7 +31,7 @@ REASON_DESC = {
 }
 KB_MIN_SCORE = 2.0
 LANGS = ("en", "hi", "hinglish", "gu", "raj")
-HABITS = {"repeat", "slower", "faster", "hold", "language"}  # about the conversation, see _habit
+HABITS = {"repeat", "slower", "faster", "hold", "language", "identity", "payment"}  # about the conversation, see _habit
 SESSION_MAX_AGE = 3600  # seconds a call stays in memory
 OFFER = re.compile(r"connect you|jod sakti|जोड़ सकती|expert|specialist|relationship manager", re.I)
 
@@ -188,7 +188,7 @@ class Engine:
         self._emit(s, kind, label, status,
                    {"language": r.lang, "entities": {k: v for k, v in r.entities.items()}, "flags": sorted(r.flags),
                     "source": "rules", "confidence": round(r.confidence, 2)})
-        if r.intent in HABITS and not spoken_digits:
+        if r.intent in HABITS and (not spoken_digits or (r.intent == "payment" and not s.auth_step)):
             return self._result(s, self._habit(s, r), t0)
         s.again, s.repeats = None, 0
         s.said, s.said_lang = self._turn(s, r), s.lang
@@ -244,6 +244,17 @@ class Engine:
         if i == "faster":
             s.pace = min(1.2, round(s.pace + 0.2, 1))
             return R.say("faster_ok", L)
+        if i in ("identity", "payment"):
+            if i == "payment":
+                self._emit(s, "control", "Asked to send money: not among the allowed actions", "blocked", {})
+                s.intents.append(i)
+            if s.auth_step or s.pending:  # her open question stays open
+                ask = (s.pending or {}).get("ask")
+                return R.say(i, L) + (R.say("ask_" + s.auth_step, L).strip() if s.auth_step else ask(L) if ask else self._said_again(s))
+            s.offer_dept = "care" if i == "payment" else None
+            s.again = lambda L: R.say(i, L) + R.say(i + "_next", L)
+            s.said, s.said_lang = s.again(L), L
+            return s.said
         if i == "language":
             if r.entities["speak_in"] == "other":
                 return R.say("lang_other", L)
