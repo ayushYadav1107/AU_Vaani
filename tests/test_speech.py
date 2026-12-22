@@ -20,6 +20,10 @@ HEARD = [
     ("en", "en", {"en": "yes", "hi": "यस", "gu": "યસ"}),
     ("hi", "hi", {"en": "haan", "hi": "हाँ", "gu": "હાં"}),
     ("gu", "gu", {"en": "ha", "hi": "हां", "gu": "હા"}),
+    # "nahi" and "karo" are the same word in Hindi and Gujarati: stay in the language of the call
+    ("hi", "hi", {"en": "nahin temporary karo", "hi": "नहीं टेंपरेरी करो", "gu": "નહીં ટેમ્પરરી કરો"}),
+    ("gu", "gu", {"en": "nahin temporary karo", "hi": "नहीं टेंपरेरी करो", "gu": "નહીં ટેમ્પરરી કરો"}),
+    ("gu", "hinglish", {"en": "maru card block kari do", "hi": "मारु कार्ड ब्लॉक करी दो", "gu": "મારું કાર્ડ બ્લોક કરી દો"}),
 ]
 
 
@@ -44,9 +48,20 @@ def test_heard_speech_answers_in_that_language_and_drops_the_rest(tmp_path):
     assert "મારું બેલેન્સ" in log and "ketlu" not in log and "केटलु" not in log
 
 
+def _no_temporary_keeps_the_block(engine, bank):
+    caller = bank.demo_callers()[0]
+    cid = engine.start_call(caller["mobile"])["call_id"]
+    engine.handle_speech(cid, [("en-IN", "mera debit card kho gaya hai block kar do"), ("hi-IN", "मेरा डेबिट कार्ड खो गया है ब्लॉक कर दो")])
+    engine.handle_dtmf(cid, caller["cif_last4"])
+    engine.handle_speech(cid, [("en-IN", "permanent"), ("hi-IN", "परमानेंट"), ("gu-IN", "પરમેનન્ટ")])
+    return engine.handle_speech(cid, [("en-IN", "nahin temporary karo"), ("hi-IN", "नहीं टेंपरेरी करो"), ("gu-IN", "નહીં ટેમ્પરરી કરો")])
+
+
 def test_an_otp_is_hidden_whichever_recogniser_is_kept(tmp_path):
     bank = MockBank(latency=False)
     engine = Engine(bank, Audit(tmp_path / "a.db"), KnowledgeBase())
     cid = engine.start_call(bank.demo_callers()[0]["mobile"])["call_id"]
+    said = _no_temporary_keeps_the_block(engine, bank)
+    assert said["lang"] != "gu" and said["state"]["pending"] == "confirm" and "3-2-5-7" not in said["reply"] and ("अस्थायी" in said["reply"] or "temporary" in said["reply"]), said["reply"]
     r = engine.handle_speech(cid, [("hi-IN", "माय ओटीपी इज 482913"), ("en-IN", "my OTP is 482913")])
     assert r["heard"]["lang"] == "en-IN" and "482913" not in str(engine.audit.get_call(cid)) + str(r)

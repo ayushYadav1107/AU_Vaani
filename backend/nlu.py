@@ -88,8 +88,8 @@ CLAUSE_SPLIT = re.compile(r"\s*(?:,|;|\baur\b|\band\b|\bbut\b|\blekin\b|\bwhile\
 CORRECTION = re.compile(r"\b(i mean|sorry|no wait|nahi nahi|matlab|rather|actually|wait)\b|मतलब|नहीं नहीं")
 
 TEMP = re.compile(r"temporar|\btemp\b|abhi ke liye|kuch (der|din|time|samay) ke liye|for now|for a while|thodi der|"
-                  r"for some time|अस्थायी|कुछ दिन|अभी के लिए")
-PERM = re.compile(r"permanent|hamesha|forever|poori tarah|for good|स्थायी|परमानेंट|हमेशा")
+                  r"for some time|अस्थायी|कुछ दिन|अभी के लिए|टे(?:म्|ं|न्)प\S*र[ीि]")  # speech recognisers spell it in many ways
+PERM = re.compile(r"permanent|hamesha|forever|poori tarah|for good|(?<!अ)स्थायी|पर्?मा?न\S*ट|हमेशा")
 DEBIT = re.compile(r"\bdebit\b|डेबिट|atm card")
 CREDIT = re.compile(r"\bcredit\b|क्रेडिट")
 ACC_TYPES = re.compile(r"\b(bsbda|vikaas|vikas|digital|value|platinum|royale|royal)\b")
@@ -477,9 +477,12 @@ _HI_WORDS = set("मेरा मेरी मेरे मुझे मैं �
 _GU_WORDS = set("મારું મારો મારી મારા મને હું છે છું છો શું કેટલું કેટલા કેટલી ક્યારે કરો કરી દો આપો કહો બતાવો નથી નહીં હા ના જી માટે અને જોઈએ ગયું ગયો ગઈ થયું પર આ તે કયું કોણ કોઈ સાથે વાત કરવી "
                 "ખોવાઈ બંધ ચાલુ રાખો ભાઈનું ભૂલી જાઓ બધા પહેલું બીજું બસ એટલું આભાર નમસ્તે છેલ્લા ત્રણ પૈસા માણસ ખાતું ખાતામાં હમણાં બરાબર કંઈ અને તેમાંથી મળશે કાયમ".split())
 _HI_WORDS |= {w for w in raj.STRONG | raj.WEAK if DEV.match(w)}  # Rajasthani is heard by the Hindi recogniser
+# "nahi", "karo", "bas": the same word in Hindi and Gujarati, so it doesn't show that the caller has changed language
+_SHARED_GU = {w for w in _GU_WORDS if "".join(chr(ord(ch) - 0x180) for ch in w) in _HI_WORDS}
+_SHARED_HI = {"".join(chr(ord(ch) - 0x180) for ch in w) for w in _SHARED_GU}
 # English and Hindi as the other recognisers spell them
 _FOREIGN = {"hi": set("व्हाट व्हाट्स इज इज़ माय माई आई द टू प्लीज प्लीज़ वांट लॉस्ट यू हाउ मच व्हेन वेन डू डज इट ऑफ फॉर यस नो ओके टॉक गो अहेड टेल मी शो विच हैव अ एन माइंड ऑल लास्ट "
-                      "मारु मारुं केटलु केटलुं छे शुं मने क्यारे करो करवी".split()),
+                      "मारु मारुं केटलु केटलुं छे शुं मने क्यारे करवी".split()),
             "gu": set("વ્હોટ વોટ ઇઝ ઈઝ માય માઈ આઇ આઈ ધ ટુ પ્લીઝ વોન્ટ લોસ્ટ યુ હાઉ મચ વ્હેન વેન ડુ ઇટ ઓફ ફોર યસ નો ઓકે ટોક ગો અહેડ ટેલ મી શો મેરા મેરી મેરે મુજે મુઝે હૈ હે ક્યા ક્યાં કબ કિતના કિતની "
                       "બતાઓ બતાઇએ કર કો કી કા ચાહિએ ગયા નહી હાં".split())}
 
@@ -498,7 +501,10 @@ def choose(candidates, previous="hinglish", last_topic=None):
             own = sum(w in _EN_WORDS for w in words) + 0.5 * sum(w in STRONG_HI for w in words)
             foreign = 0
         else:
-            own = sum(w in (_HI_WORDS if base == "hi" else _GU_WORDS) for w in words)
+            known = _HI_WORDS if base == "hi" else _GU_WORDS
+            own = sum(w in known for w in words)
+            if (base == "gu") != (previous == "gu") and not any(w in known - _SHARED_HI - _SHARED_GU for w in words):
+                own = 0  # only shared words: no reason to change the language
             foreign = sum(w in _FOREIGN.get(base, ()) for w in words)
         understood = r.confidence if r.intent != "unknown" else 0.0
         if r.flags:
