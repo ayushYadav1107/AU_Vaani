@@ -232,8 +232,14 @@ export default function Simulator() {
     } finally { busyRef.current = false; setBusy(false); }
   }
 
+  /** A blank page: nothing left of the call before. */
+  function clear() {
+    setItems([]); setEvents([]); setText(""); setKp(""); setKpOpen(false); setIntent("–"); setLatency("–"); setSt(null); setSteps([]); setEnded(null); setAgent(null); setElapsed(0);
+    clearTimeout(flashTimer.current); setFlash(null); voice.pace = 1;
+  }
+
   async function startCall(quiet = false) {
-    setItems([]); setEvents([]); setKp(""); setKpOpen(false); setIntent("–"); setLatency("–"); setSt(null); setSteps([]); setEnded(null); setAgent(null); voice.pace = 1;
+    clear();
     // The greeting is always the same, so it starts with the click. The phone rings until her voice is really there.
     const g = greeting.current, early = !quiet && ttsRef.current && !!g;
     if (early) { voice.ring(); setRinging(true); const t0 = performance.now(); voice.speak(g!.text, g!.lang, () => { voice.stopRing(); setRinging(false); (window as any).vaaniStartMs = Math.round(performance.now() - t0); }, () => { setRinging(false); resume(); }); }
@@ -477,7 +483,7 @@ export default function Simulator() {
               const on = sel === c.key;
               return (
                 <li key={c.key}>
-                  <button data-caller={c.key} disabled={inCall && !on} onClick={() => setSel(c.key)}
+                  <button data-caller={c.key} disabled={inCall && !on} title={inCall && !on ? "End this call first" : undefined} onClick={() => { if (!on) { voice.hush(); clear(); setSel(c.key); } }}
                     className={cx("flex w-full items-center gap-2.5 rounded-md px-2 py-2 text-left transition-colors disabled:opacity-40",
                       on ? "bg-brand-2" : "hover:bg-muted")}>
                     <Avatar label={c.key === "unknown" ? "?" : initials(c.name)} dark={on} />
@@ -550,7 +556,7 @@ export default function Simulator() {
               )}
               {items.map((it, i) => <TranscriptItem key={i} it={it} caller={caller} speaking={speaking && i === lastBot} waited={agent ? agent.waited : undefined} />)}
               {busy && items.length > 0 && <div className="thinking flex items-center gap-3 py-2.5" role="status"><Vaani mood="thinking" size={34} /><span className="flex gap-1"><i /><i /><i /></span><span className="sr-only">Vaani is replying</span></div>}
-              {!inCall && slip && <Receipt slip={slip} onAgain={() => { setItems([]); setEvents([]); setSt(null); setSteps([]); setEnded(null); }} />}
+              {!inCall && slip && <Receipt slip={slip} onAgain={clear} />}
             </div>
           </div>
 

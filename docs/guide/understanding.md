@@ -42,7 +42,7 @@ Safety flags are found by rules before any model is consulted. Digits are replac
 | Language | How it is recognised | Example |
 |---|---|---|
 | Hindi | More than 30% of the letters are Devanagari | मेरा बैलेंस बताइए |
-| Hinglish | Hindi words in Latin letters, mixed with English | Mera balance kitna hai? |
+| Hinglish | Hindi words in Latin letters, mixed with English. When spoken, the words decide and not the script, because the browser writes spoken Hinglish in Devanagari too | Mera balance kitna hai? |
 | Gujarati | More than 30% of the letters are Gujarati | મારું બેલેન્સ કેટલું છે? |
 | Rajasthani | Words Hindi doesn't have, such as "म्हारो", "कोनी", "कित्तो", in either script | म्हारी एफडी कद पाकसी? |
 | English | English words with few or no Hindi ones | What's my balance? |

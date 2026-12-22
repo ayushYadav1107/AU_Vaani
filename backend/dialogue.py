@@ -154,6 +154,11 @@ class Engine:
         s = self.sessions[call_id]
         i = nlu.choose(candidates, s.lang, s.last_topic)
         tag, text = candidates[i]
+        if len(candidates) > 1 and tag.startswith("hi"):  # Hinglish reads better in Latin letters, if that recogniser understood the same
+            r = nlu.parse(text, s.lang, s.last_topic)
+            if r.lang == "hi" and nlu.spoken_hindi(r.norm, s.lang) == "hinglish":
+                same = lambda o: o.lang == "hinglish" and (o.intent, o.sub, o.entities, o.flags, o.affirm, o.deny) == (r.intent, r.sub, r.entities, r.flags, r.affirm, r.deny)
+                tag, text = next(((t, x) for t, x in candidates if t.startswith("en") and same(nlu.parse(x, "hinglish", s.last_topic))), (tag, text))
         out = self.handle_text(call_id, text, heard={"kept": tag, "listened_in": [c[0] for c in candidates]})
         return out | {"heard": {"lang": tag}}
 
@@ -164,6 +169,8 @@ class Engine:
             return self._result(s, R.say("goodbye", s.lang), t0)
         s.turns += 1
         r = nlu.parse(text, s.lang, s.last_topic)
+        if r.lang == "hi" and heard and len(heard["listened_in"]) > 1:  # not when the caller picked Hindi in the menu
+            r.lang = nlu.spoken_hindi(r.norm, s.lang)
         spoken_digits = bool(re.search(r"\d{3,}", r.norm))
         spoken = r.lang
         if r.entities.get("speak_in") in LANGS:

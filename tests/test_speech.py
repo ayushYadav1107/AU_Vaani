@@ -44,6 +44,11 @@ def test_heard_speech_answers_in_that_language_and_drops_the_rest(tmp_path):
     cid = engine.start_call(bank.demo_callers()[0]["mobile"])["call_id"]
     r = engine.handle_speech(cid, [("en-IN", "Maru balance ketlu chhe"), ("hi-IN", "मारु बैलेंस केटलु छे"), ("gu-IN", "મારું બેલેન્સ કેટલું છે")])
     assert r["heard"]["lang"] == "gu-IN" and r["lang"] == "gu" and "કીપેડ" in r["reply"]
+    # the Hindi recogniser writes Hinglish in Devanagari: go by the words, and keep Hindi when it was asked for
+    say = lambda *heard: engine.handle_speech(hid, list(zip(("en-IN", "hi-IN", "gu-IN"), heard)))["lang"]
+    hid = engine.start_call(bank.demo_callers()[1]["mobile"])["call_id"]
+    assert say("", "मेरे खाते में कितना पैसा है", "") == "hi" and say("", "मेरा डेबिट कार्ड ब्लॉक कर दो", "") == "hinglish" and say("", "हां", "") == "hinglish"
+    assert say("Hindi mein bolo", "हिंदी में बोलो", "") == "hi" and say("", "मेरा बैलेंस बताओ", "") == "hi"
     log = str(engine.audit.get_call(cid))
     assert "મારું બેલેન્સ" in log and "ketlu" not in log and "केटलु" not in log
 

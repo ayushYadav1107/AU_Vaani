@@ -487,6 +487,19 @@ _FOREIGN = {"hi": set("व्हाट व्हाट्स इज इज़ �
                       "બતાઓ બતાઇએ કર કો કી કા ચાહિએ ગયા નહી હાં".split())}
 
 
+# The Hindi recogniser writes Hinglish in Devanagari too, so for speech the script says nothing. The words do.
+# "debit card", "ATM", "loan", "EMI", "FD" are left out: people say them in Hindi as well.
+_MIXED = re.compile(r"\b(permanent|temporar|block|balance|account|transaction|payment|complain|agent|transfer|check|status|limit|statement|mature|interest|online|please|wrong|last|cancel|confirm)|"
+                    r"पर्?मा?न\S*ट|टे(?:म्|ं|न्)प\S*र[ीि]|ब्लॉक|ब्लाक|बैलेंस|बैलेन्स|अकाउंट|एकाउंट|अकाउन्ट|ट्रांजैक्शन|ट्रांज़ैक्शन|ट्रांसैक्शन|पेमेंट|कंप्ले[ंन]|कम्प्ले[ंन]|एजेंट|ट्रांसफर|चेक|स्टेटस|लिमिट|स्टेटमेंट|मैच्योर|मेच्योर|इंटरेस्ट|ऑनलाइन|प्लीज|प्लीज़|कैंसिल|कन्फर्म|कंफर्म")
+_PURE_HINDI = re.compile(r"खाता|खाते|शेष|राशि|ब्याज|कृपया|सहायता|शिकायत|स्थायी|धन्यवाद|जानकारी|अवधि|लेन ?देन|भुगतान|सहायक|परिपक्व|हिंदी|हिन्दी")
+
+
+def spoken_hindi(norm, previous):
+    """Hindi or Hinglish, for a sentence that was spoken. When the words don't tell, the call stays as it was."""
+    mixed, pure = len(_MIXED.findall(norm)), len(_PURE_HINDI.findall(norm))
+    return "hinglish" if mixed > pure else "hi" if pure > mixed else previous if previous in ("hi", "hinglish") else "hinglish"
+
+
 def choose(candidates, previous="hinglish", last_topic=None):
     """Pick the recogniser that heard the caller's own language. candidates: [(language tag, text)]. Returns an index."""
     best, best_score = 0, float("-inf")
